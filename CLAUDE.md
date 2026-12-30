@@ -1,6 +1,6 @@
 # CLAUDE.md — DXN Orion
 
-Pre-launch marketing site + lead CRM/blog admin for **DXN Orion**, Sector 22D, Yamuna Expressway (YEIDA), Greater Noida. Live domain: https://dxn-orion.com
+Pre-launch marketing site + lead CRM/blog admin for **DXN Orion**, Sector 22D, Yamuna Expressway (YEIDA), Greater Noida. Live domain: https://www.dxn-orion.com
 
 ## Commands
 - `npm run dev` / `npm start` — runs `server.ts` via tsx (Express + Vite middleware in dev, serves `dist/` in prod)
@@ -17,7 +17,7 @@ Pre-launch marketing site + lead CRM/blog admin for **DXN Orion**, Sector 22D, Y
 - **Tracking:** `src/utils/analytics.ts` — `trackEvent`/`fireLeadConversion`; `loadTrackingScripts()` (called in `main.tsx`) injects GA4 / Google Ads / Meta Pixel only when `VITE_GA4_ID`, `VITE_GOOGLE_ADS_ID`, `VITE_META_PIXEL_ID` are set at build time.
 
 ## SEO conventions (from the HOTH audit, Oct 2026)
-- `index.html` holds the head SEO: title ≤60 chars, meta description 120–160 chars, canonical `https://dxn-orion.com/`, hreflang `en-IN` + `x-default`, OG/Twitter cards, JSON-LD `@graph` (ApartmentComplex, RealEstateListing, Organization, WebSite, FAQPage, BreadcrumbList).
+- `index.html` holds the head SEO: title ≤60 chars, meta description 120–160 chars, canonical `https://www.dxn-orion.com/`, hreflang `en-IN` + `x-default`, OG/Twitter cards, JSON-LD `@graph` (ApartmentComplex, RealEstateListing, Organization, WebSite, FAQPage, BreadcrumbList).
 - `#root` contains static crawlable HTML (H1, price list, location, amenities, FAQs, address) for search/AI crawlers; React replaces it on mount. Keep it in sync with HomePage facts.
 - One H1 per page containing "DXN Orion Sector 22D Yamuna Expressway"; headings must not skip levels (H2 → H3, no H4 directly under H2).
 - Target keywords: DXN Orion, DXN Orion Sector 22D, DXN Orion Yamuna Expressway, DXN Orion price list / floor plan, 3 & 4 BHK Yamuna Expressway, flats near Jewar / Noida International Airport, YEIDA Sector 22D.
@@ -42,5 +42,5 @@ Pre-launch marketing site + lead CRM/blog admin for **DXN Orion**, Sector 22D, Y
 - Keyword landing pages `/price-list` and `/faq` come from `LANDING_PAGES`/`FAQ_ITEMS` in `src/seo/pages.ts`, rendered by `src/pages/LandingPage.tsx`. Use both "DXN Orion" and "Orion DXN" word orders (competitor domain oriondxn.co.in).
 - `src/seo/pages.ts` — single source of per-route title/description/crawlable body. Edit here when adding a page.
 - `src/server/seoRender.ts` — in production/Vercel, `server.ts` renders every non-file, non-API URL through this: page-specific `<title>`, meta, canonical, hreflang, OG/Twitter, JSON-LD (WebPage/BlogPosting/CollectionPage/Breadcrumb/FAQ) and HTML inside `<!--seo-root-start-->…<!--seo-root-end-->` in `index.html` (keep those markers). Unknown URLs return 404; `/blog/tag/*` is noindex.
-- `vercel.json` 301-redirects dxnorion.com / www.dxnorion.com (a second Vercel project) to https://dxn-orion.com, the only canonical domain. It also rewrites all non-static paths to `api/index.ts` and bundles `dist/index.html` into the function (`includeFiles`).
+- `vercel.json` 301-redirects dxnorion.com / www.dxnorion.com (a second Vercel project) to https://www.dxn-orion.com, the only canonical domain. It also rewrites all non-static paths to `api/index.ts` and bundles `dist/index.html` into the function (`includeFiles`).
 - `src/seo/applySeo.ts` updates the same tags on client-side navigation (`App.tsx`, `BlogPostPage.tsx`).
