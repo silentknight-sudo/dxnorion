@@ -1,7 +1,7 @@
 // Per-route SEO metadata + crawlable fallback content.
 // Shared by server.ts (injects into raw HTML for search/AI crawlers) and App.tsx (updates tags on client navigation).
 
-export const SITE_URL = 'https://dxn-orion.com';
+export const SITE_URL = 'https://www.dxn-orion.com';
 export const SITE_NAME = 'DXN Orion Yamuna Expressway';
 export const DEFAULT_OG_IMAGE = 'https://lh3.googleusercontent.com/aida-public/AB6AXuD5pTukeE2hQkmXut-7c8iJ0yI61f-uCHv8VYP7ZWazC1nbxF-o6pZvc6bFD3qPLWuYYhW71XwY4fTfHHwN1OAV-ys3BryEpwm_4AYB9zjJIhanugWiuBmzXz-WNtiCeUe6JUKF21nViuaD5Uwoz001Z1sooeyVwR4Dj4g2gtzSFZZ49Rn8E8ypv6H5ci2hAfbohZCltgRHA0jBdnC5NS4fCMwyvXMc1bhWpY6IKdHJeF8ZetQ9hb3d';
 

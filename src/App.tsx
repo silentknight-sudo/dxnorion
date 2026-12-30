@@ -167,10 +167,10 @@ export default function App() {
     '@graph': [
       {
         '@type': 'RealEstateListing',
-        '@id': 'https://dxn-orion.com/#listing',
+        '@id': 'https://www.dxn-orion.com/#listing',
         name: 'DXN Orion Luxury Residences',
         description: 'RERA-registered 3, 3.5, 4 and 4.5 BHK residences (2,160-3,415 sq ft saleable area) in 7 Art Deco-inspired towers on approx. 10.5 acres in Sector 22D, Yamuna Expressway. Promoter: Emerald Promoters Pvt. Ltd. UP RERA Reg. No. UPRERAPRJ880689/10/2026 dated 08-10-2026. Price on request.',
-        url: 'https://dxn-orion.com',
+        url: 'https://www.dxn-orion.com',
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Plot No. GH-01/TS-06, Greenbay Golf Village, Sector 22D, Yamuna Expressway',
@@ -190,12 +190,12 @@ export default function App() {
       },
       {
         '@type': 'Organization',
-        '@id': 'https://dxn-orion.com/#organization',
+        '@id': 'https://www.dxn-orion.com/#organization',
         name: 'Elite Capital Advisors',
         description: 'Operator of this marketing website for DXN Orion. Not the official project website; the official project website is dxnorion.com.',
-        url: 'https://dxn-orion.com',
+        url: 'https://www.dxn-orion.com',
         sameAs: ['https://dxnorion.com/', 'https://www.up-rera.in/'],
-        logo: 'https://dxn-orion.com/logo.png',
+        logo: 'https://www.dxn-orion.com/logo.png',
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: settings.phone,
