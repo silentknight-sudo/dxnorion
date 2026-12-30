@@ -30,7 +30,7 @@ Pre-launch marketing site + lead CRM/blog admin for **DXN Orion**, Sector 22D, Y
 - Sales phone: +91 72172 27777 (also in `App.tsx` / `db.ts` defaults). Keep JSON-LD phone in sync.
 - Address used: Plot No. GH-01/TS-06, Greenbay Golf Village, Sector 22D, Yamuna Expressway, Greater Noida, Uttar Pradesh (PIN to be confirmed: builder shows 203301).
 - Unit sizes (saleable area): 3 BHK 2,160–2,300, 3 BHK + Servant 2,740–2,865, 4 BHK 3,415 sq.ft; approx. 10.5 acres, 7 Art Deco-inspired towers.
-- RERA: UPRERAPRJ880689/10/2026 dated 08-10-2026 (promoter Emerald Promoters Pvt. Ltd.). Price on request until builder supplies a dated price list. Operator: Elite Capital Advisors (agent reg. to be supplied); not the official project website.
+- RERA: UPRERAPRJ880689/10/2026 dated 08-10-2026 (promoter Emerald Promoters Pvt. Ltd.). Price on request until builder supplies a dated price list. Sales desk: DXN Orion Sales Desk; not the official project website.
 
 ## Gotchas
 - Running `bun install`/`npm i` rewrites `bun.lock`; don't commit that unless dependencies actually changed.
