@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Home, Users, Trees, Flag, Download, Compass, Building2, Landmark, Ruler,
   FileText, Waves, Dumbbell, Flower2, GraduationCap, Route,
@@ -213,11 +213,35 @@ export const HomePage: React.FC<HomePageProps> = ({
     }
   };
 
-  const IMG_TOWERS = "https://lh3.googleusercontent.com/aida-public/AB6AXuD5pTukeE2hQkmXut-7c8iJ0yI61f-uCHv8VYP7ZWazC1nbxF-o6pZvc6bFD3qPLWuYYhW71XwY4fTfHHwN1OAV-ys3BryEpwm_4AYB9zjJIhanugWiuBmzXz-WNtiCeUe6JUKF21nViuaD5Uwoz001Z1sooeyVwR4Dj4g2gtzSFZZ49Rn8E8ypv6H5ci2hAfbohZCltgRHA0jBdnC5NS4fCMwyvXMc1bhWpY6IKdHJeF8ZetQ9hb3d";
-  const IMG_CLUB = "https://lh3.googleusercontent.com/aida-public/AB6AXuDZh4yQ8pDNsgkv2XSHTd53fMGCg7XNEzc1L1W5jf6hqrpE7RKe8LCnoNpwwIHgkCRNn_Vbt3jn361tf5p4Nvxb1zejlam__Uy26CcR2QMDUwEg9RtsibbEla0m04Z-lt-eiQSrE-XwOVLgXGmylZl8s04h_oxrF5WIbhwcmUbMH6HHZd5hg2GDrYjbBJ_6KR-Ei3NbNHdJpDGuYbReHgKC2rPWsYxkWtPaABCDUEVOugSo_ukA9ufC";
-  const IMG_HOME = "https://lh3.googleusercontent.com/aida-public/AB6AXuB6HwftogRFHzOgLRfLPH-nqLJnnNbwAivmQj-e3eS12gQ28ChzDsQJRxjkHoxhV0oeAqyOzGg3okKjjIqLLjNildWfYZ8kBFzbDt2jTB9kwywbZa_ucL5_F0uxZ40NEoaPzE89CZ4FRuWlf6S-PVkpONhUh2IrQBDibcYV3gpp4XREiDFUow_SoCa8lNpnCvrqwAWBqooWwXEk24FlH84O1Nh0L_4rx3Bh2HLJcve68wdjFR0Kcaul";
+  // Brochure renders (supplied by owner), web variants generated at build from media-src
+  const IMG_TOWERS = "/media/hero-towers-1920.jpg";
+  const IMG_AERIAL = "/media/aerial-1600.jpg";
+  const IMG_CLUB = "/media/entrance-1600.jpg";
+  const IMG_HOME = "/media/pool-balcony-1600.jpg";
+  const IMG_GOLF = "/media/golf-aerial-1600.jpg";
+  const filmRef = useRef<HTMLVideoElement>(null);
+  const [filmMuted, setFilmMuted] = useState(true);
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.target.classList.contains('io-reveal') && e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      if (e.target === filmRef.current) {
+        if (e.isIntersecting && !reduced) filmRef.current?.play().catch(() => {});
+        else filmRef.current?.pause();
+      }
+    }), { threshold: 0.25 });
+    document.querySelectorAll('.io-reveal').forEach((el) => io.observe(el));
+    if (filmRef.current) io.observe(filmRef.current);
+    let raf = 0;
+    const onScroll = () => { if (reduced) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
+      document.documentElement.style.setProperty('--hero-py', `${Math.min(window.scrollY * 0.12, 60)}px`);
+    }); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { io.disconnect(); window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
+  }, []);
   const chapter = (no: string, name: string, title: string, copy: string, dark = false) => (
-    <div className="max-w-3xl">
+    <div className="max-w-3xl relative io-reveal">
+      <span aria-hidden="true" className={`ghost-no ${dark ? 'text-white/[0.05]' : 'text-[#0B1F3A]/[0.05]'}`}>{no}</span>
       <div className="flex items-center gap-3">
         <span className="font-serif text-4xl sm:text-5xl text-[#C9A86A] leading-none">{no}</span>
         <span className="deco-divider" aria-hidden="true" />
@@ -233,10 +257,14 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* HERO — cinematic, builder-style arrival, original copy */}
       <section className="relative w-full min-h-[100svh] flex overflow-hidden bg-[#071426]">
         <div className="absolute inset-0 deco-hero-bg" aria-hidden="true">
-          <img alt="" className="kenburns w-full h-full object-cover object-center" src={IMG_TOWERS}
+          <picture className="block w-full h-full">
+            <source media="(max-width: 767px)" srcSet="/media/hero-mobile.jpg" />
+          <img alt="" className="hero-parallax w-full h-full object-cover object-[center_35%]" src={IMG_TOWERS}
+            srcSet="/media/hero-towers-800.jpg 800w, /media/hero-towers-1280.jpg 1280w, /media/hero-towers-1920.jpg 1920w" sizes="100vw" fetchPriority="high"
             onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#071426] via-[#0B1F3A]/55 to-[#071426]/25" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071426]/80 via-transparent to-transparent" />
+          </picture>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#071426]/95 via-[#0B1F3A]/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#071426]/70 via-transparent to-transparent" />
         </div>
         <span className="absolute top-3 right-4 z-10 text-[10px] tracking-widest uppercase text-white/75">Artist&apos;s impression</span>
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-16 pb-24 grid lg:grid-cols-[1.12fr_0.88fr] gap-8 items-end">
@@ -269,7 +297,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </a>
           </div>
 
-          <div className="glass-panel p-5 sm:p-6 rounded-2xl w-full max-w-xl lg:justify-self-end reveal-delay-1">
+          <div className="glass-panel float-card p-5 sm:p-6 rounded-2xl w-full max-w-xl lg:justify-self-end reveal-delay-1">
             <p className="text-xs sm:text-sm font-bold tracking-wide text-[#0B1F3A] uppercase">Request the brochure and floor plans</p>
             <p className="text-xs text-[#4A4A44] mt-1">Price on request. Share your details and we will get back to you.</p>
             {heroError && <div className="p-2 mt-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs">{heroError}</div>}
@@ -301,6 +329,31 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
+      {/* The Film */}
+      <section className="px-4 sm:px-8 py-16 sm:py-24 bg-[#071426] overflow-hidden">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+          <div className="relative mx-auto w-full max-w-[380px] io-reveal">
+            <div aria-hidden="true" className="absolute -inset-3 rounded-t-[12rem] rounded-b-3xl border border-[#C9A86A]/40" />
+            <div className="relative rounded-t-[11rem] rounded-b-3xl overflow-hidden border-2 border-[#C9A86A]/70 shadow-2xl shadow-black/50 bg-black aspect-[9/16]">
+              <video ref={filmRef} className="w-full h-full object-cover" src="/media/dxn-orion-film.mp4" poster="/media/film-poster.jpg"
+                muted={filmMuted} loop playsInline preload="metadata" controls aria-label="DXN Orion film" />
+            </div>
+            <button onClick={() => { const v = filmRef.current; if (!v) return; v.muted = !v.muted; setFilmMuted(v.muted); if (!v.muted) v.play().catch(() => {}); }}
+              className="absolute -bottom-4 left-1/2 -translate-x-1/2 py-2 px-5 rounded-full gold-gradient-bg font-bold text-xs uppercase tracking-wider cursor-pointer whitespace-nowrap">
+              {filmMuted ? 'Sound on' : 'Mute'}
+            </button>
+          </div>
+          <div>
+            {chapter('00','The Film','Ek minute mein, poora DXN Orion.','Towers, golf greens, clubhouse aur location — project ki ek chhoti si jhalak. Film ke baad brochure aur floor plans ke liye enquiry karein; price on request hai, saaf aur seedha.', true)}
+            <div className="flex flex-wrap gap-3 mt-8">
+              <button onClick={() => onOpenEnquiry('Brochure and Price on Request')} className="py-3 px-7 rounded-xl gold-gradient-bg font-bold text-sm inline-flex items-center gap-2 cursor-pointer"><FileText className="w-4 h-4" />Request Brochure</button>
+              <a href="tel:+917217227777" className="py-3 px-7 rounded-xl border border-[#C9A86A] text-[#F7F4EE] font-bold text-sm inline-flex items-center gap-2">Call +91 72172 27777</a>
+            </div>
+            <p className="text-[11px] text-[#F7F4EE]/60 mt-5">Film is an artist&apos;s impression. Please verify project details on www.up-rera.in (Reg. No. UPRERAPRJ880689/10/2026).</p>
+          </div>
+        </div>
+      </section>
+
       {/* 01 Arrival */}
       <section id="chapter-01" className="px-4 sm:px-8 py-16 sm:py-24 scroll-mt-20">
         <div className="max-w-7xl mx-auto">
@@ -312,7 +365,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               {icon:Ruler,title:'Generous sizes',text:'3, 3.5, 4 and 4.5 BHK residences, 2,160–3,415 sq ft saleable area.'},
               {icon:Plane,title:'Connected location',text:'Approx. 33 km from Noida International Airport (Jewar); approx. 13 km from Pari Chowk.'},
             ].map(({icon:Icon,title,text}) => (
-              <div key={title} className="glass-panel p-5 rounded-2xl">
+              <div key={title} className="glass-panel tilt-card p-5 rounded-2xl">
                 <div className="w-11 h-11 rounded-full bg-[#0B1F3A] flex items-center justify-center"><Icon className="w-5 h-5 text-[#DFBF82]" /></div>
                 <h3 className="text-lg font-bold text-[#0B1F3A] mt-4">{title}</h3>
                 <p className="text-sm text-[#4A4A44] mt-1 leading-relaxed">{text}</p>
@@ -358,7 +411,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               {type:'3 BHK + Servant',area:'2,740–2,865 sq ft',code:'3BHK_SERVANT'},
               {type:'4 BHK',area:'3,415 sq ft',code:'4BHK_SERVANT'},
             ].map((c) => (
-              <div key={c.type} className="glass-panel rounded-2xl overflow-hidden flex flex-col">
+              <div key={c.type} className="glass-panel tilt-card rounded-2xl overflow-hidden flex flex-col">
                 <div className="p-6 bg-[#0B1F3A]"><p className="text-[10px] uppercase tracking-[0.28em] text-[#DFBF82]">Saleable area</p>
                   <h3 className="font-serif text-3xl text-[#F7F4EE] mt-2">{c.type}</h3><p className="text-[#DFBF82] font-bold mt-1">{c.area}</p></div>
                 <div className="p-5 flex flex-col flex-1">
@@ -372,16 +425,16 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="glass-panel rounded-2xl mt-6 overflow-x-auto">
             <table className="w-full text-sm min-w-[560px]">
               <caption className="text-left p-5 pb-2 font-serif text-xl text-[#0B1F3A]">Seven towers — floor-plan summary</caption>
-              <thead><tr className="text-left text-[10px] uppercase tracking-widest text-[#A98A52] border-b border-[#E3DCCB]"><th className="p-4">Configuration</th><th className="p-4">Saleable area</th><th className="p-4">Price</th><th className="p-4">Plans</th></tr></thead>
+              <thead><tr className="text-left text-[10px] uppercase tracking-widest text-[#A98A52] border-b border-[#E3DCCB]"><th className="p-4">Configuration</th><th className="p-4">Saleable</th><th className="p-4">Carpet</th><th className="p-4">Balcony</th><th className="p-4">Price</th><th className="p-4">Plans</th></tr></thead>
               <tbody>
-                {[['3 BHK','2,160–2,300 sq ft'],['3 BHK + Servant','2,740–2,865 sq ft'],['4 BHK','3,415 sq ft'],['3.5 & 4.5 BHK','On request']].map(([a,b]) => (
-                  <tr key={a} className="border-b border-[#E3DCCB] last:border-0"><td className="p-4 font-semibold text-[#0B1F3A]">{a}</td><td className="p-4">{b}</td><td className="p-4">On request</td>
+                {[['3 BHK','2,160','1,203','246'],['3 BHK','2,230','1,174','272'],['3 BHK','2,250','1,231','292'],['3 BHK','2,300','1,260','283'],['3 BHK + Servant','2,740','1,544','298'],['3 BHK + Servant','2,865','1,544','379'],['4 BHK + Servant','3,415','1,929','381']].map(([a,b,c,d]) => (
+                  <tr key={a+b} className="border-b border-[#E3DCCB] last:border-0"><td className="p-4 font-semibold text-[#0B1F3A]">{a}</td><td className="p-4">{b} sq ft</td><td className="p-4">{c} sq ft</td><td className="p-4">{d} sq ft</td><td className="p-4">On request</td>
                   <td className="p-4"><button onClick={() => onNavigate('/floor-plans')} className="underline decoration-[#C9A86A] underline-offset-4 font-semibold text-[#0B1F3A] cursor-pointer">View floor plans</button></td></tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-[#4A4A44] mt-4">3.5 and 4.5 BHK configurations are also part of the project; please ask for their floor plans and saleable areas.</p>
+          <p className="text-xs text-[#4A4A44] mt-4">Areas in sq ft, rounded, from the project brochure; 3.5 and 4.5 BHK configurations are also part of the project — please ask for their floor plans. Approx. 12 ft floor-to-floor height.</p>
         </div>
       </section>
 
@@ -416,6 +469,15 @@ export const HomePage: React.FC<HomePageProps> = ({
             ))}
           </div>
           <button onClick={() => onNavigate('/amenities')} className="mt-6 text-sm text-[#0B1F3A] underline decoration-[#C9A86A] underline-offset-4 font-semibold cursor-pointer">View amenities &rarr;</button>
+          <div className="mt-12 io-reveal">
+            <h3 className="font-serif text-2xl sm:text-3xl text-[#0B1F3A]">Specifications, saaf shabdon mein</h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+              {[['861 homes','29–32 storey towers, 4 lifts per block'],['Approx. 12 ft','Floor-to-floor height, all blocks'],['RCC shear-wall structure','Earthquake-resistant frame, no brickwork walls'],['Flooring','Vitrified tiles; wooden laminate in master bedroom'],['Air-conditioning','Split AC provision — living + bedrooms'],['Power backup','DG sets; 3 kVA (3/3.5 BHK), 5 kVA (4 BHK)'],['Safety','CCTV at entrances, fire systems as per norms'],['Green measures','Rainwater harvesting, STP reuse, LED common lighting']].map(([t,d]) => (
+                <div key={t} className="glass-panel tilt-card p-4 rounded-xl"><h4 className="text-sm font-bold text-[#0B1F3A]">{t}</h4><p className="text-[11px] text-[#4A4A44] mt-1 leading-snug">{d}</p></div>
+              ))}
+            </div>
+            <p className="text-[11px] text-[#4A4A44] mt-4">Specifications summarised from the project brochure; please confirm against the registered project documents and agreement for sale.</p>
+          </div>
         </div>
       </section>
 
@@ -429,11 +491,17 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
           <div className="bg-[#F7F4EE] rounded-2xl p-5 sm:p-7">
             {[
+              {icon:Route,place:'Yamuna Expressway',distance:'Direct access'},
               {icon:GraduationCap,place:'Galgotias University',distance:'Approx. 4 km'},
-              {icon:MapPin,place:'Pari Chowk, Greater Noida',distance:'Approx. 13 km'},
-              {icon:Route,place:'Noida Expressway',distance:'Approx. 13 km'},
+              {icon:GraduationCap,place:'Gautam Buddha University',distance:'Approx. 6 km'},
+              {icon:Flag,place:'Yamuna Sports City & Buddh Intl. Circuit',distance:'Approx. 7 km'},
+              {icon:MapPin,place:'Pari Chowk, Aqua Line Metro & Noida Expressway',distance:'Approx. 13 km'},
               {icon:Plane,place:'Noida International Airport (Jewar)',distance:'Approx. 33 km'},
-              {icon:Navigation,place:'Indira Gandhi International Airport, Delhi',distance:'Approx. 61 km'},
+              {icon:GraduationCap,place:'Amity University, Noida',distance:'Approx. 35 km'},
+              {icon:MapPin,place:'DLF Mall of India, Sector 18',distance:'Approx. 38 km'},
+              {icon:Route,place:'DND Flyway',distance:'Approx. 40 km'},
+              {icon:Navigation,place:'Connaught Place, Delhi',distance:'Approx. 53 km'},
+              {icon:Plane,place:'Indira Gandhi International Airport, Delhi',distance:'Approx. 61 km'},
             ].map(({icon:Icon,place,distance}) => (
               <div key={place} className="flex items-center justify-between gap-3 py-3.5 border-b border-[#E3DCCB] last:border-0">
                 <span className="flex items-center gap-3 min-w-0"><span className="w-9 h-9 rounded-full bg-[#0B1F3A] flex items-center justify-center shrink-0"><Icon className="w-4 h-4 text-[#DFBF82]" /></span>
@@ -452,10 +520,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           {chapter('—','Gallery','Art Deco, har frame mein.','All images are an artist\u2019s impression and are indicative only.')}
           <div className="grid md:grid-cols-3 gap-3 mt-10">
             {[
-              {src:IMG_TOWERS,alt:"Artist's impression of the DXN Orion towers",cap:'Seven towers',pos:'object-top',span:'md:col-span-2 h-72 sm:h-[28rem]'},
-              {src:IMG_HOME,alt:"Artist's impression of a residence interior at DXN Orion",cap:'Residence views',pos:'object-center',span:'h-72 sm:h-[28rem]'},
-              {src:IMG_CLUB,alt:"Artist's impression of the clubhouse and recreation area at DXN Orion",cap:'Clubhouse & recreation',pos:'object-[center_30%]',span:'h-64 sm:h-80'},
-              {src:IMG_TOWERS,alt:"Artist's impression of DXN Orion towers beside the golf estate",cap:'Golf estate setting',pos:'object-[center_70%]',span:'md:col-span-2 h-64 sm:h-80'},
+              {src:IMG_AERIAL,alt:"Artist's impression aerial view of DXN Orion towers and greens",cap:'Aerial view',pos:'object-center',span:'md:col-span-2 h-72 sm:h-[28rem]'},
+              {src:IMG_HOME,alt:"Artist's impression of pool deck seen from a DXN Orion balcony",cap:'Pool & balcony views',pos:'object-center',span:'h-72 sm:h-[28rem]'},
+              {src:IMG_CLUB,alt:"Artist's impression of the DXN Orion entrance and clubhouse arrival",cap:'The arrival',pos:'object-center',span:'h-64 sm:h-80'},
+              {src:IMG_GOLF,alt:'Greenbay Golf Village greens near DXN Orion',cap:'Golf estate setting',pos:'object-center',span:'md:col-span-2 h-64 sm:h-80'},
             ].map((g) => (
               <figure key={g.cap} className={`image-band relative rounded-2xl overflow-hidden border border-[#E3DCCB] bg-[#0B1F3A] ${g.span}`}>
                 <img alt={g.alt} className={`w-full h-full object-cover ${g.pos}`} loading="lazy" src={g.src} />
@@ -472,7 +540,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* Registered details */}
       <section className="px-4 sm:px-8 py-16 sm:py-24 bg-[#071426]">
         <div className="max-w-7xl mx-auto">
-          {chapter('✓','Trust & Compliance','Kagaz pehle, sapna baad mein.','Marketing website by Elite Capital Advisors, UP RERA Agent Reg. No. [to be supplied]. Not the official project website — see www.dxnorion.com.', true)}
+          {chapter('✓','Trust & Compliance','Kagaz pehle, sapna baad mein.','DXN Orion Sales Desk. Not the official project website — see www.dxnorion.com.', true)}
           <div className="grid md:grid-cols-3 gap-4 mt-10 items-stretch">
             <div className="bg-[#F7F4EE] rounded-2xl p-5 text-center flex flex-col items-center justify-center">
               <span className="bg-white p-2 rounded-lg border border-[#E3DCCB] inline-flex">
@@ -491,7 +559,6 @@ export const HomePage: React.FC<HomePageProps> = ({
                   ['Proposed project start date','17-08-2026'],
                   ['Project address','Plot No. GH-01/TS-06, Greenbay Golf Village, Sector 22D, Yamuna Expressway'],
                   ['Verify at','www.up-rera.in'],
-                  ['UP RERA Agent Reg. No. (Elite Capital Advisors)','[to be supplied]'],
                   ['Collection account details','[to be supplied from UP RERA]'],
                 ].map(([term,value]) => (
                   <div key={term}><dt className="text-[10px] uppercase tracking-widest text-[#DFBF82] font-bold">{term}</dt>
@@ -533,7 +600,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </button>
               <div className="flex items-start gap-2 text-[10px] leading-relaxed text-[#4A4A44] pt-1">
                 <Shield className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#A98A52]" />
-                <span>Marketing website by Elite Capital Advisors, UP RERA Agent Reg. No. [to be supplied]. UP RERA Reg. No. UPRERAPRJ880689/10/2026. No amount is collected on this website.</span>
+                <span>UP RERA Reg. No. UPRERAPRJ880689/10/2026. No amount is collected on this website.</span>
               </div>
             </form>
           </div>
@@ -551,7 +618,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               {q:'What configurations and sizes are available?',a:'3, 3.5, 4 and 4.5 BHK residences in seven Art Deco-inspired towers over approx. 10.5 acres. Saleable areas include 3 BHK at 2,160–2,300 sq ft, 3 BHK + Servant at 2,740–2,865 sq ft and 4 BHK at 3,415 sq ft. Floor plans for all configurations are available on request.'},
               {q:'What is the price?',a:'Price is available on request. Share your details through the enquiry form, call or WhatsApp, and the current price for your preferred configuration will be shared with you.'},
               {q:'What amenities and open space are planned?',a:'Clubhouse and recreation spaces of approx. 50,000 sq ft are planned, within approx. 80% planned open space in the Greenbay Golf Village estate. Please refer to the brochure and registered project documents for the detailed list.'},
-              {q:'Who operates this website?',a:'This is a marketing website by Elite Capital Advisors, UP RERA Agent Reg. No. [to be supplied]. It is not the official project website; the official website is www.dxnorion.com. No advance or booking amount is collected through this website.'},
+              {q:'Who operates this website?',a:'This website is operated by the DXN Orion Sales Desk. It is not the official project website; the official website is www.dxnorion.com. No advance or booking amount is collected through this website.'},
               {q:'How do I get the brochure and floor plans?',a:'Fill in the enquiry form on this page, or contact us by call or WhatsApp. The brochure, floor plans and price on request will be shared with you.'},
             ].map((item) => (
               <details key={item.q} className="group glass-panel rounded-xl overflow-hidden">

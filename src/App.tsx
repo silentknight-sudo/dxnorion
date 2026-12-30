@@ -191,7 +191,7 @@ export default function App() {
       {
         '@type': 'Organization',
         '@id': 'https://www.dxn-orion.com/#organization',
-        name: 'Elite Capital Advisors',
+        name: 'DXN Orion Sales Desk',
         description: 'Operator of this marketing website for DXN Orion. Not the official project website; the official project website is dxnorion.com.',
         url: 'https://www.dxn-orion.com',
         sameAs: ['https://dxnorion.com/', 'https://www.up-rera.in/'],
