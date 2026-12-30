@@ -131,3 +131,48 @@
     repeating-linear-gradient(115deg, rgba(201,168,106,0.07) 0 2px, transparent 2px 72px),
     linear-gradient(160deg, #13294B 0%, #0B1F3A 55%, #071426 100%);
 }
+
+
+/* ---- Builder-plus v2: cinematic chapters (transform/opacity only) ---- */
+/* homepage-scoped only; admin UI untouched */
+.hero-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.6rem, 7.2vw, 5.6rem);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+}
+.chapter-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+  line-height: 1.08;
+  font-weight: 700;
+}
+.deco-divider {
+  display: inline-block;
+  width: clamp(2.5rem, 8vw, 6rem);
+  height: 10px;
+  background:
+    linear-gradient(90deg, #C9A86A, #C9A86A) center / 100% 1px no-repeat,
+    linear-gradient(45deg, transparent 46%, #C9A86A 46% 54%, transparent 54%) center / 10px 10px no-repeat;
+}
+@keyframes kenburns {
+  from { transform: scale(1.02) translateY(0); }
+  to { transform: scale(1.12) translateY(-1.5%); }
+}
+.kenburns {
+  animation: kenburns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes scroll-cue {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(4px); opacity: 0.65; }
+}
+.scroll-cue { animation: scroll-cue 2.2s ease-in-out infinite; }
+.image-band img { transition: transform 1.2s ease; }
+.image-band:hover img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) {
+  .kenburns, .scroll-cue { animation: none; }
+  .image-band img { transition: none; }
+  .image-band:hover img { transform: none; }
+}
