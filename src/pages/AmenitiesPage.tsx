@@ -67,7 +67,7 @@ export const AmenitiesPage: React.FC<AmenitiesPageProps> = ({ onOpenEnquiry }) =
 
       <div className="relative rounded-3xl overflow-hidden border border-[#E5E7EB] mb-10 shadow-2xl">
         <img
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZh4yQ8pDNsgkv2XSHTd53fMGCg7XNEzc1L1W5jf6hqrpE7RKe8LCnoNpwwIHgkCRNn_Vbt3jn361tf5p4Nvxb1zejlam__Uy26CcR2QMDUwEg9RtsibbEla0m04Z-lt-eiQSrE-XwOVLgXGmylZl8s04h_oxrF5WIbhwcmUbMH6HHZd5hg2GDrYjbBJ_6KR-Ei3NbNHdJpDGuYbReHgKC2rPWsYxkWtPaABCDUEVOugSo_ukA9ufC"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZh4yQ8pDNsgkv2XSHTd53fMGCg7XNEzc1L1W5jf6hqrpE7RKe8LCnoNpwwIHgkCRNn_Vbt3jn361tf5p4Nvxb1zejlam__Uy26CcR2QMDUwEg9RtsibbEla0m04Z-lt-eiQSrE-XwOVLgXGmylZl8s04h_oxrF5WIbhwcmUbMH6HHZd5hg2GDrYjbBJ_6KR-Ei3NbNHdJpDGuYbReHgKC2rPWsYxkWtPaABCDUEVOugSo_ukA9ufC=w1600"
           alt="Artist's impression of clubhouse and recreation areas"
           loading="lazy"
           decoding="async"
@@ -142,7 +142,7 @@ export const AmenitiesPage: React.FC<AmenitiesPageProps> = ({ onOpenEnquiry }) =
         <p className="text-xs text-[#4B5563] leading-relaxed">
           Amenities, facilities and open-space areas are subject to promoter confirmation and
           applicable approvals. Images are artist&apos;s impressions. Please verify the final
-          amenity list with Elite Capital Advisors and on www.up-rera.in
+          amenity list with the DXN Orion Sales Desk and on www.up-rera.in
           (UP RERA Reg. No. UPRERAPRJ880689/10/2026 dated 08-10-2026).
         </p>
         <button

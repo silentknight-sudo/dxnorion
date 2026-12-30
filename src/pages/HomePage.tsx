@@ -222,9 +222,12 @@ export const HomePage: React.FC<HomePageProps> = ({
             alt="Artist's impression of DXN Orion residential towers beside a golf estate at dusk"
             className="w-full h-full object-cover object-center text-transparent"
             onError={(e) => { e.currentTarget.style.display = 'none'; }}
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5pTukeE2hQkmXut-7c8iJ0yI61f-uCHv8VYP7ZWazC1nbxF-o6pZvc6bFD3qPLWuYYhW71XwY4fTfHHwN1OAV-ys3BryEpwm_4AYB9zjJIhanugWiuBmzXz-WNtiCeUe6JUKF21nViuaD5Uwoz001Z1sooeyVwR4Dj4g2gtzSFZZ49Rn8E8ypv6H5ci2hAfbohZCltgRHA0jBdnC5NS4fCMwyvXMc1bhWpY6IKdHJeF8ZetQ9hb3d"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5pTukeE2hQkmXut-7c8iJ0yI61f-uCHv8VYP7ZWazC1nbxF-o6pZvc6bFD3qPLWuYYhW71XwY4fTfHHwN1OAV-ys3BryEpwm_4AYB9zjJIhanugWiuBmzXz-WNtiCeUe6JUKF21nViuaD5Uwoz001Z1sooeyVwR4Dj4g2gtzSFZZ49Rn8E8ypv6H5ci2hAfbohZCltgRHA0jBdnC5NS4fCMwyvXMc1bhWpY6IKdHJeF8ZetQ9hb3d=w1600"
+            srcSet="https://lh3.googleusercontent.com/aida-public/AB6AXuD5pTukeE2hQkmXut-7c8iJ0yI61f-uCHv8VYP7ZWazC1nbxF-o6pZvc6bFD3qPLWuYYhW71XwY4fTfHHwN1OAV-ys3BryEpwm_4AYB9zjJIhanugWiuBmzXz-WNtiCeUe6JUKF21nViuaD5Uwoz001Z1sooeyVwR4Dj4g2gtzSFZZ49Rn8E8ypv6H5ci2hAfbohZCltgRHA0jBdnC5NS4fCMwyvXMc1bhWpY6IKdHJeF8ZetQ9hb3d=w480 480w, https://lh3.googleusercontent.com/aida-public/AB6AXuD5pTukeE2hQkmXut-7c8iJ0yI61f-uCHv8VYP7ZWazC1nbxF-o6pZvc6bFD3qPLWuYYhW71XwY4fTfHHwN1OAV-ys3BryEpwm_4AYB9zjJIhanugWiuBmzXz-WNtiCeUe6JUKF21nViuaD5Uwoz001Z1sooeyVwR4Dj4g2gtzSFZZ49Rn8E8ypv6H5ci2hAfbohZCltgRHA0jBdnC5NS4fCMwyvXMc1bhWpY6IKdHJeF8ZetQ9hb3d=w1600 768w"
+            sizes="100vw"
+            fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#071426]/95 via-[#0B1F3A]/55 to-[#0B1F3A]/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#071426]/90 via-[#0B1F3A]/35 to-transparent" />
           <span className="absolute top-3 right-4 text-[10px] tracking-widest uppercase text-white/70">Artist&apos;s impression</span>
         </div>
 
@@ -508,7 +511,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               alt="Artist's impression of clubhouse and pool deck at DXN Orion"
               className="w-full h-56 sm:h-80 object-cover"
               loading="lazy"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZh4yQ8pDNsgkv2XSHTd53fMGCg7XNEzc1L1W5jf6hqrpE7RKe8LCnoNpwwIHgkCRNn_Vbt3jn361tf5p4Nvxb1zejlam__Uy26CcR2QMDUwEg9RtsibbEla0m04Z-lt-eiQSrE-XwOVLgXGmylZl8s04h_oxrF5WIbhwcmUbMH6HHZd5hg2GDrYjbBJ_6KR-Ei3NbNHdJpDGuYbReHgKC2rPWsYxkWtPaABCDUEVOugSo_ukA9ufC"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZh4yQ8pDNsgkv2XSHTd53fMGCg7XNEzc1L1W5jf6hqrpE7RKe8LCnoNpwwIHgkCRNn_Vbt3jn361tf5p4Nvxb1zejlam__Uy26CcR2QMDUwEg9RtsibbEla0m04Z-lt-eiQSrE-XwOVLgXGmylZl8s04h_oxrF5WIbhwcmUbMH6HHZd5hg2GDrYjbBJ_6KR-Ei3NbNHdJpDGuYbReHgKC2rPWsYxkWtPaABCDUEVOugSo_ukA9ufC=w1600"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#071426]/85 via-transparent to-transparent" />
             <figcaption className="absolute bottom-3 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
@@ -618,7 +621,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 alt="Artist's impression of a residence interior at DXN Orion overlooking the golf estate"
                 className="w-full h-60 sm:h-96 object-cover"
                 loading="lazy"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6HwftogRFHzOgLRfLPH-nqLJnnNbwAivmQj-e3eS12gQ28ChzDsQJRxjkHoxhV0oeAqyOzGg3okKjjIqLLjNildWfYZ8kBFzbDt2jTB9kwywbZa_ucL5_F0uxZ40NEoaPzE89CZ4FRuWlf6S-PVkpONhUh2IrQBDibcYV3gpp4XREiDFUow_SoCa8lNpnCvrqwAWBqooWwXEk24FlH84O1Nh0L_4rx3Bh2HLJcve68wdjFR0Kcaul"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6HwftogRFHzOgLRfLPH-nqLJnnNbwAivmQj-e3eS12gQ28ChzDsQJRxjkHoxhV0oeAqyOzGg3okKjjIqLLjNildWfYZ8kBFzbDt2jTB9kwywbZa_ucL5_F0uxZ40NEoaPzE89CZ4FRuWlf6S-PVkpONhUh2IrQBDibcYV3gpp4XREiDFUow_SoCa8lNpnCvrqwAWBqooWwXEk24FlH84O1Nh0L_4rx3Bh2HLJcve68wdjFR0Kcaul=w1600"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#071426]/85 via-transparent to-transparent" />
               <figcaption className="absolute bottom-3 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
@@ -633,7 +636,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   alt="Artist's impression of the DXN Orion towers"
                   className="w-full h-full object-cover object-top"
                   loading="lazy"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5pTukeE2hQkmXut-7c8iJ0yI61f-uCHv8VYP7ZWazC1nbxF-o6pZvc6bFD3qPLWuYYhW71XwY4fTfHHwN1OAV-ys3BryEpwm_4AYB9zjJIhanugWiuBmzXz-WNtiCeUe6JUKF21nViuaD5Uwoz001Z1sooeyVwR4Dj4g2gtzSFZZ49Rn8E8ypv6H5ci2hAfbohZCltgRHA0jBdnC5NS4fCMwyvXMc1bhWpY6IKdHJeF8ZetQ9hb3d"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5pTukeE2hQkmXut-7c8iJ0yI61f-uCHv8VYP7ZWazC1nbxF-o6pZvc6bFD3qPLWuYYhW71XwY4fTfHHwN1OAV-ys3BryEpwm_4AYB9zjJIhanugWiuBmzXz-WNtiCeUe6JUKF21nViuaD5Uwoz001Z1sooeyVwR4Dj4g2gtzSFZZ49Rn8E8ypv6H5ci2hAfbohZCltgRHA0jBdnC5NS4fCMwyvXMc1bhWpY6IKdHJeF8ZetQ9hb3d=w1600"
                 />
                 <figcaption className="absolute bottom-2 left-3 right-3 flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold text-white drop-shadow">Seven towers</span>
@@ -645,7 +648,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   alt="Artist's impression of the clubhouse and recreation area at DXN Orion"
                   className="w-full h-full object-cover"
                   loading="lazy"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZh4yQ8pDNsgkv2XSHTd53fMGCg7XNEzc1L1W5jf6hqrpE7RKe8LCnoNpwwIHgkCRNn_Vbt3jn361tf5p4Nvxb1zejlam__Uy26CcR2QMDUwEg9RtsibbEla0m04Z-lt-eiQSrE-XwOVLgXGmylZl8s04h_oxrF5WIbhwcmUbMH6HHZd5hg2GDrYjbBJ_6KR-Ei3NbNHdJpDGuYbReHgKC2rPWsYxkWtPaABCDUEVOugSo_ukA9ufC"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZh4yQ8pDNsgkv2XSHTd53fMGCg7XNEzc1L1W5jf6hqrpE7RKe8LCnoNpwwIHgkCRNn_Vbt3jn361tf5p4Nvxb1zejlam__Uy26CcR2QMDUwEg9RtsibbEla0m04Z-lt-eiQSrE-XwOVLgXGmylZl8s04h_oxrF5WIbhwcmUbMH6HHZd5hg2GDrYjbBJ_6KR-Ei3NbNHdJpDGuYbReHgKC2rPWsYxkWtPaABCDUEVOugSo_ukA9ufC=w1600"
                 />
                 <figcaption className="absolute bottom-2 left-3 right-3 flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold text-white drop-shadow">Clubhouse &amp; recreation</span>
@@ -666,8 +669,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </span>
             <h2 className="text-2xl sm:text-4xl font-bold text-[#F7F4EE] mt-1">Registered project details</h2>
             <p className="text-sm text-[#F7F4EE]/80 mt-2 max-w-2xl mx-auto">
-              Marketing website by Elite Capital Advisors, UP RERA Agent Reg. No. [to be supplied]. Not the
-              official project website — see{' '}
+              Promoter: Emerald Promoters Pvt. Ltd. Project website — see{' '}
               <a href="https://www.dxnorion.com/" target="_blank" rel="noopener noreferrer" className="underline decoration-[#C9A86A] underline-offset-2 hover:text-[#DFBF82]">
                 www.dxnorion.com
               </a>
@@ -700,7 +702,6 @@ export const HomePage: React.FC<HomePageProps> = ({
                   ['Proposed project start date', '17-08-2026'],
                   ['Project address', 'Plot No. GH-01/TS-06, Greenbay Golf Village, Sector 22D, Yamuna Expressway'],
                   ['Verify at', 'www.up-rera.in'],
-                  ['UP RERA Agent Reg. No. (Elite Capital Advisors)', '[to be supplied]'],
                   ['Collection account details', '[to be supplied from UP RERA]']
                 ].map(([term, value]) => (
                   <div key={term}>
@@ -803,7 +804,6 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="flex items-start justify-center gap-2 text-[10px] leading-relaxed text-[#4A4A44] pt-1 text-center">
                 <Shield className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#A98A52]" />
                 <span>
-                  Marketing website by Elite Capital Advisors, UP RERA Agent Reg. No. [to be supplied].
                   UP RERA Reg. No. UPRERAPRJ880689/10/2026. No amount is collected on this website.
                 </span>
               </div>
@@ -846,7 +846,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               },
               {
                 q: 'Who operates this website?',
-                a: 'This is a marketing website by Elite Capital Advisors, UP RERA Agent Reg. No. [to be supplied]. It is not the official project website; the official website is www.dxnorion.com. No advance or booking amount is collected through this website.'
+                a: 'This website is operated by the DXN Orion Sales Desk for enquiries about the project. It is not the official project website; the official website is www.dxnorion.com. No advance or booking amount is collected through this website.'
               },
               {
                 q: 'How do I get the brochure and floor plans?',

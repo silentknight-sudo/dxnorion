@@ -38,8 +38,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
             <section className="space-y-2">
               <h2 className="font-bold text-base text-[#111827]">1. Who operates this website</h2>
               <p>
-                This website is operated by Elite Capital Advisors (UP RERA agent registration:
-                [to be supplied]). It is not the official website of the project. The promoter
+                This website is operated by the DXN Orion Sales Desk. It is not the official website of the project. The promoter
                 of DXN Orion is Emerald Promoters Pvt. Ltd. The promoter&apos;s website is{' '}
                 <a href="https://dxnorion.com" target="_blank" rel="noopener noreferrer" className="text-[#0E4D92] underline">
                   dxnorion.com
@@ -64,7 +63,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
               <p>Your contact details are used to:</p>
               <ul className="list-disc pl-5 space-y-1">
                 <li>Respond to your enquiry about DXN Orion, including floor plans and price on request.</li>
-                <li>Coordinate a site visit or a call with the Elite Capital Advisors sales desk.</li>
+                <li>Coordinate a site visit or a call with the DXN Orion Sales Desk.</li>
                 <li>Share project information that you have asked for.</li>
               </ul>
               <p>
@@ -87,8 +86,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
               <h2 className="font-bold text-base text-[#111827]">5. Your choices</h2>
               <p>
                 You may ask us to stop contacting you, or to correct or delete the personal
-                information you submitted through this website, by contacting Elite Capital
-                Advisors using the phone or email shown on the contact page.
+                information you submitted through this website, by contacting the DXN Orion Sales Desk using the phone or email shown on the contact page.
               </p>
             </section>
           </>
@@ -97,8 +95,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
             <section className="space-y-2">
               <h2 className="font-bold text-base text-[#111827]">1. Website operator and promoter</h2>
               <p>
-                This website is operated by Elite Capital Advisors (UP RERA agent registration:
-                [to be supplied]) for information purposes. It is not the official website of
+                This website is operated by the DXN Orion Sales Desk for information purposes. It is not the official website of
                 the project. The promoter of DXN Orion is Emerald Promoters Pvt. Ltd., and the
                 promoter&apos;s website is{' '}
                 <a href="https://dxnorion.com" target="_blank" rel="noopener noreferrer" className="text-[#0E4D92] underline">

@@ -452,7 +452,7 @@ app.post('/api/leads', async (req: Request, res: Response) => {
       success: true,
       leadId: leadResult?.id,
       isExisting,
-      message: 'Your enquiry has been received. Elite Capital Advisors will contact you shortly.'
+      message: 'Your enquiry has been received. The DXN Orion Sales Desk will contact you shortly.'
     });
   } catch (error: any) {
     console.error('Error submitting lead:', error);

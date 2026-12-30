@@ -13,17 +13,17 @@ export interface PageSeo {
   bodyHtml?: string;    // static crawlable content placed inside #root
 }
 
-const OPERATOR_LINE = `Marketing website by Elite Capital Advisors, UP RERA Agent Reg. No. [to be supplied]. Not the official project website. Official project website: <a href="https://dxnorion.com/">dxnorion.com</a>`;
+const OPERATOR_LINE = `DXN Orion Sales Desk. Not the official project website. Official project website: <a href="https://dxnorion.com/">dxnorion.com</a>`;
 const RERA_LINE = `Promoter: Emerald Promoters Pvt. Ltd. UP RERA Reg. No. UPRERAPRJ880689/10/2026, dated 08-10-2026, <a href="https://www.up-rera.in/">www.up-rera.in</a>.`;
 const PROJECT_ADDRESS = 'Plot No. GH-01/TS-06, Greenbay Golf Village, Sector 22D, Yamuna Expressway, Greater Noida, Uttar Pradesh, India';
 
 const nav = `<nav aria-label="Main">
   <a href="/">DXN Orion Sector 22D home</a> · <a href="/price-list">DXN Orion price list</a> · <a href="/floor-plans">DXN Orion floor plans</a> ·
   <a href="/amenities">DXN Orion amenities</a> · <a href="/location">Sector 22D location map</a> ·
-  <a href="/blog">Yamuna Expressway property blog</a> · <a href="/faq">DXN Orion FAQs</a> · <a href="/contact">Contact Elite Capital Advisors</a>
+  <a href="/blog">Yamuna Expressway property blog</a> · <a href="/faq">DXN Orion FAQs</a> · <a href="/contact">Contact DXN Orion Sales Desk</a>
 </nav>`;
 
-const footer = `<footer><p>${OPERATOR_LINE}</p><p>${RERA_LINE}</p><address>DXN Orion, ${PROJECT_ADDRESS} · Phone: <a href="tel:+917217227777">+91 72172 27777</a> · Email: <a href="mailto:sales@dxn-orion.com">sales@dxn-orion.com</a></address><p>© 2026 Elite Capital Advisors</p></footer>`;
+const footer = `<footer><p>${OPERATOR_LINE}</p><p>${RERA_LINE}</p><address>DXN Orion, ${PROJECT_ADDRESS} · Phone: <a href="tel:+917217227777">+91 72172 27777</a> · Email: <a href="mailto:sales@dxn-orion.com">sales@dxn-orion.com</a></address><p>© 2026 DXN Orion</p></footer>`;
 
 export function wrapBody(main: string): string {
   return `<header><a href="/"><img src="/logo.png" alt="DXN Orion Yamuna Expressway logo" width="178" height="63" /></a><p>${OPERATOR_LINE}</p>${nav}</header><main>${main}</main>${footer}`;
@@ -74,7 +74,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
 <li>3 BHK with servant room – 2,740 sq ft saleable area</li>
 <li>3 BHK with servant room – 2,865 sq ft saleable area</li>
 </ul>
-<p>These are the 11 plans grouped by tower. Floor plans are artist's impressions; please confirm the exact plan, dimensions and specifications with Elite Capital Advisors and from the promoter / UP RERA project documents. Call <a href="tel:+917217227777">+91 72172 27777</a>. Price on request.</p>`)
+<p>These are the 11 plans grouped by tower. Floor plans are artist's impressions; please confirm the exact plan, dimensions and specifications with the DXN Orion Sales Desk and from the promoter / UP RERA project documents. Call <a href="tel:+917217227777">+91 72172 27777</a>. Price on request.</p>`)
   },
   '/amenities': {
     title: 'DXN Orion Amenities | Clubhouse & Recreation, Sector 22D',
@@ -91,7 +91,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
 <li>Community spaces within the residential development</li>
 </ul>
 <h2>Please Confirm the Detailed List</h2>
-<p>Only the confirmed generic amenities above are listed here. For the complete, confirmed amenity list, specifications and any conditions of use or charges, please refer to the promoter, Emerald Promoters Pvt. Ltd., the official project website <a href="https://dxnorion.com/">dxnorion.com</a> and the UP RERA project documents at <a href="https://www.up-rera.in/">www.up-rera.in</a>, or contact Elite Capital Advisors on <a href="tel:+917217227777">+91 72172 27777</a>.</p>`)
+<p>Only the confirmed generic amenities above are listed here. For the complete, confirmed amenity list, specifications and any conditions of use or charges, please refer to the promoter, Emerald Promoters Pvt. Ltd., the official project website <a href="https://dxnorion.com/">dxnorion.com</a> and the UP RERA project documents at <a href="https://www.up-rera.in/">www.up-rera.in</a>, or contact the DXN Orion Sales Desk on <a href="tel:+917217227777">+91 72172 27777</a>.</p>`)
   },
   '/location': {
     title: 'DXN Orion Location | Sector 22D, Yamuna Expressway',
@@ -122,38 +122,38 @@ export const PAGE_SEO: Record<string, PageSeo> = {
 <p>Distances are approximate and as stated for the project; please verify routes and travel conditions independently.</p>`)
   },
   '/contact': {
-    title: 'Contact Elite Capital Advisors | DXN Orion, Sector 22D',
-    description: 'Contact Elite Capital Advisors, operator of this DXN Orion marketing website, on +91 72172 27777 for price on request, floor plans and site visits.',
+    title: 'Contact DXN Orion Sales Desk | DXN Orion, Sector 22D',
+    description: 'Contact DXN Orion Sales Desk, operator of this DXN Orion marketing website, on +91 72172 27777 for price on request, floor plans and site visits.',
     breadcrumb: 'Contact',
-    bodyHtml: wrapBody(`<h1>Contact Elite Capital Advisors – DXN Orion, Sector 22D</h1>
+    bodyHtml: wrapBody(`<h1>Contact DXN Orion Sales Desk – DXN Orion, Sector 22D</h1>
 <p>${OPERATOR_LINE}</p>
 <p>${RERA_LINE}</p>
-<h2>Elite Capital Advisors Sales Desk</h2>
+<h2>DXN Orion Sales Desk</h2>
 <ul>
 <li>Phone / WhatsApp: <a href="tel:+917217227777">+91 72172 27777</a></li>
 <li>Email: <a href="mailto:sales@dxn-orion.com">sales@dxn-orion.com</a></li>
 <li>UP RERA Agent Reg. No.: [to be supplied]</li>
 </ul>
-<p>Contact the Elite Capital Advisors sales desk for the current price list (price on request), floor plans, the promoter's dated payment plan and site-visit coordination. No advances are accepted on this website.</p>
+<p>Contact the DXN Orion Sales Desk for the current price list (price on request), floor plans, the promoter's dated payment plan and site-visit coordination. No advances are accepted on this website.</p>
 <h2>Project Address</h2>
 <p>${PROJECT_ADDRESS}.</p>
 <p>For the official project website, please visit <a href="https://dxnorion.com/">dxnorion.com</a>. Project details can also be verified on the UP RERA portal at <a href="https://www.up-rera.in/">www.up-rera.in</a> under Reg. No. UPRERAPRJ880689/10/2026.</p>`)
   },
   '/blog': {
     title: 'Yamuna Expressway Property Blog | DXN Orion Insights',
-    description: 'Guides on Yamuna Expressway real estate, Sector 22D, Noida International Airport, YEIDA projects and UP RERA checks, by Elite Capital Advisors.',
+    description: 'Guides on Yamuna Expressway real estate, Sector 22D, Noida International Airport, YEIDA projects and UP RERA checks, by the DXN Orion Sales Desk.',
     breadcrumb: 'Blog'
   },
   '/privacy-policy': {
     title: 'Privacy Policy | DXN Orion Yamuna Expressway',
-    description: 'Privacy policy of this DXN Orion marketing website by Elite Capital Advisors: how enquiry details are collected, used and protected.',
+    description: 'Privacy policy of this DXN Orion website by the DXN Orion Sales Desk: how enquiry details are collected, used and protected.',
     breadcrumb: 'Privacy Policy',
     bodyHtml: wrapBody(`<h1>Privacy Policy &amp; Data Protection</h1>
 <p>Last updated: 30 December 2026.</p>
 <p>${OPERATOR_LINE}</p>
 <p>${RERA_LINE}</p>
 <h2>1. Commitment to Privacy</h2>
-<p>Elite Capital Advisors, the operator of this marketing website for DXN Orion (Sector 22D, Yamuna Expressway), respects your privacy and is committed to safeguarding personal information collected through this website.</p>
+<p>The DXN Orion Sales Desk, operator of this website for DXN Orion (Sector 22D, Yamuna Expressway), respects your privacy and is committed to safeguarding personal information collected through this website.</p>
 <h2>2. Information We Collect</h2>
 <p>When you enquire about DXN Orion, we may collect your name, contact phone number, email address, preferred apartment configuration, and marketing referral data (such as UTM attribution parameters), along with any message you choose to send us.</p>
 <h2>3. Purpose of Data Processing</h2>
@@ -161,7 +161,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
 <h2>4. Sharing of Information</h2>
 <p>We do not sell, rent or lease your personal information to third-party telemarketers or advertisers. Your enquiry details may be shared with the promoter, Emerald Promoters Pvt. Ltd., and with service providers who help us operate this website and respond to enquiries, only as needed for those purposes.</p>
 <h2>5. Communications</h2>
-<p>By submitting an enquiry, you agree that Elite Capital Advisors may contact you by phone, WhatsApp, SMS or email about DXN Orion. You may ask us to stop marketing communications at any time by contacting us on <a href="tel:+917217227777">+91 72172 27777</a> or <a href="mailto:sales@dxn-orion.com">sales@dxn-orion.com</a>.</p>
+<p>By submitting an enquiry, you agree that the DXN Orion Sales Desk may contact you by phone, WhatsApp, SMS or email about DXN Orion. You may ask us to stop marketing communications at any time by contacting us on <a href="tel:+917217227777">+91 72172 27777</a> or <a href="mailto:sales@dxn-orion.com">sales@dxn-orion.com</a>.</p>
 <h2>6. Data Security and Retention</h2>
 <p>We take reasonable measures to protect the information we hold and retain enquiry records only for as long as needed for the purposes above or as required by law.</p>
 <h2>7. Your Rights and Contact</h2>
@@ -171,16 +171,16 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/disclaimer': {
     title: 'Disclaimer & RERA Notice | DXN Orion Sector 22D',
-    description: 'Disclaimer and UP RERA notice for DXN Orion, Sector 22D: operator Elite Capital Advisors, promoter Emerald Promoters Pvt. Ltd., Reg. No. UPRERAPRJ880689/10/2026.',
+    description: 'Disclaimer and UP RERA notice for DXN Orion, Sector 22D: DXN Orion Sales Desk, promoter Emerald Promoters Pvt. Ltd., Reg. No. UPRERAPRJ880689/10/2026.',
     breadcrumb: 'Disclaimer',
     bodyHtml: wrapBody(`<h1>Statutory Disclaimer &amp; Compliance</h1>
 <p>Last updated: 30 December 2026.</p>
 <h2>1. Marketing Website Notice</h2>
-<p>${OPERATOR_LINE} This website is a marketing website operated by Elite Capital Advisors for informational purposes. It is not the official project website; the official project website is <a href="https://dxnorion.com/">dxnorion.com</a>. Nothing on this website constitutes a booking offer, contract or guarantee of allotment.</p>
+<p>${OPERATOR_LINE} This website is a marketing website operated by the DXN Orion Sales Desk for informational purposes. It is not the official project website; the official project website is <a href="https://dxnorion.com/">dxnorion.com</a>. Nothing on this website constitutes a booking offer, contract or guarantee of allotment.</p>
 <h2>2. UP RERA Registration</h2>
 <p>DXN Orion, at ${PROJECT_ADDRESS}, is a RERA-registered project. UP RERA Reg. No. UPRERAPRJ880689/10/2026, dated 08-10-2026. Promoter: Emerald Promoters Pvt. Ltd. Project details are available on the UP RERA portal at <a href="https://www.up-rera.in/">www.up-rera.in</a>; please verify all details there, including the registration certificate, sanctioned plans, specifications, price and payment plan, before making any decision.</p>
 <h2>3. Price and Payment Plan</h2>
-<p>Price is on request. No price, payment plan or offer is stated on this website unless it is part of a current, dated price list or payment plan supplied by the promoter. Please ask Elite Capital Advisors for the promoter's current dated documents.</p>
+<p>Price is on request. No price, payment plan or offer is stated on this website unless it is part of a current, dated price list or payment plan supplied by the promoter. Please ask the DXN Orion Sales Desk for the promoter's current dated documents.</p>
 <h2>4. No Advances Accepted on This Website</h2>
 <p>No advances, booking amounts or allotments are accepted on this website. Submitting an enquiry form only registers your interest in receiving information and does not reserve or allot any unit.</p>
 <h2>5. Artist's Impressions and Specifications</h2>
@@ -188,11 +188,11 @@ export const PAGE_SEO: Record<string, PageSeo> = {
 <h2>6. Distances</h2>
 <p>Distances shown on this website, including Noida International Airport approx. 33 km and Pari Chowk approx. 13 km, are approximate and should be verified independently.</p>
 <h2>7. Contact</h2>
-<p>Elite Capital Advisors, UP RERA Agent Reg. No. [to be supplied] · Phone: <a href="tel:+917217227777">+91 72172 27777</a> · Email: <a href="mailto:sales@dxn-orion.com">sales@dxn-orion.com</a>.</p>`)
+<p>DXN Orion Sales Desk · Phone: <a href="tel:+917217227777">+91 72172 27777</a> · Email: <a href="mailto:sales@dxn-orion.com">sales@dxn-orion.com</a>.</p>`)
   },
   '/thank-you': {
     title: 'Thank You | DXN Orion',
-    description: 'Thank you for your interest in DXN Orion, Sector 22D, Yamuna Expressway. Elite Capital Advisors will contact you shortly.',
+    description: 'Thank you for your interest in DXN Orion, Sector 22D, Yamuna Expressway. The DXN Orion Sales Desk will contact you shortly.',
     noindex: true
   }
 };
@@ -201,15 +201,15 @@ export const PAGE_SEO: Record<string, PageSeo> = {
 export interface FaqItem { question: string; answer: string }
 
 export const FAQ_ITEMS: FaqItem[] = [
-  { question: 'What is DXN Orion (Orion DXN)?', answer: 'DXN Orion, also searched as Orion DXN or Orion Yamuna Expressway, is a RERA-registered residential project of 3, 3.5, 4 and 4.5 BHK residences in 7 Art Deco-inspired towers in Sector 22D, Yamuna Expressway, Greater Noida. The promoter is Emerald Promoters Pvt. Ltd. This marketing website is operated by Elite Capital Advisors and is not the official project website; the official project website is dxnorion.com.' },
+  { question: 'What is DXN Orion (Orion DXN)?', answer: 'DXN Orion, also searched as Orion DXN or Orion Yamuna Expressway, is a RERA-registered residential project of 3, 3.5, 4 and 4.5 BHK residences in 7 Art Deco-inspired towers in Sector 22D, Yamuna Expressway, Greater Noida. The promoter is Emerald Promoters Pvt. Ltd. This marketing website is operated by the DXN Orion Sales Desk and is not the official project website; the official project website is dxnorion.com.' },
   { question: 'Is DXN Orion RERA registered?', answer: 'Yes. DXN Orion is registered with UP RERA, Reg. No. UPRERAPRJ880689/10/2026, dated 08-10-2026. Details are available at www.up-rera.in. The promoter is Emerald Promoters Pvt. Ltd.' },
   { question: 'Where exactly is DXN Orion located?', answer: 'DXN Orion is at Plot No. GH-01/TS-06, Greenbay Golf Village, Sector 22D, Yamuna Expressway, Greater Noida, Uttar Pradesh, with direct access to the Yamuna Expressway. Pari Chowk, Greater Noida is approx. 13 km away.' },
   { question: 'What apartment sizes are available at DXN Orion?', answer: 'Saleable areas are: 3 BHK 2,160, 2,230, 2,250 and 2,300 sq ft (Prestige & Monarch, Blocks A & B, and Elegant & Regal, Blocks C & D); 3 BHK with servant room 2,740 and 2,865 sq ft (Princely & Imperial, Blocks F & G); and 4 BHK 3,415 sq ft (Majestic, Block E) - 11 plans grouped by tower.' },
-  { question: 'What is the DXN Orion price list?', answer: 'Price is on request. Please contact Elite Capital Advisors on +91 72172 27777 for the current price list supplied by the promoter, Emerald Promoters Pvt. Ltd.' },
-  { question: 'What payment plans are available?', answer: 'Please ask Elite Capital Advisors for the payment plan in the promoter\'s current dated price list / payment-plan document. No payment-plan terms are stated on this website until that dated document is supplied, and no advances are accepted on this website.' },
+  { question: 'What is the DXN Orion price list?', answer: 'Price is on request. Please contact the DXN Orion Sales Desk on +91 72172 27777 for the current price list supplied by the promoter, Emerald Promoters Pvt. Ltd.' },
+  { question: 'What payment plans are available?', answer: 'Please ask the DXN Orion Sales Desk for the payment plan in the promoter\'s current dated price list / payment-plan document. No payment-plan terms are stated on this website until that dated document is supplied, and no advances are accepted on this website.' },
   { question: 'How big is the DXN Orion project?', answer: 'The project is planned on approx. 10.5 acres with 7 Art Deco-inspired towers, approx. 80% planned open space, and a clubhouse and recreation area of approx. 50,000 sq ft.' },
   { question: 'How far is DXN Orion from Noida International Airport?', answer: 'Noida International Airport is approx. 33 km from DXN Orion, Sector 22D, Yamuna Expressway. IGI Airport, Delhi is approx. 61 km away and the DND Flyway approx. 40 km.' },
-  { question: 'How do I get the DXN Orion brochure and floor plans?', answer: 'Contact Elite Capital Advisors, the operator of this marketing website, on +91 72172 27777 or sales@dxn-orion.com. UP RERA Agent Reg. No. [to be supplied]. The official project website is dxnorion.com.' }
+  { question: 'How do I get the DXN Orion brochure and floor plans?', answer: 'Contact DXN Orion Sales Desk, the operator of this marketing website, on +91 72172 27777 or sales@dxn-orion.com. The official project website is dxnorion.com.' }
 ];
 
 const faqHtml = FAQ_ITEMS.map(f => `<h3>${f.question}</h3>\n<p>${f.answer}</p>`).join('\n');
@@ -237,9 +237,9 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
 <tr><td>4 BHK</td><td>Majestic (E)</td><td>3,415 sq ft</td><td>Price on request</td></tr>
 </tbody>
 </table>
-<p>The project also offers 3.5 and 4.5 BHK configurations; please ask Elite Capital Advisors for the corresponding plans and current pricing.</p>
+<p>The project also offers 3.5 and 4.5 BHK configurations; please ask the DXN Orion Sales Desk for the corresponding plans and current pricing.</p>
 <h2>Payment Plan</h2>
-<p>Please ask Elite Capital Advisors for the payment plan in the promoter's current dated price list / payment-plan document. No payment-plan terms are stated on this page until that dated document is supplied. No advances are accepted on this website.</p>
+<p>Please ask the DXN Orion Sales Desk for the payment plan in the promoter's current dated price list / payment-plan document. No payment-plan terms are stated on this page until that dated document is supplied. No advances are accepted on this website.</p>
 <p>Call <a href="tel:+917217227777">+91 72172 27777</a> or email <a href="mailto:sales@dxn-orion.com">sales@dxn-orion.com</a> to request the current DXN Orion price list and floor plans.</p>`
   },
   '/faq': {
@@ -265,7 +265,7 @@ export const NOT_FOUND_SEO: PageSeo = {
 export function categorySeo(name: string, description: string): PageSeo {
   return {
     title: `${name} | Yamuna Expressway Blog – DXN Orion`.slice(0, 65),
-    description: `${description} Articles from Elite Capital Advisors on DXN Orion, Sector 22D, Yamuna Expressway.`.slice(0, 160),
+    description: `${description} Articles from the DXN Orion Sales Desk on DXN Orion, Sector 22D, Yamuna Expressway.`.slice(0, 160),
     breadcrumb: name
   };
 }
