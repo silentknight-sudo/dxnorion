@@ -30,7 +30,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, activePath = '/',
 
   return (
     <header className="sticky top-0 z-40 w-full shadow-md shadow-black/10">
-
+      {/* Top marketing strip removed per Shivam (30 Dec 2026); RERA badge/QR/footer identity retained */}
       {/* Main bar */}
       <div className="bg-[#0B1F3A] border-b border-[#C9A86A]/40 px-4 py-2.5">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
