@@ -301,7 +301,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ slug, onNavigate, on
           Enquire About DXN Orion
         </h3>
         <p className="text-xs text-[#4B5563] mt-1 max-w-md mx-auto">
-          Connect with the Elite Capital Advisors sales desk for floor plans and price on request. This website is not the official website of the project; promoter: Emerald Promoters Pvt. Ltd.
+          Connect with the DXN Orion Sales Desk for floor plans and price on request. This website is not the official website of the project; promoter: Emerald Promoters Pvt. Ltd.
         </p>
         <button
           onClick={() => onOpenEnquiry(`Blog Footer CTA: ${post.title}`)}

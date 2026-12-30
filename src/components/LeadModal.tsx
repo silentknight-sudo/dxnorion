@@ -233,7 +233,6 @@ export const LeadModal: React.FC<LeadModalProps> = ({
               <div className="flex items-start justify-center gap-1.5 text-[9px] leading-relaxed text-[#4A4A44] pt-1 text-center">
                 <Shield className="w-3 h-3 mt-0.5 shrink-0 text-[#A98A52]" />
                 <span>
-                  Marketing website by Elite Capital Advisors, UP RERA Agent Reg. No. [to be supplied].
                   UP RERA Reg. No. UPRERAPRJ880689/10/2026.
                 </span>
               </div>

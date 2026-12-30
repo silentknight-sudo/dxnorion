@@ -81,10 +81,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </a>
               .
             </p>
-            <p className="text-[11px] leading-relaxed">
-              Marketing website by Elite Capital Advisors, UP RERA Agent Reg. No. [to be supplied]. Not the
-              official project website.
-            </p>
           </div>
         </div>
 
@@ -105,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </div>
 
         <div className="border-t border-white/10 pt-4 flex flex-col sm:flex-row items-center justify-between text-[10px] gap-2">
-          <p>© 2026 Elite Capital Advisors. All rights reserved.</p>
+          <p>© 2026 DXN Orion. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <button onClick={() => handleNavClick('/privacy-policy')} className="hover:text-[#DFBF82] transition-colors cursor-pointer">
               Privacy Policy

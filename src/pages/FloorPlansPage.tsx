@@ -155,7 +155,7 @@ export const FloorPlansPage: React.FC<FloorPlansPageProps> = ({ onOpenEnquiry })
             </h2>
             <p className="text-xs text-[#4B5563] mt-1">
               Saleable area · Price on request. Detailed floor plans are shared by the
-              Elite Capital Advisors sales desk on enquiry.
+              DXN Orion Sales Desk on enquiry.
             </p>
           </div>
           <button
@@ -190,7 +190,7 @@ export const FloorPlansPage: React.FC<FloorPlansPageProps> = ({ onOpenEnquiry })
           <span>
             Plans and images shown or shared are artist&apos;s impressions and indicative only.
             Please verify configuration, saleable area, specifications and availability with
-            Elite Capital Advisors and against the project details on www.up-rera.in before
+            the DXN Orion Sales Desk and against the project details on www.up-rera.in before
             making any decision. Promoter: Emerald Promoters Pvt. Ltd.
           </span>
         </p>

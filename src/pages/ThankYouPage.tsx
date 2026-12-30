@@ -49,7 +49,7 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({
             Thank You!
           </h1>
           <p className="text-xs text-[#4B5563] mt-2 leading-relaxed">
-            Thank you for your enquiry about DXN Orion. Elite Capital Advisors will contact you shortly. No booking or advance has been accepted through this website.
+            Thank you for your enquiry about DXN Orion. The DXN Orion Sales Desk will contact you shortly. No booking or advance has been accepted through this website.
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({
 
         <div className="pt-2 text-[9px] text-[#4B5563] flex items-center justify-center gap-1">
           <ShieldCheck className="w-3.5 h-3.5 text-[#0E4D92]" />
-          <span>Elite Capital Advisors · UP RERA Reg. No. UPRERAPRJ880689/10/2026 · www.up-rera.in</span>
+          <span>DXN Orion Sales Desk · UP RERA Reg. No. UPRERAPRJ880689/10/2026 · www.up-rera.in</span>
         </div>
       </div>
     </div>

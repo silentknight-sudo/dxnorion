@@ -125,13 +125,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       {/* Header */}
       <div className="text-center mb-8">
         <span className="text-[10px] sm:text-xs font-bold text-[#0E4D92] uppercase tracking-widest block mb-1">
-          Elite Capital Advisors
+          DXN Orion Sales Desk
         </span>
         <h1 className="text-3xl sm:text-4xl font-bold text-[#111827]">
           Contact Us About DXN Orion
         </h1>
         <p className="text-xs sm:text-sm text-[#4B5563] mt-2 max-w-xl mx-auto">
-            This website is operated by Elite Capital Advisors (UP RERA agent registration: [to be supplied]) and is not the official website of the project. Promoter: Emerald Promoters Pvt. Ltd. UP RERA Reg. No. UPRERAPRJ880689/10/2026 dated 08-10-2026 · www.up-rera.in · Promoter website: dxnorion.com
+            This website is operated by the DXN Orion Sales Desk and is not the official website of the project. Promoter: Emerald Promoters Pvt. Ltd. UP RERA Reg. No. UPRERAPRJ880689/10/2026 dated 08-10-2026 · www.up-rera.in · Promoter website: dxnorion.com
         </p>
       </div>
 
@@ -210,7 +210,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           </div>
 
           <div className="glass-panel p-5 rounded-2xl border border-[#E5E7EB] text-xs space-y-2 text-[#4B5563] leading-relaxed">
-            <p><span className="font-bold text-[#111827]">Website operator:</span> Elite Capital Advisors (UP RERA agent registration: [to be supplied]). This is not the official website of the project.</p>
+            <p><span className="font-bold text-[#111827]">Sales desk:</span> DXN Orion Sales Desk. This is not the official website of the project.</p>
             <p><span className="font-bold text-[#111827]">Promoter:</span> Emerald Promoters Pvt. Ltd.</p>
             <p><span className="font-bold text-[#111827]">UP RERA:</span> Reg. No. UPRERAPRJ880689/10/2026 dated 08-10-2026 · www.up-rera.in</p>
             <p><span className="font-bold text-[#111827]">Promoter website:</span>{' '}
@@ -225,7 +225,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             Request a Callback
           </h3>
           <p className="text-xs text-[#4B5563] mb-4">
-            Share your details and Elite Capital Advisors will contact you about DXN Orion. Price on request.
+            Share your details and the DXN Orion Sales Desk will contact you about DXN Orion. Price on request.
           </p>
 
           {error && (
@@ -296,7 +296,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
             <div className="flex items-center justify-center gap-1.5 text-[9px] text-[#4B5563] pt-1">
               <ShieldCheck className="w-3.5 h-3.5 text-[#0E4D92]" />
-              <span>Operated by Elite Capital Advisors · Agent reg. [to be supplied] · Promoter: Emerald Promoters Pvt. Ltd.</span>
+              <span>DXN Orion Sales Desk · Promoter: Emerald Promoters Pvt. Ltd.</span>
             </div>
           </form>
         </div>

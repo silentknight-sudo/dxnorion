@@ -30,25 +30,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenEnquiry, activePath = '/',
 
   return (
     <header className="sticky top-0 z-40 w-full shadow-md shadow-black/10">
-      {/* Compliance strip — visible without scrolling, wraps on mobile */}
-      <div className="bg-[#071426] text-[#F7F4EE] border-b border-[#C9A86A]/50 px-3 py-1.5">
-        <p className="max-w-6xl mx-auto text-[10px] leading-tight text-center sm:text-left">
-          Marketing website by Elite Capital Advisors, UP RERA Agent Reg. No. [to be supplied]. Not the
-          official project website.{' '}
-          <span className="whitespace-nowrap font-semibold text-[#DFBF82]">
-            UP RERA Reg. No. UPRERAPRJ880689/10/2026
-          </span>{' '}
-          ·{' '}
-          <a
-            href="https://www.dxnorion.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline decoration-[#C9A86A] underline-offset-2 hover:text-[#DFBF82]"
-          >
-            www.dxnorion.com
-          </a>
-        </p>
-      </div>
 
       {/* Main bar */}
       <div className="bg-[#0B1F3A] border-b border-[#C9A86A]/40 px-4 py-2.5">
