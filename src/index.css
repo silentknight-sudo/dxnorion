@@ -1,75 +1,120 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #0E4D92;
-  --color-brand-dark: #0A3A6E;
-  --color-cta: #F26522;
-  --color-cta-dark: #D9541A;
-  --color-ink: #111827;
-  --color-body: #4B5563;
-  --color-line: #E5E7EB;
-  --color-alt: #F4F6FA;
-  --font-sans: "Poppins", "Open Sans", system-ui, sans-serif;
-  --font-serif: "Poppins", "Open Sans", system-ui, sans-serif;
+  --color-brand: #0B1F3A;
+  --color-brand-dark: #071426;
+  --color-cta: #C9A86A;
+  --color-cta-dark: #A98A52;
+  --color-ink: #14213A;
+  --color-body: #4A4A44;
+  --color-line: #E3DCCB;
+  --color-alt: #F7F4EE;
+  --color-gold: #C9A86A;
+  --color-ivory: #F7F4EE;
+  --font-sans: "Open Sans", "Poppins", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    background-color: #FFFFFF;
-    color: #111827;
-    font-family: 'Open Sans', system-ui, sans-serif;
+    background-color: #F7F4EE;
+    color: #14213A;
+    font-family: "Open Sans", "Poppins", system-ui, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
   h1, h2, h3, h4 {
-    font-family: 'Poppins', system-ui, sans-serif;
-    letter-spacing: -0.01em;
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    letter-spacing: 0.01em;
+    color: inherit;
+  }
+  img {
+    max-width: 100%;
+  }
+  :focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-/* Plain white card (was glassmorphism) */
+/* Ivory card on the light theme (class name kept for existing pages) */
 .glass-panel {
-  background: #FFFFFF;
-  border: 1px solid #E5E7EB;
-  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.06), 0 4px 12px rgba(17, 24, 39, 0.04);
+  background: #FFFDF8;
+  border: 1px solid #E3DCCB;
+  box-shadow: 0 1px 3px rgba(11, 31, 58, 0.06), 0 10px 28px rgba(11, 31, 58, 0.06);
 }
 
 .glass-panel-hover:hover {
-  border-color: #0E4D92;
-  box-shadow: 0 6px 20px rgba(14, 77, 146, 0.12);
+  border-color: #C9A86A;
+  box-shadow: 0 8px 24px rgba(11, 31, 58, 0.12);
 }
 
-/* Solid CTA (was gold gradient) */
+/* Gold-to-navy call to action */
 .gold-gradient-bg {
-  background: #F26522;
-  color: #FFFFFF !important;
+  background: linear-gradient(135deg, #DFBF82 0%, #C9A86A 55%, #0B1F3A 160%);
+  color: #0B1F3A !important;
 }
-.gold-gradient-bg:hover { background: #D9541A; }
+.gold-gradient-bg:hover {
+  background: linear-gradient(135deg, #EAD09A 0%, #C9A86A 60%, #0B1F3A 150%);
+}
 
 .gold-text-gradient {
-  color: #F26522;
+  background: linear-gradient(120deg, #A98A52, #C9A86A 55%, #0B1F3A 140%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .gold-border-glow {
-  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.08);
+  border-color: #C9A86A;
+  box-shadow: 0 4px 18px rgba(201, 168, 106, 0.28);
 }
 
-/* Blog HTML saved in Firestore still carries dark-theme utility classes; map them to the light theme. */
-.post-body [class*="text-[#F7F4EE]"] { color: #111827; }
-.post-body [class*="text-[#94A3B8]"] { color: #4B5563; }
-.post-body [class*="text-[#C9A86A]"], .post-body [class*="text-[#DFBF82]"] { color: #0E4D92; }
-.post-body [class*="text-[#0B1426]"] { color: #FFFFFF; }
-.post-body [class*="bg-[#111D36]"], .post-body [class*="bg-[#0B1426]"] { background-color: #F4F6FA; }
-.post-body [class*="border-[#C9A86A]"] { border-color: #E5E7EB; }
-.post-body { color: #374151; }
-.post-body h2, .post-body h3 { color: #111827; font-weight: 700; margin-top: 1.25em; }
+/* Reveal-on-load utilities (no JavaScript required) */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  animation: reveal-up 0.7s ease-out both;
+}
+.reveal-delay-1 { animation: reveal-up 0.7s ease-out 0.12s both; }
+.reveal-delay-2 { animation: reveal-up 0.7s ease-out 0.24s both; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-delay-1, .reveal-delay-2 {
+    animation: none;
+  }
+}
+
+/* Blog HTML saved in Firestore still carries older utility classes; map them to the ivory theme. */
+.post-body [class*="text-[#F7F4EE]"] { color: #14213A; }
+.post-body [class*="text-[#94A3B8]"] { color: #4A4A44; }
+.post-body [class*="text-[#C9A86A]"], .post-body [class*="text-[#DFBF82]"] { color: #A98A52; }
+.post-body [class*="text-[#0B1426]"] { color: #F7F4EE; }
+.post-body [class*="bg-[#111D36]"], .post-body [class*="bg-[#0B1426]"] { background-color: #0B1F3A; }
+.post-body [class*="border-[#C9A86A]"] { border-color: #E3DCCB; }
+.post-body { color: #33383F; }
+.post-body h2, .post-body h3 { color: #0B1F3A; font-weight: 700; margin-top: 1.25em; }
 .post-body h2 { font-size: 1.35rem; }
 .post-body h3 { font-size: 1.1rem; }
-.post-body a { color: #0E4D92; text-decoration: underline; }
+.post-body a { color: #0B1F3A; text-decoration: underline; text-decoration-color: #C9A86A; }
 .post-body ul { list-style: disc; padding-left: 1.25rem; }
 .post-body ol { list-style: decimal; padding-left: 1.25rem; }
 .post-body table { width: 100%; border-collapse: collapse; }
-.post-body th, .post-body td { border: 1px solid #E5E7EB; padding: 0.5rem; text-align: left; }
-.post-body th { background: #F4F6FA; }
+.post-body th, .post-body td { border: 1px solid #E3DCCB; padding: 0.5rem; text-align: left; }
+.post-body th { background: #F7F4EE; }
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -77,4 +122,12 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Art-Deco hero backdrop: visible even if the render image fails to load */
+.deco-hero-bg {
+  background:
+    radial-gradient(ellipse 70% 45% at 78% 18%, rgba(201,168,106,0.35), transparent 60%),
+    repeating-linear-gradient(115deg, rgba(201,168,106,0.07) 0 2px, transparent 2px 72px),
+    linear-gradient(160deg, #13294B 0%, #0B1F3A 55%, #071426 100%);
 }

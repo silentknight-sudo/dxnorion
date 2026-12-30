@@ -74,7 +74,7 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({
           Yamuna Expressway Real Estate Blog
         </h1>
         <p className="text-xs sm:text-sm text-[#4B5563] mt-2 max-w-xl mx-auto">
-          In-depth research on Jewar Airport, Sector 22D growth dynamics, RERA guidelines, and pre-launch property investment in Greater Noida.
+          Articles on Noida International Airport, Sector 22D, RERA guidelines and property in Greater Noida.
         </p>
       </div>
 
@@ -153,9 +153,11 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({
                   <img
                     src={featuredPost.coverImageUrl}
                     alt={featuredPost.coverImageAlt}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-3 left-3 bg-white backdrop-blur-md px-3 py-1 rounded-full border border-[#E5E7EB] text-[10px] text-[#0E4D92] font-bold uppercase">
+                  <div className="absolute top-3 left-3 bg-white px-3 py-1 rounded-full border border-[#E5E7EB] text-[10px] text-[#0E4D92] font-bold uppercase">
                     Featured Analysis
                   </div>
                 </div>
@@ -206,9 +208,11 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({
                     <img
                       src={post.coverImageUrl}
                       alt={post.coverImageAlt}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-2.5 left-2.5 bg-white backdrop-blur-md px-2.5 py-0.5 rounded-full text-[9px] text-[#0E4D92] font-bold uppercase">
+                    <div className="absolute top-2.5 left-2.5 bg-white px-2.5 py-0.5 rounded-full text-[9px] text-[#0E4D92] font-bold uppercase">
                       {post.categoryName}
                     </div>
                   </div>
@@ -248,16 +252,16 @@ export const BlogListPage: React.FC<BlogListPageProps> = ({
       <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-[#0E4D92] mt-14 text-center max-w-xl mx-auto">
         <Sparkles className="w-6 h-6 text-[#0E4D92] mx-auto mb-2" />
         <h3 className="font-bold text-lg text-[#111827]">
-          Stay Ahead of Yamuna Expressway Price Revisions
+          Stay Updated on the Yamuna Expressway
         </h3>
         <p className="text-xs text-[#4B5563] mt-1">
-          Receive quarterly infrastructure milestones, airport operational updates, and confidential pre-launch price sheets directly.
+          Receive infrastructure and airport updates and project information about DXN Orion. Price on request.
         </p>
         <button
-          onClick={() => onOpenEnquiry('Blog Newsletter & Market Intelligence Dossier')}
+          onClick={() => onOpenEnquiry('Blog Updates Enquiry')}
           className="mt-4 py-2.5 px-8 rounded-xl gold-gradient-bg text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-black/5 cursor-pointer"
         >
-          Subscribe to Investor Updates
+          Request Updates
         </button>
       </div>
     </div>

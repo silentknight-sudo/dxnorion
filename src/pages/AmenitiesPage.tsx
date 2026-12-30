@@ -1,150 +1,111 @@
 import React, { useState } from 'react';
-import {
-  Crown, Waves, Dumbbell, Sparkle, Baby, CloudSun, Flower2, ShieldCheck,
-  Coffee, Film, Utensils, Music, Bike, Zap, Wifi, Award
-} from 'lucide-react';
+import { Crown, Flower2, Sparkle, Trees, Waves, ShieldCheck } from 'lucide-react';
 
 interface AmenitiesPageProps {
   onOpenEnquiry: (contextTitle: string) => void;
   onNavigate: (path: string) => void;
 }
 
-export const AmenitiesPage: React.FC<AmenitiesPageProps> = ({ onOpenEnquiry, onNavigate }) => {
-  const [filter, setFilter] = useState<'all' | 'club' | 'wellness' | 'sports' | 'nature'>('all');
+export const AmenitiesPage: React.FC<AmenitiesPageProps> = ({ onOpenEnquiry }) => {
+  const [filter, setFilter] = useState<'all' | 'club' | 'wellness' | 'nature'>('all');
 
   const amenities = [
     {
       icon: Crown,
-      title: '60,000 Sq.Ft. Palatial Clubhouse',
+      title: 'Approx. 50,000 Sq. Ft. Clubhouse & Recreation',
       category: 'club',
-      desc: 'Three-tiered architectural marvel housing a grand ballroom, private cigar lounge, and temperature-controlled atrium.'
+      desc: 'Clubhouse and recreation spaces planned across approx. 50,000 sq. ft. within the development.'
     },
     {
       icon: Waves,
-      title: 'Olympic-Length Infinity Lap Pool',
-      category: 'wellness',
-      desc: 'Heated luxury pool with zero-edge horizon spillover, submerged lounging cabanas, and integrated jacuzzi jets.'
-    },
-    {
-      icon: Dumbbell,
-      title: 'Technogym Fitness Studio',
-      category: 'sports',
-      desc: 'Biometrically equipped cardiovascular and strength zones curated with world-class Italian Technogym machinery.'
-    },
-    {
-      icon: Sparkle,
-      title: 'Ayurvedic Wellness Spa & Hammam',
-      category: 'wellness',
-      desc: 'Dedicated herbal hydrotherapy chambers, eucalyptus steam rooms, Finnish pine saunas, and private therapy suites.'
-    },
-    {
-      icon: CloudSun,
-      title: 'Rooftop Sky Observatory',
-      category: 'nature',
-      desc: 'Elevated astronomical stargazing terrace fitted with high-magnification automated celestial telescopes.'
-    },
-    {
-      icon: Baby,
-      title: 'Toddler Splash & Montessori Arena',
-      category: 'sports',
-      desc: 'Safe anti-microbial indoor sensory play zone, zero-depth water jets, and supervised crèche facility.'
+      title: 'Resort-Inspired Recreation',
+      category: 'club',
+      desc: 'Leisure and recreation areas planned in a resort-inspired setting for residents.'
     },
     {
       icon: Flower2,
-      title: 'Aromatic Zen Botanical Gardens',
+      title: 'Landscaped Gardens',
       category: 'nature',
-      desc: 'Over 80% open lush terrain with lavender pathways, reflexology walking trails, and open-air yoga pavilions.'
+      desc: 'Landscaped gardens and green surroundings woven through the residential development.'
     },
     {
-      icon: Film,
-      title: 'Private Dolby Atmos Screening Theatre',
-      category: 'club',
-      desc: 'Acoustically treated 32-seater private auditorium with plush leather recliners and 4K laser projection.'
+      icon: Sparkle,
+      title: 'Wellness Facilities',
+      category: 'wellness',
+      desc: 'Wellness facilities planned as part of the clubhouse and recreation offering.'
     },
     {
-      icon: Coffee,
-      title: 'Artisan Cafe & Library Lounge',
-      category: 'club',
-      desc: 'Co-working reading enclaves serving specialty single-origin coffees with golf course panorama.'
-    },
-    {
-      icon: Bike,
-      title: 'Dedicated Cycling & Jogging Track',
-      category: 'sports',
-      desc: '2.4-kilometer cushioned rubberized running track weaving through landscaped oxygen-rich woodlands.'
-    },
-    {
-      icon: Zap,
-      title: 'Ultra-Fast EV Charging Bays',
+      icon: Trees,
+      title: 'Golf-Estate Setting',
       category: 'nature',
-      desc: 'High-speed DC electric vehicle charging stations across all basement parking quadrants.'
+      desc: 'Set within Greenbay Golf Village, Sector 22D, Yamuna Expressway, Greater Noida.'
     },
     {
       icon: ShieldCheck,
-      title: '5-Tier AI Security & Concierge',
-      category: 'club',
-      desc: 'Biometric facial access, boom-barrier RFID recognition, 24x7 uniform concierge, and valet parking.'
+      title: 'Approx. 80% Planned Open Space',
+      category: 'nature',
+      desc: 'Approx. 80% planned open space across approx. 10.5 acres with seven Art Deco-inspired towers.'
     }
   ];
 
-  const filtered = filter === 'all' ? amenities : amenities.filter(a => a.category === filter);
+  const filtered = filter === 'all' ? amenities : amenities.filter((a) => a.category === filter);
 
   return (
     <div className="max-w-5xl mx-auto pt-20 pb-24 px-4">
-      {/* Page Header */}
       <div className="text-center mb-8">
         <span className="text-[10px] sm:text-xs font-bold text-[#0E4D92] uppercase tracking-widest block mb-1">
-          Resort Living Masterplan
+          Clubhouse &amp; Recreation
         </span>
         <h1 className="text-3xl sm:text-4xl font-bold text-[#111827]">
-          DXN Orion Amenities – Curated Lifestyle
+          DXN Orion Amenities
         </h1>
         <p className="text-xs sm:text-sm text-[#4B5563] mt-2 max-w-xl mx-auto">
-          Over 60,000 sq.ft. of ultra-luxurious indoor and outdoor recreation designed for holistic wellness, elite entertainment, and sporting indulgence.
+          Approx. 50,000 sq. ft. of clubhouse &amp; recreation, landscaped gardens and
+          approx. 80% planned open space in a golf-estate setting.
         </p>
       </div>
 
-      {/* Featured Amenity Banner */}
       <div className="relative rounded-3xl overflow-hidden border border-[#E5E7EB] mb-10 shadow-2xl">
         <img
           src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZh4yQ8pDNsgkv2XSHTd53fMGCg7XNEzc1L1W5jf6hqrpE7RKe8LCnoNpwwIHgkCRNn_Vbt3jn361tf5p4Nvxb1zejlam__Uy26CcR2QMDUwEg9RtsibbEla0m04Z-lt-eiQSrE-XwOVLgXGmylZl8s04h_oxrF5WIbhwcmUbMH6HHZd5hg2GDrYjbBJ_6KR-Ei3NbNHdJpDGuYbReHgKC2rPWsYxkWtPaABCDUEVOugSo_ukA9ufC"
-          alt="Clubhouse evening perspective"
+          alt="Artist's impression of clubhouse and recreation areas"
+          loading="lazy"
+          decoding="async"
           className="w-full h-64 sm:h-96 object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
         <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <span className="text-[10px] text-[#FF8A3D] uppercase font-bold tracking-widest">
-              Centerpiece Of Recreation
+              Artist&apos;s Impression
             </span>
             <h3 className="text-xl sm:text-2xl font-bold text-white mt-1">
-              The Grand Pavilion &amp; Heated Infinity Pool
+              Clubhouse &amp; Recreation — Approx. 50,000 Sq. Ft.
             </h3>
             <p className="text-xs text-white/85 mt-1 max-w-lg">
-              Overlooking expansive championship golf greens with shaded sun decks, private cabanas, and poolside cocktail lounge.
+              Resort-inspired recreation, wellness facilities and landscaped gardens within
+              Greenbay Golf Village.
             </p>
           </div>
           <button
-            onClick={() => onOpenEnquiry('Clubhouse & Amenities Tour Request')}
+            onClick={() => onOpenEnquiry('Clubhouse & Amenities Enquiry')}
             className="py-2.5 px-6 rounded-xl gold-gradient-bg text-white font-bold text-xs uppercase tracking-wider shrink-0 cursor-pointer shadow-lg shadow-black/5"
           >
-            Request Private Tour
+            Enquire About Amenities
           </button>
         </div>
       </div>
 
-      {/* Filter Tabs */}
       <div className="flex flex-wrap justify-center gap-2 mb-8">
         {[
           { key: 'all', label: 'All Amenities' },
-          { key: 'club', label: 'Clubhouse & Leisure' },
-          { key: 'wellness', label: 'Spa & Wellness' },
-          { key: 'sports', label: 'Sports & Fitness' },
-          { key: 'nature', label: 'Nature & Zen' }
+          { key: 'club', label: 'Clubhouse & Recreation' },
+          { key: 'wellness', label: 'Wellness' },
+          { key: 'nature', label: 'Gardens & Open Space' }
         ].map((tab) => (
           <button
             key={tab.key}
-            onClick={() => setFilter(tab.key as any)}
+            onClick={() => setFilter(tab.key as typeof filter)}
             className={`py-2 px-4 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               filter === tab.key
                 ? 'gold-gradient-bg text-white shadow-md shadow-black/5'
@@ -156,42 +117,39 @@ export const AmenitiesPage: React.FC<AmenitiesPageProps> = ({ onOpenEnquiry, onN
         ))}
       </div>
 
-      {/* Grid of 12 Curated Amenities */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {filtered.map((item, idx) => {
+        {filtered.map((item) => {
           const Icon = item.icon;
           return (
             <div
-              key={idx}
+              key={item.title}
               className="glass-panel p-5 rounded-2xl border border-[#E5E7EB] hover:border-[#0E4D92]/40 transition-all group"
             >
               <div className="w-10 h-10 rounded-xl bg-[#EAF1FB] border border-[#E5E7EB] flex items-center justify-center text-[#0E4D92] mb-3 group-hover:scale-110 transition-transform">
                 <Icon className="w-5 h-5" />
               </div>
-              <h4 className="text-sm font-bold text-[#111827]">
-                {item.title}
-              </h4>
-              <p className="text-xs text-[#4B5563] mt-1.5 leading-relaxed">
-                {item.desc}
-              </p>
+              <h4 className="text-sm font-bold text-[#111827]">{item.title}</h4>
+              <p className="text-xs text-[#4B5563] mt-1.5 leading-relaxed">{item.desc}</p>
             </div>
           );
         })}
       </div>
 
-      {/* Bottom Conversion Prompt */}
       <div className="glass-panel mt-12 p-6 rounded-3xl border border-[#0E4D92] text-center max-w-xl mx-auto space-y-3">
         <h3 className="font-bold text-lg text-[#111827]">
-          Experience Resort Living in Sector 22D
+          Amenities at DXN Orion, Sector 22D
         </h3>
-        <p className="text-xs text-[#4B5563]">
-          Pre-launch registrations include complimentary lifetime club membership privileges and priority allocations.
+        <p className="text-xs text-[#4B5563] leading-relaxed">
+          Amenities, facilities and open-space areas are subject to promoter confirmation and
+          applicable approvals. Images are artist&apos;s impressions. Please verify the final
+          amenity list with Elite Capital Advisors and on www.up-rera.in
+          (UP RERA Reg. No. UPRERAPRJ880689/10/2026 dated 08-10-2026).
         </p>
         <button
-          onClick={() => onOpenEnquiry('Amenities & Club Membership Inquiry')}
+          onClick={() => onOpenEnquiry('Amenities Enquiry')}
           className="py-2.5 px-8 rounded-xl gold-gradient-bg text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-black/5 cursor-pointer"
         >
-          Enquire for Membership Privileges
+          Enquire About Amenities
         </button>
       </div>
     </div>

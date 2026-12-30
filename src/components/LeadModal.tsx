@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Send, Shield, Check, Sparkles, Loader2 } from 'lucide-react';
+import { X, Send, Shield, Check, Loader2 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { getStoredUtm } from '../utils/utm.ts';
 import { fireLeadConversion } from '../utils/analytics.ts';
@@ -18,7 +18,7 @@ interface LeadModalProps {
 export const LeadModal: React.FC<LeadModalProps> = ({
   isOpen,
   onClose,
-  contextTitle = 'Request Priority Brochure',
+  contextTitle = 'Request Brochure and Floor Plans',
   defaultConfig = '3BHK_SERVANT',
   onSuccessRedirect
 }) => {
@@ -32,6 +32,11 @@ export const LeadModal: React.FC<LeadModalProps> = ({
   const [honeypot, setHoneypot] = useState('');
 
   if (!isOpen) return null;
+
+  // Only neutral, known-safe enquiry titles are shown as-is.
+  const displayTitle = /brochure|floor plan|price on request|location|enquir|callback|details/i.test(contextTitle)
+    ? contextTitle
+    : 'Request Brochure and Floor Plans';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -135,15 +140,16 @@ export const LeadModal: React.FC<LeadModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md transition-opacity animate-in fade-in duration-200">
-      <div className="relative w-full max-w-sm glass-panel p-5 rounded-3xl border border-[#0E4D92] shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#071426]/70 transition-opacity">
+      <div className="relative w-full max-w-sm glass-panel p-5 rounded-3xl border border-[#C9A86A] shadow-2xl overflow-hidden reveal">
         {/* Decorative Ambient Glow */}
-        <div className="absolute -top-12 -right-12 w-28 h-28 bg-[#EAF1FB] rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute -top-12 -right-12 w-28 h-28 bg-[#F1E8D2] rounded-full pointer-events-none" />
 
         {/* Close Button */}
         <button
           onClick={resetAndClose}
-          className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-[#F4F6FA] text-[#111827] flex items-center justify-center hover:bg-[#F4F6FA] transition-colors z-20 cursor-pointer"
+          className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-[#F7F4EE] border border-[#E3DCCB] text-[#0B1F3A] flex items-center justify-center transition-colors z-20 cursor-pointer"
+          aria-label="Close"
         >
           <X className="w-4 h-4" />
         </button>
@@ -151,14 +157,14 @@ export const LeadModal: React.FC<LeadModalProps> = ({
         {!isSuccess ? (
           <div>
             <div className="mb-4">
-              <span className="text-[10px] font-bold text-[#0E4D92] uppercase tracking-wider block">
-                VIP Priority Access
+              <span className="text-[10px] font-bold text-[#A98A52] uppercase tracking-wider block">
+                DXN Orion · Sector 22D, Yamuna Expressway
               </span>
-              <h3 className="text-base font-bold text-[#111827] mt-0.5">
-                {contextTitle}
+              <h3 className="text-base font-bold text-[#0B1F3A] mt-0.5">
+                {displayTitle}
               </h3>
-              <p className="text-[11px] text-[#4B5563] mt-0.5">
-                Instant delivery via WhatsApp &amp; Email
+              <p className="text-[11px] text-[#4A4A44] mt-0.5">
+                Share your details and we will send the brochure, floor plans and price on request.
               </p>
             </div>
 
@@ -187,12 +193,12 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                   placeholder="Full Name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-white border border-[#E5E7EB] rounded-xl px-3 py-2 text-xs text-[#111827] placeholder-[#9CA3AF] focus:border-[#0E4D92] focus:outline-none focus:ring-1 focus:ring-[#0E4D92]/40"
+                  className="w-full bg-[#FFFDF8] border border-[#E3DCCB] rounded-xl px-3 py-2 text-xs text-[#0B1F3A] placeholder-[#9CA3AF] focus:border-[#0B1F3A] focus:outline-none focus:ring-1 focus:ring-[#0B1F3A]/40"
                 />
               </div>
 
               <div className="flex gap-2">
-                <span className="inline-flex items-center px-2.5 rounded-xl border border-[#E5E7EB] bg-white text-xs text-[#0E4D92] font-medium">
+                <span className="inline-flex items-center px-2.5 rounded-xl border border-[#E3DCCB] bg-[#FFFDF8] text-xs text-[#0B1F3A] font-medium">
                   +91
                 </span>
                 <input
@@ -202,47 +208,50 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                   placeholder="WhatsApp Mobile"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full bg-white border border-[#E5E7EB] rounded-xl px-3 py-2 text-xs text-[#111827] placeholder-[#9CA3AF] focus:border-[#0E4D92] focus:outline-none focus:ring-1 focus:ring-[#0E4D92]/40"
+                  className="w-full bg-[#FFFDF8] border border-[#E3DCCB] rounded-xl px-3 py-2 text-xs text-[#0B1F3A] placeholder-[#9CA3AF] focus:border-[#0B1F3A] focus:outline-none focus:ring-1 focus:ring-[#0B1F3A]/40"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 rounded-xl gold-gradient-bg text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-black/5 flex items-center justify-center gap-2 mt-1 cursor-pointer active:scale-98 transition-all hover:brightness-105 disabled:opacity-50"
+                className="w-full py-2.5 rounded-xl gold-gradient-bg font-bold text-xs uppercase tracking-wider shadow-md flex items-center justify-center gap-2 mt-1 cursor-pointer active:scale-[0.98] transition-all disabled:opacity-50"
               >
                 {loading ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
+                    <Loader2 className="w-4 h-4 animate-spin" />
                     <span>Processing...</span>
                   </>
                 ) : (
                   <>
-                    <Send className="w-3.5 h-3.5 text-white" />
-                    <span>Instant Download</span>
+                    <Send className="w-3.5 h-3.5" />
+                    <span>Request Details</span>
                   </>
                 )}
               </button>
 
-              <div className="flex items-center justify-center gap-1.5 text-[8px] text-[#4B5563] pt-1">
-                <Shield className="w-3 h-3 text-[#0E4D92]" />
-                <span>Authorized Project Partner. Zero Spam Guaranteed.</span>
+              <div className="flex items-start justify-center gap-1.5 text-[9px] leading-relaxed text-[#4A4A44] pt-1 text-center">
+                <Shield className="w-3 h-3 mt-0.5 shrink-0 text-[#A98A52]" />
+                <span>
+                  Marketing website by Elite Capital Advisors, UP RERA Agent Reg. No. [to be supplied].
+                  UP RERA Reg. No. UPRERAPRJ880689/10/2026.
+                </span>
               </div>
             </form>
           </div>
         ) : (
           <div className="py-6 text-center space-y-3">
-            <div className="w-12 h-12 rounded-full bg-[#EAF1FB] border border-[#0E4D92] flex items-center justify-center mx-auto text-[#0E4D92]">
+            <div className="w-12 h-12 rounded-full bg-[#F7F4EE] border border-[#C9A86A] flex items-center justify-center mx-auto text-[#0B1F3A]">
               <Check className="w-6 h-6" />
             </div>
-            <h3 className="font-bold text-lg text-[#111827]">Thank You!</h3>
-            <p className="text-xs text-[#4B5563] leading-relaxed">
-              Your priority allocation request has been verified. The pre-launch pricing matrix and floor plan dossier have been dispatched to your WhatsApp.
+            <h3 className="font-bold text-lg text-[#0B1F3A]">Thank you</h3>
+            <p className="text-xs text-[#4A4A44] leading-relaxed">
+              Your enquiry has been received. The brochure, floor plans and price on request will be shared with you shortly.
             </p>
             <div className="pt-2">
               <button
                 onClick={resetAndClose}
-                className="w-full py-2.5 rounded-xl gold-gradient-bg text-white font-bold text-xs cursor-pointer active:scale-95"
+                className="w-full py-2.5 rounded-xl gold-gradient-bg font-bold text-xs cursor-pointer active:scale-95"
               >
                 Return to Overview
               </button>

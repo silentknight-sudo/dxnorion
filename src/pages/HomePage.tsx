@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import {
-  Home, Users, Trees, Flag, Download, TrendingUp, Compass, Clock, Lock,
-  FileText, Crown, Waves, Dumbbell, Sparkle, Baby, CloudSun, Flower2,
-  ShieldCheck, MapPin, Plane, Clapperboard, Navigation, Map, BadgeCheck,
-  ChevronDown, Shield, Check, Loader2, Sparkles, ArrowUpRight
+  Home, Users, Trees, Flag, Download, Compass, Building2, Landmark, Ruler,
+  FileText, Waves, Dumbbell, Flower2, GraduationCap, Route,
+  ShieldCheck, MapPin, Plane, Navigation, BadgeCheck,
+  ChevronDown, Shield, Loader2, ArrowUpRight
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { getStoredUtm } from '../utils/utm.ts';
@@ -214,74 +214,67 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div className="w-full max-w-md md:max-w-2xl lg:max-w-4xl mx-auto pt-14 pb-20">
-      {/* BEGIN: Section1_Hero */}
-      <section className="relative min-h-[92vh] flex flex-col justify-end px-4 pt-10 pb-6 overflow-hidden">
-        {/* Background Tower Render */}
-        <div className="absolute inset-0 z-0">
+    <div className="w-full pb-20 bg-[#F7F4EE]">
+      {/* Hero — full bleed */}
+      <section className="relative w-full min-h-[88vh] flex flex-col justify-end overflow-hidden bg-[#0B1F3A]">
+        <div className="absolute inset-0 z-0 deco-hero-bg">
           <img
-            alt="Dusk architectural 3D render of ultra-luxury modern high-rise glass residential towers overlooking a lush green championship golf course and illuminated swimming pool, warm champagne golden interior lights, twilight sky, deep midnight navy atmosphere, ultra realistic architectural visualization"
-            className="w-full h-full object-cover object-center transform scale-105 text-transparent"
+            alt="Artist's impression of DXN Orion residential towers beside a golf estate at dusk"
+            className="w-full h-full object-cover object-center text-transparent"
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5pTukeE2hQkmXut-7c8iJ0yI61f-uCHv8VYP7ZWazC1nbxF-o6pZvc6bFD3qPLWuYYhW71XwY4fTfHHwN1OAV-ys3BryEpwm_4AYB9zjJIhanugWiuBmzXz-WNtiCeUe6JUKF21nViuaD5Uwoz001Z1sooeyVwR4Dj4g2gtzSFZZ49Rn8E8ypv6H5ci2hAfbohZCltgRHA0jBdnC5NS4fCMwyvXMc1bhWpY6IKdHJeF8ZetQ9hb3d"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/60 to-black/20" />
-          <div className="absolute inset-0 bg-radial-gradient from-transparent via-black/30 to-black/90" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#071426]/95 via-[#0B1F3A]/55 to-[#0B1F3A]/10" />
+          <span className="absolute top-3 right-4 text-[10px] tracking-widest uppercase text-white/70">Artist&apos;s impression</span>
         </div>
 
-        <div className="relative z-10 space-y-4">
-          {/* Eyebrow Badge */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAF1FB] border border-[#E5E7EB] backdrop-blur-md">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F26522] animate-ping" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F26522] absolute" />
-            <span className="text-[10px] font-bold tracking-widest uppercase text-[#0E4D92] pl-2">
-              PRE-LAUNCH | SEC 22D, YAMUNA EXP
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-4 pt-14 pb-8 space-y-4 reveal">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B1F3A]/85 border border-[#C9A86A]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#DFBF82]" />
+              <span className="text-[10px] font-bold tracking-widest uppercase text-[#F7F4EE]">
+                RERA REGISTERED | SEC 22D
+              </span>
+            </span>
+            <span className="text-[11px] font-semibold tracking-wide text-white drop-shadow">
+              UP RERA Reg. No. UPRERAPRJ880689/10/2026
             </span>
           </div>
 
-          {/* Headings */}
-          <div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight drop-shadow">
-              DXN Orion Sector 22D Yamuna Expressway: <span className="text-[#FF8A3D]">Luxury 3 &amp; 4 BHK</span> Beside the Greens
+          <div className="max-w-3xl">
+            <h1 className="text-3xl sm:text-5xl font-bold text-white leading-tight drop-shadow">
+              DXN Orion, Sector 22D, Yamuna Expressway
             </h1>
-            <p className="text-sm sm:text-base text-white/90 mt-2 leading-relaxed max-w-xl">
-              DXN Orion (Orion DXN): ultra-modern 3 &amp; 4 BHK sky estates overlooking panoramic golf courses. 15 Mins from Noida Int&apos;l Airport (Jewar).
+            <p className="text-sm sm:text-lg text-white/95 mt-3 leading-relaxed">
+              3, 3.5, 4 and 4.5 BHK residences, 2,160–3,415 sq ft, in seven Art Deco-inspired towers within an established golf estate.
+            </p>
+            <p className="text-[11px] text-white/75 mt-2">
+              Plot No. GH-01/TS-06, Greenbay Golf Village, Sector 22D, Yamuna Expressway · Price on request
             </p>
           </div>
 
-          {/* 4 Key Badges Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] pt-1">
-            <div className="flex items-center gap-2 bg-white border border-[#E5E7EB] rounded-lg p-2 backdrop-blur-sm">
-              <Home className="w-4 h-4 text-[#0E4D92] shrink-0" />
-              <span className="font-medium text-[#374151]">3 &amp; 4 BHK Residences</span>
-            </div>
-            <div className="flex items-center gap-2 bg-white border border-[#E5E7EB] rounded-lg p-2 backdrop-blur-sm">
-              <Users className="w-4 h-4 text-[#0E4D92] shrink-0" />
-              <span className="font-medium text-[#374151]">4 Units Per Floor</span>
-            </div>
-            <div className="flex items-center gap-2 bg-white border border-[#E5E7EB] rounded-lg p-2 backdrop-blur-sm">
-              <Trees className="w-4 h-4 text-[#0E4D92] shrink-0" />
-              <span className="font-medium text-[#374151]">~11 Lush Acres</span>
-            </div>
-            <div className="flex items-center gap-2 bg-white border border-[#E5E7EB] rounded-lg p-2 backdrop-blur-sm">
-              <Flag className="w-4 h-4 text-[#0E4D92] shrink-0" />
-              <span className="font-medium text-[#374151]">Golf Course Views</span>
-            </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] max-w-3xl">
+            {[
+              { icon: Home, label: '3–4.5 BHK residences' },
+              { icon: Building2, label: '7 towers' },
+              { icon: Trees, label: 'Approx. 10.5 acres' },
+              { icon: Flag, label: 'Golf estate setting' }
+            ].map(({ icon: Icon, label }) => (
+              <div key={label} className="flex items-center gap-2 bg-[#F7F4EE]/95 border border-[#C9A86A]/60 rounded-lg p-2">
+                <Icon className="w-4 h-4 text-[#0B1F3A] shrink-0" />
+                <span className="font-medium text-[#14213A]">{label}</span>
+              </div>
+            ))}
           </div>
 
-          {/* Glassmorphism Pre-Launch Form */}
-          <div className="glass-panel p-4 sm:p-6 rounded-2xl shadow-2xl border border-[#E5E7EB] mt-3 max-w-xl">
-            <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#E5E7EB]">
-              <div>
-                <p className="text-[11px] sm:text-xs font-semibold tracking-wider text-[#0E4D92] uppercase">
-                  Priority Allocation Window
-                </p>
-                <p className="text-xs text-[#374151] font-light">
-                  Register to receive special pre-launch benefits
-                </p>
-              </div>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#EAF1FB] text-[#0E4D92] border border-[#E5E7EB]">
-                Phase 1
-              </span>
+          <div className="glass-panel p-4 sm:p-6 rounded-2xl mt-3 max-w-xl">
+            <div className="mb-3 pb-2 border-b border-[#E3DCCB]">
+              <p className="text-xs sm:text-sm font-bold tracking-wide text-[#0B1F3A] uppercase">
+                Request the brochure and floor plans
+              </p>
+              <p className="text-xs text-[#4A4A44] mt-0.5">
+                Price on request. Share your details and we will get back to you.
+              </p>
             </div>
 
             {heroError && (
@@ -292,842 +285,587 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             <form className="space-y-3" onSubmit={handleHeroSubmit}>
               <div>
+                <label className="sr-only" htmlFor="hero-name">Full name</label>
                 <input
-                  className="w-full bg-white/60 border border-[#E5E7EB] rounded-xl px-3 py-2 text-xs text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:border-[#0E4D92] focus:ring-1 focus:ring-[#0E4D92]/40"
+                  id="hero-name"
+                  className="w-full bg-white border border-[#E3DCCB] rounded-xl px-3 py-2.5 text-sm text-[#14213A] placeholder-[#8A8A80] focus:outline-none focus:border-[#C9A86A] focus:ring-1 focus:ring-[#C9A86A]/50"
                   placeholder="Full Name"
                   required
                   type="text"
+                  autoComplete="name"
                   value={heroName}
                   onChange={(e) => setHeroName(e.target.value)}
                 />
               </div>
-
               <div className="flex gap-2">
-                <span className="inline-flex items-center px-2.5 rounded-xl border border-[#E5E7EB] bg-white/60 text-xs text-[#0E4D92] font-medium">
+                <span className="inline-flex items-center px-2.5 rounded-xl border border-[#E3DCCB] bg-[#F7F4EE] text-xs text-[#0B1F3A] font-medium">
                   +91
                 </span>
+                <label className="sr-only" htmlFor="hero-phone">Phone number</label>
                 <input
-                  className="w-full bg-white/60 border border-[#E5E7EB] rounded-xl px-3 py-2 text-xs text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:border-[#0E4D92] focus:ring-1 focus:ring-[#0E4D92]/40"
+                  id="hero-phone"
+                  className="w-full bg-white border border-[#E3DCCB] rounded-xl px-3 py-2.5 text-sm text-[#14213A] placeholder-[#8A8A80] focus:outline-none focus:border-[#C9A86A] focus:ring-1 focus:ring-[#C9A86A]/50"
                   pattern="[0-9]{10}"
                   placeholder="Phone Number"
                   required
                   type="tel"
+                  autoComplete="tel-national"
                   value={heroPhone}
                   onChange={(e) => setHeroPhone(e.target.value)}
                 />
               </div>
-
               <button
-                className="w-full gold-gradient-bg hover:brightness-105 active:scale-[0.98] transition-all text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-black/5 mt-2 cursor-pointer disabled:opacity-50"
+                className="w-full gold-gradient-bg active:scale-[0.98] transition-all font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2 shadow-md mt-2 cursor-pointer disabled:opacity-50"
                 type="submit"
                 disabled={heroLoading}
               >
                 {heroLoading ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
-                    <span>Processing EOI...</span>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Sending your request…</span>
                   </>
                 ) : (
                   <>
-                    <Download className="w-4 h-4 text-white" />
-                    <span>Get Price List &amp; Floor Plans</span>
+                    <Download className="w-4 h-4" />
+                    <span>Request Brochure &amp; Floor Plans</span>
                   </>
                 )}
               </button>
-              <p className="text-[9px] text-center text-[#4B5563]">
-                🔒 100% Privacy. Zero Spam Guaranteed.
+              <p className="text-[10px] text-center text-[#4A4A44]">
+                By submitting, you agree to be contacted about this project. No amount is collected on this website.
               </p>
+            </form>
+          </div>
+
+          <p className="text-[10px] text-white/70">Image: Artist&apos;s impression. Indicative only.</p>
+        </div>
+      </section>
+
+      {/* Trust strip */}
+      <section className="w-full border-y border-[#C9A86A]/50 bg-[#0B1F3A] py-5 px-4">
+        <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+          {[
+            { value: '7 Towers', label: 'Art Deco-inspired design' },
+            { value: '2,160–3,415 sq ft', label: 'Saleable area range' },
+            { value: 'Approx. 10.5 acres', label: 'Project land area' },
+            { value: 'Approx. 80%', label: 'Planned open space' }
+          ].map((tile) => (
+            <div key={tile.label} className="px-1">
+              <p className="text-[#DFBF82] font-bold text-base sm:text-xl tracking-tight">{tile.value}</p>
+              <p className="text-[10px] sm:text-xs text-[#F7F4EE]/80 mt-0.5 leading-tight">{tile.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Why this registered project */}
+      <section className="w-full py-14 px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-8">
+            <span className="text-[10px] sm:text-xs font-bold text-[#A98A52] uppercase tracking-widest">
+              A registered project
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#0B1F3A] mt-1">Why consider DXN Orion?</h2>
+            <div className="w-14 h-0.5 bg-[#C9A86A] mx-auto mt-3" />
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            {[
+              {
+                icon: ShieldCheck,
+                title: 'RERA registered',
+                text: 'Registered with UP RERA as UPRERAPRJ880689/10/2026 dated 08-10-2026. Project details can be verified at www.up-rera.in before you decide.'
+              },
+              {
+                icon: Landmark,
+                title: 'Art Deco-inspired towers in a golf estate',
+                text: 'Seven Art Deco-inspired towers within the established Greenbay Golf Village estate in Sector 22D, Yamuna Expressway, spread over approx. 10.5 acres.'
+              },
+              {
+                icon: Ruler,
+                title: 'Generous residence sizes',
+                text: '3, 3.5, 4 and 4.5 BHK residences with saleable areas from 2,160 to 3,415 sq ft, with approx. 80% planned open space.'
+              },
+              {
+                icon: Plane,
+                title: 'Connected Yamuna Expressway location',
+                text: 'Approx. 33 km from Noida International Airport (Jewar) and approx. 13 km from Pari Chowk, Greater Noida.'
+              }
+            ].map(({ icon: Icon, title, text }) => (
+              <div key={title} className="glass-panel p-5 rounded-2xl flex items-start gap-4">
+                <div className="w-11 h-11 rounded-full bg-[#0B1F3A] flex items-center justify-center shrink-0">
+                  <Icon className="w-5 h-5 text-[#DFBF82]" />
+                </div>
+                <div>
+                  <h3 className="text-base sm:text-lg font-bold text-[#0B1F3A]">{title}</h3>
+                  <p className="text-sm text-[#4A4A44] mt-1 leading-relaxed">{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-7 text-center">
+            <button
+              className="w-full sm:w-auto py-3 px-8 rounded-xl gold-gradient-bg font-bold text-sm tracking-wider uppercase shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-all mx-auto"
+              onClick={() => onOpenEnquiry('Brochure and Price on Request')}
+            >
+              <FileText className="w-4 h-4" />
+              <span>Request Brochure &amp; Price on Request</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Configurations */}
+      <section className="w-full py-14 px-4 bg-white/60 border-y border-[#E3DCCB]">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-8">
+            <span className="text-[10px] sm:text-xs font-bold text-[#A98A52] uppercase tracking-widest">
+              Configurations
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#0B1F3A] mt-1">Residences at DXN Orion</h2>
+            <p className="text-sm text-[#4A4A44] mt-2 max-w-2xl mx-auto">
+              3, 3.5, 4 and 4.5 BHK residences. Saleable areas below are as per the registered project
+              details; floor plans for every configuration are available on request.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-4">
+            {[
+              {
+                type: '3 BHK',
+                area: '2,160–2,300 sq ft',
+                note: 'Saleable area',
+                code: '3BHK'
+              },
+              {
+                type: '3 BHK + Servant',
+                area: '2,740–2,865 sq ft',
+                note: 'Saleable area',
+                code: '3BHK_SERVANT'
+              },
+              {
+                type: '4 BHK',
+                area: '3,415 sq ft',
+                note: 'Saleable area',
+                code: '4BHK_SERVANT'
+              }
+            ].map((config) => (
+              <div key={config.type} className="glass-panel rounded-2xl overflow-hidden flex flex-col">
+                <div className="p-5 bg-[#0B1F3A] text-center">
+                  <h3 className="text-xl font-bold text-[#F7F4EE]">{config.type}</h3>
+                  <p className="text-[#DFBF82] font-bold mt-1">{config.area}</p>
+                  <p className="text-[11px] uppercase tracking-widest text-[#F7F4EE]/70 mt-0.5">{config.note}</p>
+                </div>
+                <div className="p-5 flex flex-col flex-1">
+                  <div className="flex items-center justify-between text-sm mb-5">
+                    <span className="text-[#4A4A44]">Price</span>
+                    <span className="font-bold text-[#0B1F3A]">Price on Request</span>
+                  </div>
+                  <button
+                    className="mt-auto w-full py-3 rounded-xl border border-[#C9A86A] bg-[#F7F4EE] hover:bg-[#0B1F3A] hover:text-[#F7F4EE] text-[#0B1F3A] font-bold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    onClick={() => onOpenEnquiry(`Floor Plan Request — ${config.type}`, config.code)}
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>Request {config.type} Floor Plan</span>
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-center text-xs text-[#4A4A44] mt-5">
+            3.5 and 4.5 BHK configurations are also part of the project; please ask for their floor plans and
+            saleable areas.
+          </p>
+          <div className="mt-4 text-center">
+            <button
+              onClick={() => onNavigate('/floor-plans')}
+              className="text-sm text-[#0B1F3A] underline decoration-[#C9A86A] underline-offset-4 font-semibold cursor-pointer"
+            >
+              View floor plans &rarr;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Amenities */}
+      <section className="w-full py-14 px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-8">
+            <span className="text-[10px] sm:text-xs font-bold text-[#A98A52] uppercase tracking-widest">
+              Clubhouse &amp; recreation
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#0B1F3A] mt-1">Planned amenities</h2>
+            <p className="text-sm text-[#4A4A44] mt-2 max-w-2xl mx-auto">
+              Clubhouse and recreation spaces of approx. 50,000 sq ft are planned within approx. 80% planned
+              open space. Please refer to the brochure and registered project documents for the detailed list.
+            </p>
+          </div>
+
+          <figure className="relative rounded-2xl overflow-hidden border border-[#E3DCCB] mb-6 shadow-lg">
+            <img
+              alt="Artist's impression of clubhouse and pool deck at DXN Orion"
+              className="w-full h-56 sm:h-80 object-cover"
+              loading="lazy"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZh4yQ8pDNsgkv2XSHTd53fMGCg7XNEzc1L1W5jf6hqrpE7RKe8LCnoNpwwIHgkCRNn_Vbt3jn361tf5p4Nvxb1zejlam__Uy26CcR2QMDUwEg9RtsibbEla0m04Z-lt-eiQSrE-XwOVLgXGmylZl8s04h_oxrF5WIbhwcmUbMH6HHZd5hg2GDrYjbBJ_6KR-Ei3NbNHdJpDGuYbReHgKC2rPWsYxkWtPaABCDUEVOugSo_ukA9ufC"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#071426]/85 via-transparent to-transparent" />
+            <figcaption className="absolute bottom-3 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-sm font-bold text-white">
+                Clubhouse &amp; recreation — approx. 50,000 sq ft
+              </span>
+              <span className="text-[10px] text-white/80">Artist&apos;s impression</span>
+            </figcaption>
+          </figure>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              { icon: Landmark, title: 'Clubhouse', text: 'Approx. 50,000 sq ft with recreation' },
+              { icon: Trees, title: 'Planned open space', text: 'Approx. 80% of the project area' },
+              { icon: Flag, title: 'Golf estate', text: 'Within Greenbay Golf Village' },
+              { icon: Flower2, title: 'Landscaped greens', text: 'Planned gardens and open areas' },
+              { icon: Waves, title: 'Pool deck', text: 'Planned as part of recreation' },
+              { icon: Dumbbell, title: 'Fitness areas', text: 'Planned indoor recreation spaces' },
+              { icon: Users, title: 'Social spaces', text: 'Planned community areas' },
+              { icon: Compass, title: 'Walking areas', text: 'Planned within the open space' }
+            ].map(({ icon: Icon, title, text }) => (
+              <div key={title} className="glass-panel p-4 rounded-xl flex items-start gap-3">
+                <div className="w-9 h-9 rounded-lg bg-[#0B1F3A] flex items-center justify-center shrink-0">
+                  <Icon className="w-4 h-4 text-[#DFBF82]" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-[#0B1F3A]">{title}</h3>
+                  <p className="text-[11px] text-[#4A4A44] mt-0.5 leading-snug">{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-5 text-center">
+            <button
+              onClick={() => onNavigate('/amenities')}
+              className="text-sm text-[#0B1F3A] underline decoration-[#C9A86A] underline-offset-4 font-semibold cursor-pointer"
+            >
+              View amenities &rarr;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Location */}
+      <section className="w-full py-14 px-4 bg-white/60 border-y border-[#E3DCCB]">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-8">
+            <span className="text-[10px] sm:text-xs font-bold text-[#A98A52] uppercase tracking-widest">
+              Location
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#0B1F3A] mt-1">Sector 22D, Yamuna Expressway</h2>
+            <p className="text-sm text-[#4A4A44] mt-2">
+              Plot No. GH-01/TS-06, Greenbay Golf Village, Sector 22D, Yamuna Expressway. Distances below are
+              approximate.
+            </p>
+          </div>
+
+          <div className="glass-panel p-5 sm:p-7 rounded-2xl max-w-3xl mx-auto">
+            <div className="space-y-4">
+              {[
+                { icon: GraduationCap, place: 'Galgotias University', distance: 'Approx. 4 km' },
+                { icon: MapPin, place: 'Pari Chowk, Greater Noida', distance: 'Approx. 13 km' },
+                { icon: Route, place: 'Noida Expressway', distance: 'Approx. 13 km' },
+                { icon: Plane, place: 'Noida International Airport (Jewar)', distance: 'Approx. 33 km' },
+                { icon: Navigation, place: 'Indira Gandhi International Airport, Delhi', distance: 'Approx. 61 km' }
+              ].map(({ icon: Icon, place, distance }) => (
+                <div key={place} className="flex items-center justify-between gap-3 pb-3 border-b border-[#E3DCCB] last:border-0 last:pb-0">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-full bg-[#0B1F3A] flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4 text-[#DFBF82]" />
+                    </div>
+                    <span className="text-sm font-medium text-[#14213A]">{place}</span>
+                  </div>
+                  <span className="text-xs font-bold text-[#0B1F3A] bg-[#F7F4EE] border border-[#C9A86A]/60 px-2.5 py-1 rounded-full whitespace-nowrap">
+                    {distance}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <button
+              className="w-full mt-6 py-3 rounded-xl border border-[#C9A86A] text-[#0B1F3A] text-sm font-bold hover:bg-[#0B1F3A] hover:text-[#F7F4EE] transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              onClick={() => onOpenEnquiry('Location Details Request')}
+            >
+              <Download className="w-4 h-4" />
+              <span>Request Location Details</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section className="w-full py-14 px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-8">
+            <span className="text-[10px] sm:text-xs font-bold text-[#A98A52] uppercase tracking-widest">
+              Gallery
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#0B1F3A] mt-1">Art Deco-inspired living</h2>
+            <p className="text-xs text-[#4A4A44] mt-2">All images are an artist&apos;s impression and are indicative only.</p>
+          </div>
+
+          <div className="space-y-3">
+            <figure className="relative rounded-2xl overflow-hidden border border-[#E3DCCB]">
+              <img
+                alt="Artist's impression of a residence interior at DXN Orion overlooking the golf estate"
+                className="w-full h-60 sm:h-96 object-cover"
+                loading="lazy"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6HwftogRFHzOgLRfLPH-nqLJnnNbwAivmQj-e3eS12gQ28ChzDsQJRxjkHoxhV0oeAqyOzGg3okKjjIqLLjNildWfYZ8kBFzbDt2jTB9kwywbZa_ucL5_F0uxZ40NEoaPzE89CZ4FRuWlf6S-PVkpONhUh2IrQBDibcYV3gpp4XREiDFUow_SoCa8lNpnCvrqwAWBqooWwXEk24FlH84O1Nh0L_4rx3Bh2HLJcve68wdjFR0Kcaul"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071426]/85 via-transparent to-transparent" />
+              <figcaption className="absolute bottom-3 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-sm font-bold text-white">Residences overlooking the golf estate</span>
+                <span className="text-[10px] text-white/80">Artist&apos;s impression</span>
+              </figcaption>
+            </figure>
+
+            <div className="grid grid-cols-2 gap-3">
+              <figure className="relative rounded-xl overflow-hidden border border-[#E3DCCB] h-36 sm:h-52">
+                <img
+                  alt="Artist's impression of the DXN Orion towers"
+                  className="w-full h-full object-cover object-top"
+                  loading="lazy"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5pTukeE2hQkmXut-7c8iJ0yI61f-uCHv8VYP7ZWazC1nbxF-o6pZvc6bFD3qPLWuYYhW71XwY4fTfHHwN1OAV-ys3BryEpwm_4AYB9zjJIhanugWiuBmzXz-WNtiCeUe6JUKF21nViuaD5Uwoz001Z1sooeyVwR4Dj4g2gtzSFZZ49Rn8E8ypv6H5ci2hAfbohZCltgRHA0jBdnC5NS4fCMwyvXMc1bhWpY6IKdHJeF8ZetQ9hb3d"
+                />
+                <figcaption className="absolute bottom-2 left-3 right-3 flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold text-white drop-shadow">Seven towers</span>
+                  <span className="text-[9px] text-white/85 drop-shadow">Artist&apos;s impression</span>
+                </figcaption>
+              </figure>
+              <figure className="relative rounded-xl overflow-hidden border border-[#E3DCCB] h-36 sm:h-52">
+                <img
+                  alt="Artist's impression of the clubhouse and recreation area at DXN Orion"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZh4yQ8pDNsgkv2XSHTd53fMGCg7XNEzc1L1W5jf6hqrpE7RKe8LCnoNpwwIHgkCRNn_Vbt3jn361tf5p4Nvxb1zejlam__Uy26CcR2QMDUwEg9RtsibbEla0m04Z-lt-eiQSrE-XwOVLgXGmylZl8s04h_oxrF5WIbhwcmUbMH6HHZd5hg2GDrYjbBJ_6KR-Ei3NbNHdJpDGuYbReHgKC2rPWsYxkWtPaABCDUEVOugSo_ukA9ufC"
+                />
+                <figcaption className="absolute bottom-2 left-3 right-3 flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold text-white drop-shadow">Clubhouse &amp; recreation</span>
+                  <span className="text-[9px] text-white/85 drop-shadow">Artist&apos;s impression</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust & compliance */}
+      <section className="w-full py-14 px-4 bg-[#0B1F3A]">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-8">
+            <span className="text-[10px] sm:text-xs font-bold text-[#DFBF82] uppercase tracking-widest">
+              Trust &amp; compliance
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#F7F4EE] mt-1">Registered project details</h2>
+            <p className="text-sm text-[#F7F4EE]/80 mt-2 max-w-2xl mx-auto">
+              Marketing website by Elite Capital Advisors, UP RERA Agent Reg. No. [to be supplied]. Not the
+              official project website — see{' '}
+              <a href="https://www.dxnorion.com/" target="_blank" rel="noopener noreferrer" className="underline decoration-[#C9A86A] underline-offset-2 hover:text-[#DFBF82]">
+                www.dxnorion.com
+              </a>
+              .
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-4 items-stretch">
+            <div className="bg-[#F7F4EE] rounded-2xl p-5 text-center flex flex-col items-center justify-center">
+              <span className="bg-white p-2 rounded-lg border border-[#E3DCCB] inline-flex">
+                <img
+                  src="/rera-qr.svg"
+                  alt="UP RERA QR code for DXN Orion, UPRERAPRJ880689/10/2026"
+                  width={150}
+                  height={150}
+                  loading="lazy"
+                  className="w-[150px] h-[150px]"
+                />
+              </span>
+              <p className="text-xs font-semibold text-[#0B1F3A] mt-3">Scan to verify on UP RERA</p>
+              <p className="text-[11px] text-[#4A4A44] mt-1">UPRERAPRJ880689/10/2026</p>
+            </div>
+
+            <div className="md:col-span-2 bg-white/5 border border-[#C9A86A]/40 rounded-2xl p-5 sm:p-6">
+              <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-4 text-sm">
+                {[
+                  ['Promoter', 'Emerald Promoters Pvt. Ltd.'],
+                  ['UP RERA Reg. No.', 'UPRERAPRJ880689/10/2026'],
+                  ['Registration date', '08-10-2026'],
+                  ['Proposed project start date', '17-08-2026'],
+                  ['Project address', 'Plot No. GH-01/TS-06, Greenbay Golf Village, Sector 22D, Yamuna Expressway'],
+                  ['Verify at', 'www.up-rera.in'],
+                  ['UP RERA Agent Reg. No. (Elite Capital Advisors)', '[to be supplied]'],
+                  ['Collection account details', '[to be supplied from UP RERA]']
+                ].map(([term, value]) => (
+                  <div key={term}>
+                    <dt className="text-[10px] uppercase tracking-widest text-[#DFBF82] font-bold">{term}</dt>
+                    <dd className="text-[#F7F4EE] mt-0.5 leading-relaxed">
+                      {term === 'Verify at' ? (
+                        <a href="https://www.up-rera.in/" target="_blank" rel="noopener noreferrer" className="underline decoration-[#C9A86A] underline-offset-2 inline-flex items-center gap-1 hover:text-[#DFBF82]">
+                          {value}
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      ) : (
+                        value
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="text-[11px] text-[#F7F4EE]/70 leading-relaxed mt-5 border-t border-white/10 pt-4">
+                No advance or booking amount is collected through this website. Please verify the registered
+                project details, including the collection account, on www.up-rera.in and proceed only as per
+                the agreement for sale.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Final enquiry */}
+      <section className="w-full py-14 px-4" id="enquire">
+        <div className="max-w-6xl mx-auto">
+          <div className="glass-panel p-6 sm:p-10 rounded-3xl border border-[#C9A86A] max-w-2xl mx-auto">
+            <div className="text-center mb-6">
+              <span className="text-[10px] sm:text-xs text-[#A98A52] uppercase font-bold tracking-widest">
+                DXN Orion · Sector 22D
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1F3A] mt-1">
+                Request the brochure, floor plans and price
+              </h2>
+              <p className="text-sm text-[#4A4A44] mt-2">
+                3, 3.5, 4 and 4.5 BHK residences, 2,160–3,415 sq ft. Price on request.
+              </p>
+            </div>
+
+            {secError && (
+              <div className="p-2 mb-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs">
+                {secError}
+              </div>
+            )}
+
+            <form className="space-y-3 max-w-lg mx-auto" onSubmit={handleSecSubmit}>
+              <div>
+                <label className="text-xs text-[#4A4A44] block mb-1" htmlFor="sec-name">Your Name</label>
+                <input
+                  id="sec-name"
+                  className="w-full bg-white border border-[#E3DCCB] rounded-xl px-3 py-2.5 text-sm text-[#14213A] placeholder-[#8A8A80] focus:border-[#C9A86A] focus:outline-none focus:ring-1 focus:ring-[#C9A86A]/50"
+                  placeholder="Full Name"
+                  required
+                  type="text"
+                  autoComplete="name"
+                  value={secName}
+                  onChange={(e) => setSecName(e.target.value)}
+                />
+              </div>
+              <div>
+                <label className="text-xs text-[#4A4A44] block mb-1" htmlFor="sec-phone">Contact Number</label>
+                <div className="flex gap-2">
+                  <span className="inline-flex items-center px-3 rounded-xl border border-[#E3DCCB] bg-[#F7F4EE] text-xs text-[#0B1F3A] font-medium">
+                    +91
+                  </span>
+                  <input
+                    id="sec-phone"
+                    className="w-full bg-white border border-[#E3DCCB] rounded-xl px-3 py-2.5 text-sm text-[#14213A] placeholder-[#8A8A80] focus:border-[#C9A86A] focus:outline-none focus:ring-1 focus:ring-[#C9A86A]/50"
+                    pattern="[0-9]{10}"
+                    placeholder="10-digit mobile"
+                    required
+                    type="tel"
+                    autoComplete="tel-national"
+                    value={secPhone}
+                    onChange={(e) => setSecPhone(e.target.value)}
+                  />
+                </div>
+              </div>
+              <button
+                className="w-full py-3 rounded-xl gold-gradient-bg font-bold text-sm uppercase tracking-wider shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer disabled:opacity-50"
+                type="submit"
+                disabled={secLoading}
+              >
+                {secLoading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Sending your request…</span>
+                  </>
+                ) : (
+                  <>
+                    <BadgeCheck className="w-4 h-4" />
+                    <span>Request Details</span>
+                  </>
+                )}
+              </button>
+              <div className="flex items-start justify-center gap-2 text-[10px] leading-relaxed text-[#4A4A44] pt-1 text-center">
+                <Shield className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#A98A52]" />
+                <span>
+                  Marketing website by Elite Capital Advisors, UP RERA Agent Reg. No. [to be supplied].
+                  UP RERA Reg. No. UPRERAPRJ880689/10/2026. No amount is collected on this website.
+                </span>
+              </div>
             </form>
           </div>
         </div>
       </section>
-      {/* END: Section1_Hero */}
 
-      {/* BEGIN: Section2_TrustStrip */}
-      <section className="border-y border-[#E5E7EB] bg-[#F4F6FA] py-4 px-3">
-        <div className="grid grid-cols-4 gap-2 text-center divide-x divide-[#E5E7EB]">
-          <div className="px-1">
-            <p className="text-[#0E4D92] font-bold text-sm sm:text-base tracking-tight">15 Mins</p>
-            <p className="text-[9px] sm:text-xs text-[#4B5563] mt-0.5 leading-tight">To Jewar Int&apos;l Airport</p>
-          </div>
-          <div className="px-1">
-            <p className="text-[#0E4D92] font-bold text-sm sm:text-base tracking-tight">11 Acres</p>
-            <p className="text-[9px] sm:text-xs text-[#4B5563] mt-0.5 leading-tight">Expansive Masterplan</p>
-          </div>
-          <div className="px-1">
-            <p className="text-[#0E4D92] font-bold text-sm sm:text-base tracking-tight">80%</p>
-            <p className="text-[9px] sm:text-xs text-[#4B5563] mt-0.5 leading-tight">Open Green Vistas</p>
-          </div>
-          <div className="px-1">
-            <p className="text-[#0E4D92] font-bold text-sm sm:text-base tracking-tight">Tier-1</p>
-            <p className="text-[9px] sm:text-xs text-[#4B5563] mt-0.5 leading-tight">A++ Contractor</p>
-          </div>
-        </div>
-      </section>
-      {/* END: Section2_TrustStrip */}
-
-      {/* BEGIN: Section3_WhyPreLaunch */}
-      <section className="py-12 px-4">
-        <div className="text-center mb-6">
-          <span className="text-[10px] sm:text-xs font-bold text-[#0E4D92] uppercase tracking-widest">
-            Early Adopter Edge
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#111827] mt-1">
-            Why Invest at Pre-Launch?
-          </h2>
-          <div className="w-12 h-0.5 bg-[#F26522] mx-auto mt-2" />
-        </div>
-
-        <div className="space-y-3.5">
-          {/* Card 1 */}
-          <div className="glass-panel p-4 rounded-xl border border-[#E5E7EB] flex items-start gap-3.5 hover:border-[#0E4D92]/40 transition-colors">
-            <div className="w-10 h-10 rounded-full bg-[#EAF1FB] border border-[#E5E7EB] flex items-center justify-center shrink-0">
-              <TrendingUp className="w-5 h-5 text-[#0E4D92]" />
-            </div>
-            <div>
-              <h3 className="text-sm sm:text-base font-bold text-[#111827] ">Inaugural Price Benefit</h3>
-              <p className="text-xs text-[#4B5563] mt-1 leading-relaxed">
-                Save up to ₹28 Lakhs compared to future public launch iterations. Enjoy guaranteed early-mover pricing advantage.
-              </p>
-            </div>
-          </div>
-
-          {/* Card 2 */}
-          <div className="glass-panel p-4 rounded-xl border border-[#E5E7EB] flex items-start gap-3.5 hover:border-[#0E4D92]/40 transition-colors">
-            <div className="w-10 h-10 rounded-full bg-[#EAF1FB] border border-[#E5E7EB] flex items-center justify-center shrink-0">
-              <Compass className="w-5 h-5 text-[#0E4D92]" />
-            </div>
-            <div>
-              <h3 className="text-sm sm:text-base font-bold text-[#111827] ">First Pick of Premium Inventory</h3>
-              <p className="text-xs text-[#4B5563] mt-1 leading-relaxed">
-                Choose preferred high-floor panoramic golf-facing balconies and corner units before general release.
-              </p>
-            </div>
-          </div>
-
-          {/* Card 3 */}
-          <div className="glass-panel p-4 rounded-xl border border-[#E5E7EB] flex items-start gap-3.5 hover:border-[#0E4D92]/40 transition-colors">
-            <div className="w-10 h-10 rounded-full bg-[#EAF1FB] border border-[#E5E7EB] flex items-center justify-center shrink-0">
-              <Clock className="w-5 h-5 text-[#0E4D92]" />
-            </div>
-            <div>
-              <h3 className="text-sm sm:text-base font-bold text-[#111827] ">Flexible Construction-Linked Pay Plan</h3>
-              <p className="text-xs text-[#4B5563] mt-1 leading-relaxed">
-                Relaxed 10:90 and staggered pre-launch payment milestones curated strictly for first 50 expressions of interest.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-6 text-center">
-          <button
-            className="w-full py-3 px-4 rounded-xl gold-gradient-bg text-white font-bold text-xs sm:text-sm tracking-wider uppercase shadow-md shadow-black/5 flex items-center justify-center gap-2 cursor-pointer active:scale-98 transition-all hover:brightness-105"
-            onClick={() => onOpenEnquiry('Pre-Launch Pricing Matrix Request')}
-          >
-            <Lock className="w-3.5 h-3.5 text-white" />
-            <span>Unlock Pre-Launch Price Matrix</span>
-          </button>
-        </div>
-      </section>
-      {/* END: Section3_WhyPreLaunch */}
-
-      {/* BEGIN: Section4_Configurations */}
-      <section className="py-10 px-4 bg-[#F4F6FA]">
-        <div className="text-center mb-6">
-          <span className="text-[10px] sm:text-xs font-bold text-[#0E4D92] uppercase tracking-widest">
-            Master Planned Layouts
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#111827] mt-1">Exclusive Residences</h2>
-          <p className="text-xs sm:text-sm text-[#4B5563] mt-1">
-            Spacious 4-to-a-core luxury residences with private elevators
-          </p>
-        </div>
-
-        <div className="space-y-4">
-          {/* Configuration Card 1 */}
-          <div className="glass-panel rounded-2xl overflow-hidden border border-[#E5E7EB]">
-            <div className="p-4 border-b border-[#E5E7EB] bg-white/40 flex justify-between items-center">
-              <div>
-                <span className="text-[10px] text-[#0E4D92] uppercase font-bold tracking-widest">Type A</span>
-                <h3 className="text-base sm:text-lg font-bold text-[#111827]">3 BHK Luxury</h3>
-              </div>
-              <div className="text-right">
-                <span className="text-xs sm:text-sm font-bold text-[#0E4D92]">1,900 Sq.Ft.</span>
-                <p className="text-[10px] text-[#4B5563]">Super Built-Up Area</p>
-              </div>
-            </div>
-            <div className="p-4">
-              {/* Blurred Floorplan Graphics */}
-              <div className="relative h-32 rounded-xl overflow-hidden bg-white border border-[#E5E7EB] flex items-center justify-center p-3 mb-4">
-                <div className="w-full h-full opacity-20 filter blur-[1.5px] border-2 border-dashed border-[#0E4D92]/40 flex flex-col justify-between p-2">
-                  <div className="flex justify-between h-1/2 gap-2">
-                    <div className="w-1/2 border border-[#E5E7EB]" />
-                    <div className="w-1/2 border border-[#E5E7EB]" />
-                  </div>
-                  <div className="h-1/2 border-t border-[#E5E7EB] mt-1" />
-                </div>
-                <div className="absolute inset-0 bg-white/70 backdrop-blur-[2px] flex flex-col items-center justify-center text-center p-2">
-                  <Lock className="w-5 h-5 text-[#0E4D92] mb-1" />
-                  <span className="text-xs font-semibold text-[#111827]">Floor Plan Protected</span>
-                  <span className="text-[10px] text-[#4B5563]">Exclusive for verified pre-launch buyers</span>
-                </div>
-              </div>
-              <div className="flex items-center justify-between text-xs mb-4 pt-1">
-                <span className="text-[#4B5563]">Price:</span>
-                <span className="font-bold text-[#0E4D92] text-sm tracking-wide">Price on Request</span>
-              </div>
-              <button
-                className="w-full py-2.5 rounded-xl border border-[#0E4D92] bg-[#EAF1FB] hover:bg-[#F26522] hover:text-white text-[#0E4D92] font-bold text-xs tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
-                onClick={() => onOpenEnquiry('Unlock 3 BHK Luxury Floor Plan', '3BHK')}
-              >
-                <FileText className="w-3.5 h-3.5" />
-                <span>Unlock 3 BHK Floor Plan</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Configuration Card 2 */}
-          <div className="glass-panel rounded-2xl overflow-hidden border border-[#0E4D92]/40 relative shadow-lg shadow-black/5">
-            <div className="absolute top-0 right-0 bg-[#F26522] text-white text-[9px] font-bold px-3 py-0.5 rounded-bl-lg uppercase tracking-wider">
-              Most Preferred
-            </div>
-            <div className="p-4 border-b border-[#E5E7EB] bg-white/40 flex justify-between items-center">
-              <div>
-                <span className="text-[10px] text-[#0E4D92] uppercase font-bold tracking-widest">Type B</span>
-                <h3 className="text-base sm:text-lg font-bold text-[#111827]">3 BHK + Servant</h3>
-              </div>
-              <div className="text-right">
-                <span className="text-xs sm:text-sm font-bold text-[#0E4D92]">2,400 Sq.Ft.</span>
-                <p className="text-[10px] text-[#4B5563]">Super Built-Up Area</p>
-              </div>
-            </div>
-            <div className="p-4">
-              <div className="relative h-32 rounded-xl overflow-hidden bg-white border border-[#E5E7EB] flex items-center justify-center p-3 mb-4">
-                <div className="w-full h-full opacity-20 filter blur-[1.5px] border-2 border-dashed border-[#0E4D92]/40 flex flex-col justify-between p-2">
-                  <div className="flex justify-between h-1/2 gap-2">
-                    <div className="w-1/3 border border-[#E5E7EB]" />
-                    <div className="w-2/3 border border-[#E5E7EB]" />
-                  </div>
-                  <div className="h-1/2 border-t border-[#E5E7EB] mt-1" />
-                </div>
-                <div className="absolute inset-0 bg-white/70 backdrop-blur-[2px] flex flex-col items-center justify-center text-center p-2">
-                  <Lock className="w-5 h-5 text-[#0E4D92] mb-1" />
-                  <span className="text-xs font-semibold text-[#111827]">Floor Plan Protected</span>
-                  <span className="text-[10px] text-[#4B5563]">Includes Double Height Corner Balcony</span>
-                </div>
-              </div>
-              <div className="flex items-center justify-between text-xs mb-4 pt-1">
-                <span className="text-[#4B5563]">Price:</span>
-                <span className="font-bold text-[#0E4D92] text-sm tracking-wide">Price on Request</span>
-              </div>
-              <button
-                className="w-full py-2.5 rounded-xl gold-gradient-bg text-white font-bold text-xs tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer hover:brightness-105"
-                onClick={() => onOpenEnquiry('Unlock 3 BHK + Servant Floor Plan', '3BHK_SERVANT')}
-              >
-                <FileText className="w-3.5 h-3.5 text-white" />
-                <span>Unlock 3 BHK+S Floor Plan</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Configuration Card 3 */}
-          <div className="glass-panel rounded-2xl overflow-hidden border border-[#E5E7EB]">
-            <div className="p-4 border-b border-[#E5E7EB] bg-white/40 flex justify-between items-center">
-              <div>
-                <span className="text-[10px] text-[#0E4D92] uppercase font-bold tracking-widest">Type C</span>
-                <h3 className="text-base sm:text-lg font-bold text-[#111827]">4 BHK + Servant</h3>
-              </div>
-              <div className="text-right">
-                <span className="text-xs sm:text-sm font-bold text-[#0E4D92]">3,000 Sq.Ft.</span>
-                <p className="text-[10px] text-[#4B5563]">Super Built-Up Area</p>
-              </div>
-            </div>
-            <div className="p-4">
-              <div className="relative h-32 rounded-xl overflow-hidden bg-white border border-[#E5E7EB] flex items-center justify-center p-3 mb-4">
-                <div className="w-full h-full opacity-20 filter blur-[1.5px] border-2 border-dashed border-[#0E4D92]/40 flex flex-col justify-between p-2">
-                  <div className="flex justify-between h-1/3 gap-1">
-                    <div className="w-1/2 border border-[#E5E7EB]" />
-                    <div className="w-1/2 border border-[#E5E7EB]" />
-                  </div>
-                  <div className="h-2/3 border-t border-[#E5E7EB] mt-1" />
-                </div>
-                <div className="absolute inset-0 bg-white/70 backdrop-blur-[2px] flex flex-col items-center justify-center text-center p-2">
-                  <Lock className="w-5 h-5 text-[#0E4D92] mb-1" />
-                  <span className="text-xs font-semibold text-[#111827]">Floor Plan Protected</span>
-                  <span className="text-[10px] text-[#4B5563]">Panoramic Master Suite &amp; Golf Deck</span>
-                </div>
-              </div>
-              <div className="flex items-center justify-between text-xs mb-4 pt-1">
-                <span className="text-[#4B5563]">Price:</span>
-                <span className="font-bold text-[#0E4D92] text-sm tracking-wide">Price on Request</span>
-              </div>
-              <button
-                className="w-full py-2.5 rounded-xl border border-[#0E4D92] bg-[#EAF1FB] hover:bg-[#F26522] hover:text-white text-[#0E4D92] font-bold text-xs tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
-                onClick={() => onOpenEnquiry('Unlock 4 BHK + Servant Floor Plan', '4BHK_SERVANT')}
-              >
-                <FileText className="w-3.5 h-3.5" />
-                <span>Unlock 4 BHK+S Floor Plan</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-5 text-center">
-          <button
-            onClick={() => onNavigate('/floor-plans')}
-            className="text-xs text-[#0E4D92] hover:underline font-semibold"
-          >
-            Explore Full Interactive Floor Plans &amp; Dimensions &rarr;
-          </button>
-        </div>
-      </section>
-      {/* END: Section4_Configurations */}
-
-      {/* BEGIN: Section5_CuratedAmenities */}
-      <section className="py-12 px-4">
-        <div className="text-center mb-6">
-          <span className="text-[10px] sm:text-xs font-bold text-[#0E4D92] uppercase tracking-widest">
-            Resort Living
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#111827] mt-1">
-            Curated Lifestyle Amenities
-          </h2>
-          <p className="text-xs sm:text-sm text-[#4B5563] mt-1">Designed for holistic wellness &amp; elite leisure</p>
-        </div>
-
-        {/* Amenity Hero Image */}
-        <div className="relative rounded-2xl overflow-hidden border border-[#E5E7EB] mb-6 shadow-xl">
-          <img
-            alt="Luxury clubhouse with infinity pool, cabanas, lush tropical landscaping and modern glass pavilion lounge at twilight with warm gold lighting, architectural visualization"
-            className="w-full h-52 sm:h-72 object-cover"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZh4yQ8pDNsgkv2XSHTd53fMGCg7XNEzc1L1W5jf6hqrpE7RKe8LCnoNpwwIHgkCRNn_Vbt3jn361tf5p4Nvxb1zejlam__Uy26CcR2QMDUwEg9RtsibbEla0m04Z-lt-eiQSrE-XwOVLgXGmylZl8s04h_oxrF5WIbhwcmUbMH6HHZd5hg2GDrYjbBJ_6KR-Ei3NbNHdJpDGuYbReHgKC2rPWsYxkWtPaABCDUEVOugSo_ukA9ufC"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-            <span className="text-xs sm:text-sm font-bold text-white">
-              The Grand Pavilion &amp; Lap Pool
+      {/* FAQ */}
+      <section className="w-full pb-14 px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-8">
+            <span className="text-[10px] sm:text-xs font-bold text-[#A98A52] uppercase tracking-widest">
+              Questions
             </span>
-            <span className="text-[9px] sm:text-xs bg-[#EAF1FB] text-white font-bold px-2 py-0.5 rounded">
-              60,000 Sq.Ft. Clubhouse
-            </span>
-          </div>
-        </div>
-
-        {/* 8 Luxury Amenity Tiles */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div className="glass-panel p-3 rounded-xl border border-[#E5E7EB] flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#EAF1FB] flex items-center justify-center shrink-0">
-              <Crown className="w-4 h-4 text-[#0E4D92]" />
-            </div>
-            <div>
-              <h3 className="text-xs font-semibold text-[#111827]">Palatial Clubhouse</h3>
-              <p className="text-[9px] text-[#4B5563]">Cigar &amp; Wine Lounge</p>
-            </div>
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#0B1F3A] mt-1">Frequently asked questions</h2>
           </div>
 
-          <div className="glass-panel p-3 rounded-xl border border-[#E5E7EB] flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#EAF1FB] flex items-center justify-center shrink-0">
-              <Waves className="w-4 h-4 text-[#0E4D92]" />
-            </div>
-            <div>
-              <h3 className="text-xs font-semibold text-[#111827]">Infinity Edge Pool</h3>
-              <p className="text-[9px] text-[#4B5563]">Cabanas &amp; Sun Decks</p>
-            </div>
-          </div>
-
-          <div className="glass-panel p-3 rounded-xl border border-[#E5E7EB] flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#EAF1FB] flex items-center justify-center shrink-0">
-              <Dumbbell className="w-4 h-4 text-[#0E4D92]" />
-            </div>
-            <div>
-              <h3 className="text-xs font-semibold text-[#111827]">Gym &amp; Aerobics</h3>
-              <p className="text-[9px] text-[#4B5563]">Technogym Equipped</p>
-            </div>
-          </div>
-
-          <div className="glass-panel p-3 rounded-xl border border-[#E5E7EB] flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#EAF1FB] flex items-center justify-center shrink-0">
-              <Sparkle className="w-4 h-4 text-[#0E4D92]" />
-            </div>
-            <div>
-              <h3 className="text-xs font-semibold text-[#111827]">Ayurveda Spa</h3>
-              <p className="text-[9px] text-[#4B5563]">Steam, Sauna &amp; Salon</p>
-            </div>
-          </div>
-
-          <div className="glass-panel p-3 rounded-xl border border-[#E5E7EB] flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#EAF1FB] flex items-center justify-center shrink-0">
-              <Baby className="w-4 h-4 text-[#0E4D92]" />
-            </div>
-            <div>
-              <h3 className="text-xs font-semibold text-[#111827]">Kids Play Arena</h3>
-              <p className="text-[9px] text-[#4B5563]">Safe Toddler Splash Zone</p>
-            </div>
-          </div>
-
-          <div className="glass-panel p-3 rounded-xl border border-[#E5E7EB] flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#EAF1FB] flex items-center justify-center shrink-0">
-              <CloudSun className="w-4 h-4 text-[#0E4D92]" />
-            </div>
-            <div>
-              <h3 className="text-xs font-semibold text-[#111827]">Sky Observatory</h3>
-              <p className="text-[9px] text-[#4B5563]">Telescopic View Deck</p>
-            </div>
-          </div>
-
-          <div className="glass-panel p-3 rounded-xl border border-[#E5E7EB] flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#EAF1FB] flex items-center justify-center shrink-0">
-              <Flower2 className="w-4 h-4 text-[#0E4D92]" />
-            </div>
-            <div>
-              <h3 className="text-xs font-semibold text-[#111827]">Zen Greens</h3>
-              <p className="text-[9px] text-[#4B5563]">Aromatic Herb Gardens</p>
-            </div>
-          </div>
-
-          <div className="glass-panel p-3 rounded-xl border border-[#E5E7EB] flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#EAF1FB] flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-4 h-4 text-[#0E4D92]" />
-            </div>
-            <div>
-              <h3 className="text-xs font-semibold text-[#111827]">24x7 Concierge</h3>
-              <p className="text-[9px] text-[#4B5563]">Valet &amp; High Security</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-4 text-center">
-          <button
-            onClick={() => onNavigate('/amenities')}
-            className="text-xs text-[#0E4D92] hover:underline font-semibold"
-          >
-            View Complete List of 35+ Luxury Amenities &rarr;
-          </button>
-        </div>
-      </section>
-      {/* END: Section5_CuratedAmenities */}
-
-      {/* BEGIN: Section6_LocationAdvantage */}
-      <section className="py-10 px-4 bg-[#F4F6FA]">
-        <div className="text-center mb-6">
-          <span className="text-[10px] sm:text-xs font-bold text-[#0E4D92] uppercase tracking-widest">
-            Epicenter of Growth
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#111827] mt-1">Sector 22D Advantage</h2>
-          <p className="text-xs sm:text-sm text-[#4B5563] mt-1">
-            Unmatched high-speed transit &amp; mega infrastructure
-          </p>
-        </div>
-
-        {/* Stylized Location Map Graphic */}
-        <div className="glass-panel p-4 sm:p-6 rounded-2xl border border-[#E5E7EB] mb-6">
-          <div className="relative bg-white rounded-xl p-4 border border-[#E5E7EB] overflow-hidden">
-            <div className="absolute inset-0 bg-[radial-gradient(#0E4D92_1px,transparent_1px)] [background-size:16px_16px] opacity-10" />
-            <div className="relative z-10 space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-[#E5E7EB]">
-                <span className="text-[11px] sm:text-xs font-bold text-[#111827] flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#0E4D92]" />
-                  Yamuna Expressway Growth Corridor
-                </span>
-                <span className="text-[9px] sm:text-xs text-[#0E4D92] uppercase font-semibold">Hub of NCR</span>
-              </div>
-
-              {/* Stylized Node List */}
-              <div className="space-y-3 pt-1">
-                {/* Item 1 */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-[#EAF1FB] flex items-center justify-center">
-                      <Plane className="w-3 h-3 text-[#0E4D92]" />
-                    </div>
-                    <div>
-                      <span className="text-xs font-medium text-[#111827] block">Noida Int&apos;l Airport (Jewar)</span>
-                      <span className="text-[9px] text-[#4B5563]">Upcoming Global Aviation Hub</span>
-                    </div>
-                  </div>
-                  <span className="text-xs font-bold text-[#0E4D92] bg-[#EAF1FB] px-2 py-0.5 rounded-full border border-[#E5E7EB]">
-                    15 Mins
-                  </span>
+          <div className="space-y-2.5 max-w-3xl mx-auto">
+            {[
+              {
+                q: 'Where is DXN Orion located?',
+                a: 'At Plot No. GH-01/TS-06, Greenbay Golf Village, Sector 22D, Yamuna Expressway. It is approx. 4 km from Galgotias University, approx. 13 km from Pari Chowk and the Noida Expressway, approx. 33 km from Noida International Airport (Jewar) and approx. 61 km from Indira Gandhi International Airport, Delhi.'
+              },
+              {
+                q: 'Is the project RERA registered?',
+                a: 'Yes. DXN Orion is registered with UP RERA under Reg. No. UPRERAPRJ880689/10/2026 dated 08-10-2026. The promoter is Emerald Promoters Pvt. Ltd. You can verify the details at www.up-rera.in or by scanning the QR code on this page.'
+              },
+              {
+                q: 'What configurations and sizes are available?',
+                a: '3, 3.5, 4 and 4.5 BHK residences in seven Art Deco-inspired towers over approx. 10.5 acres. Saleable areas include 3 BHK at 2,160–2,300 sq ft, 3 BHK + Servant at 2,740–2,865 sq ft and 4 BHK at 3,415 sq ft. Floor plans for all configurations are available on request.'
+              },
+              {
+                q: 'What is the price?',
+                a: 'Price is available on request. Share your details through the enquiry form, call or WhatsApp, and the current price for your preferred configuration will be shared with you.'
+              },
+              {
+                q: 'What amenities and open space are planned?',
+                a: 'Clubhouse and recreation spaces of approx. 50,000 sq ft are planned, within approx. 80% planned open space in the Greenbay Golf Village estate. Please refer to the brochure and registered project documents for the detailed list.'
+              },
+              {
+                q: 'Who operates this website?',
+                a: 'This is a marketing website by Elite Capital Advisors, UP RERA Agent Reg. No. [to be supplied]. It is not the official project website; the official website is www.dxnorion.com. No advance or booking amount is collected through this website.'
+              },
+              {
+                q: 'How do I get the brochure and floor plans?',
+                a: 'Fill in the enquiry form on this page, or contact us by call or WhatsApp. The brochure, floor plans and price on request will be shared with you.'
+              }
+            ].map((item) => (
+              <details key={item.q} className="group glass-panel rounded-xl overflow-hidden">
+                <summary className="flex justify-between items-center gap-3 p-4 cursor-pointer list-none select-none text-sm font-semibold text-[#0B1F3A]">
+                  <span>{item.q}</span>
+                  <ChevronDown className="w-4 h-4 shrink-0 text-[#A98A52] transform transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="px-4 pb-4 text-sm text-[#4A4A44] border-t border-[#E3DCCB] pt-3 leading-relaxed">
+                  {item.a}
                 </div>
-
-                {/* Item 2 */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-[#EAF1FB] flex items-center justify-center">
-                      <Clapperboard className="w-3 h-3 text-[#0E4D92]" />
-                    </div>
-                    <div>
-                      <span className="text-xs font-medium text-[#111827] block">International Film City</span>
-                      <span className="text-[9px] text-[#4B5563]">Sector 21, Yamuna Expressway</span>
-                    </div>
-                  </div>
-                  <span className="text-xs font-bold text-[#0E4D92] bg-[#EAF1FB] px-2 py-0.5 rounded-full border border-[#E5E7EB]">
-                    8 Mins
-                  </span>
-                </div>
-
-                {/* Item 3 */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-[#EAF1FB] flex items-center justify-center">
-                      <Navigation className="w-3 h-3 text-[#0E4D92]" />
-                    </div>
-                    <div>
-                      <span className="text-xs font-medium text-[#111827] block">Eastern Peripheral Exp. (EPE)</span>
-                      <span className="text-[9px] text-[#4B5563]">Direct Signal-Free Connectivity</span>
-                    </div>
-                  </div>
-                  <span className="text-xs font-bold text-[#0E4D92] bg-[#EAF1FB] px-2 py-0.5 rounded-full border border-[#E5E7EB]">
-                    5 Mins
-                  </span>
-                </div>
-
-                {/* Item 4 */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-[#EAF1FB] flex items-center justify-center">
-                      <Map className="w-3 h-3 text-[#0E4D92]" />
-                    </div>
-                    <div>
-                      <span className="text-xs font-medium text-[#111827] block">Pari Chowk, Greater Noida</span>
-                      <span className="text-[9px] text-[#4B5563]">Metro &amp; Commercial Center</span>
-                    </div>
-                  </div>
-                  <span className="text-xs font-bold text-[#0E4D92] bg-[#EAF1FB] px-2 py-0.5 rounded-full border border-[#E5E7EB]">
-                    20 Mins
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <button
-            className="w-full mt-4 py-2.5 rounded-xl border border-[#E5E7EB] text-[#0E4D92] text-xs font-bold hover:bg-[#EAF1FB] transition-colors flex items-center justify-center gap-2 cursor-pointer"
-            onClick={() => onOpenEnquiry('Location & Masterplan Dossier Request')}
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Download Detailed Location Map &amp; Transit Dossier</span>
-          </button>
-        </div>
-      </section>
-      {/* END: Section6_LocationAdvantage */}
-
-      {/* BEGIN: Section7_Gallery */}
-      <section className="py-12 px-4">
-        <div className="text-center mb-6">
-          <span className="text-[10px] sm:text-xs font-bold text-[#0E4D92] uppercase tracking-widest">
-            Architectural Grandeur
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#111827] mt-1">Crafted for Connoisseurs</h2>
-        </div>
-
-        {/* Feature Gallery Item */}
-        <div className="space-y-3">
-          <div className="relative rounded-2xl overflow-hidden border border-[#E5E7EB] group">
-            <img
-              alt="Interior ultra luxury high ceiling living room in a modern penthouse with floor to ceiling glass windows opening to a private balcony overlooking a championship green golf course, champagne gold and warm timber accents, plush Italian sofa, architectural render"
-              className="w-full h-56 sm:h-80 object-cover transform duration-500 hover:scale-105"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6HwftogRFHzOgLRfLPH-nqLJnnNbwAivmQj-e3eS12gQ28ChzDsQJRxjkHoxhV0oeAqyOzGg3okKjjIqLLjNildWfYZ8kBFzbDt2jTB9kwywbZa_ucL5_F0uxZ40NEoaPzE89CZ4FRuWlf6S-PVkpONhUh2IrQBDibcYV3gpp4XREiDFUow_SoCa8lNpnCvrqwAWBqooWwXEk24FlH84O1Nh0L_4rx3Bh2HLJcve68wdjFR0Kcaul"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-            <div className="absolute bottom-3 left-3 right-3">
-              <span className="text-[10px] sm:text-xs text-[#0E4D92] uppercase font-bold tracking-widest">
-                Double-Height Living Rooms
-              </span>
-              <p className="text-xs sm:text-sm text-white ">
-                Floor-to-ceiling panoramic glass facing the golf horizons
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2.5">
-            <div className="relative rounded-xl overflow-hidden border border-[#E5E7EB] h-28 sm:h-40">
-              <img
-                alt="Tower exterior facade at dusk"
-                className="w-full h-full object-cover object-top"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5pTukeE2hQkmXut-7c8iJ0yI61f-uCHv8VYP7ZWazC1nbxF-o6pZvc6bFD3qPLWuYYhW71XwY4fTfHHwN1OAV-ys3BryEpwm_4AYB9zjJIhanugWiuBmzXz-WNtiCeUe6JUKF21nViuaD5Uwoz001Z1sooeyVwR4Dj4g2gtzSFZZ49Rn8E8ypv6H5ci2hAfbohZCltgRHA0jBdnC5NS4fCMwyvXMc1bhWpY6IKdHJeF8ZetQ9hb3d"
-              />
-              <div className="absolute inset-0 bg-white/40" />
-              <div className="absolute bottom-2 left-2">
-                <span className="text-[9px] sm:text-xs text-[#111827] font-semibold block">
-                  Glass Facade Towers
-                </span>
-              </div>
-            </div>
-
-            <div className="relative rounded-xl overflow-hidden border border-[#E5E7EB] h-28 sm:h-40">
-              <img
-                alt="Clubhouse pool evening view"
-                className="w-full h-full object-cover"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZh4yQ8pDNsgkv2XSHTd53fMGCg7XNEzc1L1W5jf6hqrpE7RKe8LCnoNpwwIHgkCRNn_Vbt3jn361tf5p4Nvxb1zejlam__Uy26CcR2QMDUwEg9RtsibbEla0m04Z-lt-eiQSrE-XwOVLgXGmylZl8s04h_oxrF5WIbhwcmUbMH6HHZd5hg2GDrYjbBJ_6KR-Ei3NbNHdJpDGuYbReHgKC2rPWsYxkWtPaABCDUEVOugSo_ukA9ufC"
-              />
-              <div className="absolute inset-0 bg-white/40" />
-              <div className="absolute bottom-2 left-2">
-                <span className="text-[9px] sm:text-xs text-[#111827] font-semibold block">
-                  Cabana Pool Deck
-                </span>
-              </div>
-            </div>
+              </details>
+            ))}
           </div>
         </div>
       </section>
-      {/* END: Section7_Gallery */}
-
-      {/* BEGIN: Section_AuthorityApprovals */}
-      <section className="py-10 px-4">
-        <div className="text-center mb-6">
-          <span className="text-[10px] sm:text-xs font-bold text-[#0E4D92] uppercase tracking-widest">
-            Institutional Trust &amp; Regulatory Compliance
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#111827] mt-1">
-            Statutory Approvals &amp; Authority Verifications
-          </h2>
-          <p className="text-xs sm:text-sm text-[#4B5563] mt-1 max-w-xl mx-auto">
-            Engineered under the master planning guidelines of Yamuna Expressway Industrial Development Authority (YEIDA) and Uttar Pradesh RERA.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4">
-          {/* Card 1: UP RERA */}
-          <div className="glass-panel p-4 rounded-2xl border border-[#E5E7EB] flex flex-col justify-between hover:border-[#0E4D92] transition-all">
-            <div>
-              <div className="w-9 h-9 rounded-full bg-[#EAF1FB] flex items-center justify-center text-[#0E4D92] mb-3">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-sm text-[#111827]">UP RERA Compliant</h3>
-              <p className="text-[11px] text-[#4B5563] mt-1 leading-relaxed">
-                Formal application under process with UP RERA. All sales governed by state statutory real estate norms.
-              </p>
-            </div>
-            <a
-              href="https://up-rera.in/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[10px] text-[#0E4D92] font-semibold hover:underline mt-3 inline-flex items-center gap-1"
-            >
-              <span>Verify on UP RERA Portal</span>
-              <ArrowUpRight className="w-3 h-3" />
-            </a>
-          </div>
-
-          {/* Card 2: YEIDA Master Plan */}
-          <div className="glass-panel p-4 rounded-2xl border border-[#E5E7EB] flex flex-col justify-between hover:border-[#0E4D92] transition-all">
-            <div>
-              <div className="w-9 h-9 rounded-full bg-[#EAF1FB] flex items-center justify-center text-[#0E4D92] mb-3">
-                <Compass className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-sm text-[#111827]">YEIDA Master Plan 2031</h3>
-              <p className="text-[11px] text-[#4B5563] mt-1 leading-relaxed">
-                Zoned under low-density residential master plan with 45-meter arterial access and 100-meter green buffer belts.
-              </p>
-            </div>
-            <a
-              href="https://yamunaexpresswayauthority.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[10px] text-[#0E4D92] font-semibold hover:underline mt-3 inline-flex items-center gap-1"
-            >
-              <span>YEIDA Official Portal</span>
-              <ArrowUpRight className="w-3 h-3" />
-            </a>
-          </div>
-
-          {/* Card 3: Jewar Aerocity Hub */}
-          <div className="glass-panel p-4 rounded-2xl border border-[#E5E7EB] flex flex-col justify-between hover:border-[#0E4D92] transition-all">
-            <div>
-              <div className="w-9 h-9 rounded-full bg-[#EAF1FB] flex items-center justify-center text-[#0E4D92] mb-3">
-                <Plane className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-sm text-[#111827]">Jewar Airport Corridor</h3>
-              <p className="text-[11px] text-[#4B5563] mt-1 leading-relaxed">
-                15 minutes direct signal-free expressway access to Noida International Airport (Jewar) aviation zone.
-              </p>
-            </div>
-            <a
-              href="https://nialjewar.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[10px] text-[#0E4D92] font-semibold hover:underline mt-3 inline-flex items-center gap-1"
-            >
-              <span>NIAL Project Updates</span>
-              <ArrowUpRight className="w-3 h-3" />
-            </a>
-          </div>
-
-          {/* Card 4: IGBC Pre-Certified */}
-          <div className="glass-panel p-4 rounded-2xl border border-[#E5E7EB] flex flex-col justify-between hover:border-[#0E4D92] transition-all">
-            <div>
-              <div className="w-9 h-9 rounded-full bg-[#EAF1FB] flex items-center justify-center text-[#0E4D92] mb-3">
-                <Trees className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-sm text-[#111827]">IGBC Gold Pre-Certified</h3>
-              <p className="text-[11px] text-[#4B5563] mt-1 leading-relaxed">
-                Sustainable green building architecture with high-efficiency energy insulation, rainwater percolation, and EV charging.
-              </p>
-            </div>
-            <a
-              href="https://igbc.in/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[10px] text-[#0E4D92] font-semibold hover:underline mt-3 inline-flex items-center gap-1"
-            >
-              <span>IGBC Green Standards</span>
-              <ArrowUpRight className="w-3 h-3" />
-            </a>
-          </div>
-        </div>
-      </section>
-      {/* END: Section_AuthorityApprovals */}
-
-      {/* BEGIN: Section8_SecondEnquiryBlock */}
-      <section className="py-10 px-4" id="enquire">
-        <div className="glass-panel p-5 sm:p-8 rounded-3xl border border-[#0E4D92] relative shadow-2xl overflow-hidden">
-          {/* Subtle Glow Orb */}
-          <div className="absolute -top-16 -right-16 w-36 h-36 bg-[#EAF1FB] rounded-full blur-2xl pointer-events-none" />
-
-          <div className="relative z-10 text-center mb-5">
-            <span className="text-[10px] sm:text-xs text-[#0E4D92] uppercase font-bold tracking-widest">
-              Limited Pre-Launch Allotments
-            </span>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#111827] mt-1">
-              Secure Your Priority Pass
-            </h2>
-            <p className="text-xs sm:text-sm text-[#4B5563] mt-1">
-              Register today for VIP invitation to the private launch preview
-            </p>
-          </div>
-
-          {secError && (
-            <div className="p-2 mb-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs">
-              {secError}
-            </div>
-          )}
-
-          <form className="space-y-3 relative z-10 max-w-lg mx-auto" onSubmit={handleSecSubmit}>
-            <div>
-              <label className="text-[10px] text-[#4B5563] block mb-1">Your Name</label>
-              <input
-                className="w-full bg-white border border-[#E5E7EB] rounded-xl px-3 py-2 text-xs text-[#111827] placeholder-[#9CA3AF] focus:border-[#0E4D92] focus:outline-none focus:ring-1 focus:ring-[#0E4D92]/40"
-                placeholder="Ex. Arjun Singhania"
-                required
-                type="text"
-                value={secName}
-                onChange={(e) => setSecName(e.target.value)}
-              />
-            </div>
-
-            <div>
-              <label className="text-[10px] text-[#4B5563] block mb-1">Contact Number</label>
-              <div className="flex gap-2">
-                <span className="inline-flex items-center px-3 rounded-xl border border-[#E5E7EB] bg-white text-xs text-[#0E4D92] font-medium">
-                  +91
-                </span>
-                <input
-                  className="w-full bg-white border border-[#E5E7EB] rounded-xl px-3 py-2 text-xs text-[#111827] placeholder-[#9CA3AF] focus:border-[#0E4D92] focus:outline-none focus:ring-1 focus:ring-[#0E4D92]/40"
-                  pattern="[0-9]{10}"
-                  placeholder="10-digit mobile"
-                  required
-                  type="tel"
-                  value={secPhone}
-                  onChange={(e) => setSecPhone(e.target.value)}
-                />
-              </div>
-            </div>
-
-            <button
-              className="w-full py-3 rounded-xl gold-gradient-bg text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-black/5 active:scale-98 transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer disabled:opacity-50"
-              type="submit"
-              disabled={secLoading}
-            >
-              {secLoading ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin text-white" />
-                  <span>Submitting Priority Pass...</span>
-                </>
-              ) : (
-                <>
-                  <BadgeCheck className="w-4 h-4 text-white" />
-                  <span>Register for Pre-Launch Invitation</span>
-                </>
-              )}
-            </button>
-
-            <div className="flex items-center justify-center gap-2 text-[9px] text-[#4B5563] pt-1">
-              <Shield className="w-3 h-3 text-[#0E4D92]" />
-              <span>Verified Official Pre-Launch Desk</span>
-            </div>
-          </form>
-        </div>
-      </section>
-      {/* END: Section8_SecondEnquiryBlock */}
-
-      {/* BEGIN: Section9_FAQAccordion */}
-      <section className="py-10 px-4">
-        <div className="text-center mb-6">
-          <span className="text-[10px] sm:text-xs font-bold text-[#0E4D92] uppercase tracking-widest">
-            Clarifications
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#111827] mt-1">Frequently Asked Questions</h2>
-        </div>
-
-        <div className="space-y-2.5 max-w-xl mx-auto">
-          {/* Q1 */}
-          <details className="group glass-panel rounded-xl border border-[#E5E7EB] overflow-hidden">
-            <summary className="flex justify-between items-center p-3.5 cursor-pointer list-none select-none text-xs sm:text-sm font-semibold text-[#111827]">
-              <span>Where exactly is DXN Orion situated?</span>
-              <ChevronDown className="w-4 h-4 text-[#0E4D92] transform transition-transform group-open:rotate-180" />
-            </summary>
-            <div className="px-3.5 pb-3.5 text-xs text-[#4B5563] border-t border-[#E5E7EB] pt-2 leading-relaxed">
-              DXN Orion is located directly in Sector 22D, Yamuna Expressway, Greater Noida. It lies directly on the primary expressway corridor, just 15 minutes away from the upcoming Jewar International Airport and 8 minutes from the upcoming International Film City.
-            </div>
-          </details>
-
-          {/* Q2 */}
-          <details className="group glass-panel rounded-xl border border-[#E5E7EB] overflow-hidden">
-            <summary className="flex justify-between items-center p-3.5 cursor-pointer list-none select-none text-xs sm:text-sm font-semibold text-[#111827]">
-              <span>What are the pre-launch payment plans?</span>
-              <ChevronDown className="w-4 h-4 text-[#0E4D92] transform transition-transform group-open:rotate-180" />
-            </summary>
-            <div className="px-3.5 pb-3.5 text-xs text-[#4B5563] border-t border-[#E5E7EB] pt-2 leading-relaxed">
-              Special flexible construction-linked plans (CLP) and attractive milestone payment structures (such as 10:90 pre-launch subvention windows) are available exclusively for first-phase pre-registered buyers.
-            </div>
-          </details>
-
-          {/* Q3 */}
-          <details className="group glass-panel rounded-xl border border-[#E5E7EB] overflow-hidden">
-            <summary className="flex justify-between items-center p-3.5 cursor-pointer list-none select-none text-xs sm:text-sm font-semibold text-[#111827]">
-              <span>What configurations and unit sizes are offered?</span>
-              <ChevronDown className="w-4 h-4 text-[#0E4D92] transform transition-transform group-open:rotate-180" />
-            </summary>
-            <div className="px-3.5 pb-3.5 text-xs text-[#4B5563] border-t border-[#E5E7EB] pt-2 leading-relaxed">
-              The project offers ultra-spacious 3 BHK (1,900 sq ft), 3 BHK + Servant (2,400 sq ft), and palatial 4 BHK + Servant (3,000 sq ft) configurations, designed strictly 4 units per floor for ultimate privacy and panoramic golf views.
-            </div>
-          </details>
-
-          {/* Q4 */}
-          <details className="group glass-panel rounded-xl border border-[#E5E7EB] overflow-hidden">
-            <summary className="flex justify-between items-center p-3.5 cursor-pointer list-none select-none text-xs sm:text-sm font-semibold text-[#111827]">
-              <span>What is the current RERA and approval status?</span>
-              <ChevronDown className="w-4 h-4 text-[#0E4D92] transform transition-transform group-open:rotate-180" />
-            </summary>
-            <div className="px-3.5 pb-3.5 text-xs text-[#4B5563] border-t border-[#E5E7EB] pt-2 leading-relaxed">
-              Master layout plans have been submitted and are under final statutory compliance and UP RERA processing. Commercial sales and formal allotment commence strictly post receipt of the official RERA registration number.
-            </div>
-          </details>
-
-          {/* Q5 */}
-          <details className="group glass-panel rounded-xl border border-[#E5E7EB] overflow-hidden">
-            <summary className="flex justify-between items-center p-3.5 cursor-pointer list-none select-none text-xs sm:text-sm font-semibold text-[#111827]">
-              <span>How do I secure priority allotment?</span>
-              <ChevronDown className="w-4 h-4 text-[#0E4D92] transform transition-transform group-open:rotate-180" />
-            </summary>
-            <div className="px-3.5 pb-3.5 text-xs text-[#4B5563] border-t border-[#E5E7EB] pt-2 leading-relaxed">
-              Fill out the pre-launch registration form on this page or connect with our official sales desk. A dedicated relationship manager will share the provisional priority number and arrange an exclusive preview.
-            </div>
-          </details>
-        </div>
-      </section>
-      {/* END: Section9_FAQAccordion */}
     </div>
   );
 };

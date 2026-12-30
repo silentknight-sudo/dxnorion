@@ -9,27 +9,26 @@ interface LegalPageProps {
 
 export const LegalPage: React.FC<LegalPageProps> = ({
   type,
-  reraNumber = 'UPRERA-PRJ-2025-APP-88492',
+  reraNumber = 'UPRERAPRJ880689/10/2026',
   onNavigate
 }) => {
   return (
     <div className="max-w-3xl mx-auto pt-20 pb-24 px-4">
-      {/* Breadcrumb */}
       <nav className="flex items-center space-x-2 text-[11px] text-[#4B5563] mb-6">
         <button onClick={() => onNavigate('/')} className="hover:text-[#0E4D92]">Home</button>
         <ChevronRight className="w-3 h-3 text-[#0E4D92]" />
-        <span className="text-[#0E4D92]">{type === 'privacy' ? 'Privacy Policy' : 'Statutory Disclaimer'}</span>
+        <span className="text-[#0E4D92]">{type === 'privacy' ? 'Privacy Policy' : 'Disclaimer'}</span>
       </nav>
 
       <div className="glass-panel p-6 sm:p-10 rounded-3xl border border-[#E5E7EB] space-y-6 text-xs sm:text-sm text-[#4B5563] leading-relaxed">
         <div className="flex items-center gap-2 pb-4 border-b border-[#E5E7EB]">
-          <ShieldCheck className="w-6 h-6 text-[#0E4D92]" />
+          <ShieldCheck className="w-6 h-6 text-[#0E4D92] shrink-0" />
           <div>
             <h1 className="font-bold text-xl sm:text-2xl text-[#111827]">
-              {type === 'privacy' ? 'Privacy Policy & Data Protection' : 'Statutory Disclaimer & Compliance'}
+              {type === 'privacy' ? 'Privacy Policy' : 'Disclaimer'}
             </h1>
             <span className="text-[10px] text-[#0E4D92] uppercase font-semibold">
-              RERA Application No: {reraNumber}
+              UP RERA Reg. No. {reraNumber} dated 08-10-2026 · www.up-rera.in
             </span>
           </div>
         </div>
@@ -37,68 +36,130 @@ export const LegalPage: React.FC<LegalPageProps> = ({
         {type === 'privacy' ? (
           <>
             <section className="space-y-2">
-              <h2 className="font-bold text-base text-[#111827]">1. Commitment to Privacy</h2>
+              <h2 className="font-bold text-base text-[#111827]">1. Who operates this website</h2>
               <p>
-                At DXN Orion and our authorized marketing agency Elite Capital Advisors, we respect your privacy and are committed to safeguarding personal information collected through our digital pre-launch channels.
+                This website is operated by Elite Capital Advisors (UP RERA agent registration:
+                [to be supplied]). It is not the official website of the project. The promoter
+                of DXN Orion is Emerald Promoters Pvt. Ltd. The promoter&apos;s website is{' '}
+                <a href="https://dxnorion.com" target="_blank" rel="noopener noreferrer" className="text-[#0E4D92] underline">
+                  dxnorion.com
+                </a>
+                . DXN Orion is a RERA-registered project: UP RERA Reg. No. {reraNumber} dated
+                08-10-2026, listed on www.up-rera.in. The project address is Plot No.
+                GH-01/TS-06, Greenbay Golf Village, Sector 22D, Yamuna Expressway, Greater Noida.
               </p>
             </section>
 
             <section className="space-y-2">
-              <h2 className="font-bold text-base text-[#111827]">2. Information We Collect</h2>
+              <h2 className="font-bold text-base text-[#111827]">2. Information we collect</h2>
               <p>
-                When you express interest in DXN Orion (Sector 22D, Yamuna Expressway), we collect your name, contact phone number, email address, preferred apartment configuration (3 BHK / 4 BHK), and marketing referral data (UTM attribution parameters).
+                When you submit an enquiry on this website, we may collect your name, mobile
+                number, email address, preferred configuration, your message, and marketing
+                referral data such as UTM attribution parameters.
               </p>
             </section>
 
             <section className="space-y-2">
-              <h2 className="font-bold text-base text-[#111827]">3. Purpose of Data Processing</h2>
-              <p>
-                Your contact details are exclusively utilized to:
-              </p>
+              <h2 className="font-bold text-base text-[#111827]">3. How we use your information</h2>
+              <p>Your contact details are used to:</p>
               <ul className="list-disc pl-5 space-y-1">
-                <li>Provide verified pre-launch price matrices, floor plans, and master layouts.</li>
-                <li>Coordinate private site visits and VIP preview appointments.</li>
-                <li>Transmit statutory RERA registration milestones and official developer updates.</li>
+                <li>Respond to your enquiry about DXN Orion, including floor plans and price on request.</li>
+                <li>Coordinate a site visit or a call with the Elite Capital Advisors sales desk.</li>
+                <li>Share project information that you have asked for.</li>
               </ul>
+              <p>
+                No advances or bookings are accepted on this website. Submitting an enquiry
+                does not create a booking, allotment or any right in the project.
+              </p>
             </section>
 
             <section className="space-y-2">
-              <h2 className="font-bold text-base text-[#111827]">4. Zero Spam &amp; Third-Party Sharing</h2>
+              <h2 className="font-bold text-base text-[#111827]">4. Sharing of information</h2>
               <p>
-                We do not sell, rent, or lease your personal identifiers to any external third-party telemarketers or advertisers. Communications are conducted strictly via our dedicated relationship managers.
+                We do not sell or rent your personal information to third-party telemarketers
+                or advertisers. Your details may be shared with the promoter, Emerald Promoters
+                Pvt. Ltd., or service providers only as needed to respond to your enquiry or
+                as required by law.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="font-bold text-base text-[#111827]">5. Your choices</h2>
+              <p>
+                You may ask us to stop contacting you, or to correct or delete the personal
+                information you submitted through this website, by contacting Elite Capital
+                Advisors using the phone or email shown on the contact page.
               </p>
             </section>
           </>
         ) : (
           <>
             <section className="space-y-2">
-              <h2 className="font-bold text-base text-[#111827]">1. Authorized Marketing Partner Notice</h2>
+              <h2 className="font-bold text-base text-[#111827]">1. Website operator and promoter</h2>
               <p>
-                This website is managed by an authorized channel sales partner (Elite Capital Advisors) and serves exclusively for informational purposes. It does not constitute an advertisement, booking offer, contract, or guarantee of allotment.
+                This website is operated by Elite Capital Advisors (UP RERA agent registration:
+                [to be supplied]) for information purposes. It is not the official website of
+                the project. The promoter of DXN Orion is Emerald Promoters Pvt. Ltd., and the
+                promoter&apos;s website is{' '}
+                <a href="https://dxnorion.com" target="_blank" rel="noopener noreferrer" className="text-[#0E4D92] underline">
+                  dxnorion.com
+                </a>
+                . Nothing on this website is an offer, contract, booking or guarantee of
+                allotment.
               </p>
             </section>
 
             <section className="space-y-2">
-              <h2 className="font-bold text-base text-[#111827]">2. UP RERA Statutory Compliance</h2>
+              <h2 className="font-bold text-base text-[#111827]">2. RERA registration</h2>
               <p>
-                The project &ldquo;DXN Orion&rdquo; situated in Sector 22D, Yamuna Expressway, Greater Noida, Uttar Pradesh, is in its pre-launch conceptual stage. Formal application for project registration under the Real Estate (Regulation and Development) Act is currently under process with the Uttar Pradesh Real Estate Regulatory Authority (UP RERA).
+                DXN Orion, at Plot No. GH-01/TS-06, Greenbay Golf Village, Sector 22D, Yamuna
+                Expressway, Greater Noida, is registered with the Uttar Pradesh Real Estate
+                Regulatory Authority under UP RERA Reg. No. {reraNumber} dated 08-10-2026.
+                Project details are available on www.up-rera.in, and visitors should verify
+                all project details there before making any decision.
               </p>
               <p>
-                No financial bookings, advances, or allotments are accepted on this platform. Any submissions through this website represent solely a non-binding Expression of Interest (EOI).
+                No advances or bookings are accepted on this website. Any enquiry submitted
+                here is only a request for information or a callback.
               </p>
             </section>
 
             <section className="space-y-2">
-              <h2 className="font-bold text-base text-[#111827]">3. Artistic Impressions &amp; Tentative Specifications</h2>
+              <h2 className="font-bold text-base text-[#111827]">3. Price</h2>
               <p>
-                All 3D architectural renders, elevation drawings, floor plans, lifestyle amenities, and landscape layouts displayed are artist&apos;s impressions and are indicative only. Dimensions, configurations, and pricing are subject to final municipal and statutory approvals.
+                Prices are shown as &ldquo;price on request&rdquo; on this website. No price
+                should be treated as confirmed until a dated price list issued by the promoter
+                / builder is shared with you. Please confirm the current price, payment terms,
+                availability and all charges in writing before making any payment or decision.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="font-bold text-base text-[#111827]">4. Artist&apos;s impressions and project information</h2>
+              <p>
+                Images, renders, floor plans, layouts, amenities and specifications shown on
+                this website are artist&apos;s impressions and indicative only. Areas are
+                shown as saleable areas where stated. Amenities, facilities, open-space areas,
+                distances and other project information are approximate, subject to promoter
+                confirmation and applicable approvals, and may change. Distances are
+                approximate and shown for reference only.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="font-bold text-base text-[#111827]">5. Verification</h2>
+              <p>
+                Visitors should independently verify the project, approvals, title,
+                specifications, price and terms with the promoter, Emerald Promoters Pvt. Ltd.,
+                and on www.up-rera.in, and take independent legal and financial advice before
+                entering into any agreement or making any payment.
               </p>
             </section>
           </>
         )}
 
         <div className="pt-4 border-t border-[#E5E7EB] text-[11px] text-[#4B5563] flex justify-between items-center">
-          <span>Last Updated: October 2026</span>
+          <span>Last updated: 30 December 2026</span>
           <button onClick={() => onNavigate('/')} className="text-[#0E4D92] underline">
             Return to Homepage
           </button>

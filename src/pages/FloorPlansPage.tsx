@@ -1,231 +1,199 @@
 import React, { useState } from 'react';
-import { Lock, FileText, CheckCircle2, Compass, Layers, ShieldCheck, Download, Sparkles } from 'lucide-react';
-import { LeadConfiguration } from '../types/index.ts';
+import { FileText, CheckCircle2, Layers, ShieldCheck } from 'lucide-react';
 
 interface FloorPlansPageProps {
   onOpenEnquiry: (contextTitle: string, config: string) => void;
   onNavigate: (path: string) => void;
 }
 
-export const FloorPlansPage: React.FC<FloorPlansPageProps> = ({ onOpenEnquiry, onNavigate }) => {
-  const [selectedPlan, setSelectedPlan] = useState<'3BHK' | '3BHK_SERVANT' | '4BHK_SERVANT'>('3BHK_SERVANT');
+type PlanConfig = '3BHK' | '3BHK_SERVANT' | '4BHK_SERVANT';
 
-  const plans = {
-    '3BHK': {
-      title: '3 BHK Luxury Suite',
-      type: 'Type A',
-      superArea: '1,900 Sq.Ft.',
-      carpetArea: '1,280 Sq.Ft.',
-      balconyArea: '240 Sq.Ft.',
-      facing: 'Panoramic Golf Greens (North-East)',
-      unitsPerFloor: '4 Units / Floor (Dual Core)',
-      price: 'Price on Request',
-      description: 'Engineered for executive families seeking open-plan living, private bedroom zoning, and deep running balconies overlooking the golf horizon.',
-      specs: [
-        'Master Bedroom (14′ × 16′) with walk-in wardrobe and en-suite bath',
-        'Expansive Living & Dining (22′ × 14′) opening to 8ft wide balcony',
-        'Two spacious guest/children bedrooms with private balconies',
-        'Gourmet modular kitchen with attached utility and wash yard',
-        'Engineered Italian marble flooring in foyer and common living areas',
-        'Acoustically insulated double-glazed floor-to-ceiling facade windows'
-      ]
-    },
-    '3BHK_SERVANT': {
-      title: '3 BHK + Servant Quarter',
-      type: 'Type B (Most Preferred)',
-      superArea: '2,400 Sq.Ft.',
-      carpetArea: '1,640 Sq.Ft.',
-      balconyArea: '320 Sq.Ft.',
-      facing: 'Double-Height Corner Golf Horizons',
-      unitsPerFloor: '4 Units / Floor with Dedicated Service Lift',
-      price: 'Price on Request',
-      description: 'Our flagship residence featuring a dramatic double-height living room, independent servant quarter with discrete service elevator access, and multi-side light exposure.',
-      specs: [
-        'Double-height grand living hall (25′ × 16′) with 22-foot high panoramic glass',
-        'Master Suite (16′ × 18′) with private sundeck and spa bathtub provision',
-        'Independent Servant/Utility room with private service corridor entry',
-        'All three bedrooms feature en-suite baths and dedicated dress areas',
-        'Wrap-around corner balcony (320 Sq.Ft.) with 180° uninterrupted golf view',
-        'Provision for VRV / VRF centralized climate control system'
-      ]
-    },
-    '4BHK_SERVANT': {
-      title: '4 BHK + Servant Palatial Estate',
-      type: 'Type C (Presidential)',
-      superArea: '3,000 Sq.Ft.',
-      carpetArea: '2,080 Sq.Ft.',
-      balconyArea: '420 Sq.Ft.',
-      facing: 'Triple-Aspect Championship Golf & Sky Deck',
-      unitsPerFloor: 'Private Lift Lobby (2 Lifts / Core)',
-      price: 'Price on Request',
-      description: 'The pinnacle of luxury in Sector 22D. Expansive 4-bedroom layout with dual master suites, formal family lounge, chef kitchen, and private elevator landing.',
-      specs: [
-        'Palatial living & banquet dining arena (28′ × 18′) with terrace lounge',
-        'Dual Master Suites with timber flooring and oversized walk-in closets',
-        'Dedicated Puja/Meditation room and separate study/work enclave',
-        'Chef kitchen with breakfast island, pantry, and attached utility area',
-        'Independent domestic help quarters with attached washroom',
-        'Private elevator foyer providing absolute confidentiality and security'
-      ]
-    }
-  };
+interface Plan {
+  id: string;
+  towerGroup: string;
+  towers: string;
+  configuration: string;
+  saleableArea: string;
+  config: PlanConfig;
+}
 
-  const current = plans[selectedPlan];
+const PLAN_GROUPS: { towerGroup: string; towers: string; plans: Plan[] }[] = [
+  {
+    towerGroup: 'Prestige & Monarch',
+    towers: 'Towers A & B',
+    plans: ['2,160', '2,230', '2,250', '2,300'].map((area) => ({
+      id: `prestige-monarch-${area}`,
+      towerGroup: 'Prestige & Monarch',
+      towers: 'Towers A & B',
+      configuration: '3 BHK',
+      saleableArea: `${area} sq. ft.`,
+      config: '3BHK' as PlanConfig
+    }))
+  },
+  {
+    towerGroup: 'Elegant & Regal',
+    towers: 'Towers C & D',
+    plans: ['2,160', '2,230', '2,250', '2,300'].map((area) => ({
+      id: `elegant-regal-${area}`,
+      towerGroup: 'Elegant & Regal',
+      towers: 'Towers C & D',
+      configuration: '3 BHK',
+      saleableArea: `${area} sq. ft.`,
+      config: '3BHK' as PlanConfig
+    }))
+  },
+  {
+    towerGroup: 'Majestic',
+    towers: 'Tower E',
+    plans: [
+      {
+        id: 'majestic-3415',
+        towerGroup: 'Majestic',
+        towers: 'Tower E',
+        configuration: '4 BHK',
+        saleableArea: '3,415 sq. ft.',
+        config: '4BHK_SERVANT' as PlanConfig
+      }
+    ]
+  },
+  {
+    towerGroup: 'Princely & Imperial',
+    towers: 'Towers F & G',
+    plans: ['2,740', '2,865'].map((area) => ({
+      id: `princely-imperial-${area}`,
+      towerGroup: 'Princely & Imperial',
+      towers: 'Towers F & G',
+      configuration: '3 BHK + Servant',
+      saleableArea: `${area} sq. ft.`,
+      config: '3BHK_SERVANT' as PlanConfig
+    }))
+  }
+];
+
+const ALL_PLANS = PLAN_GROUPS.flatMap((group) => group.plans);
+
+export const FloorPlansPage: React.FC<FloorPlansPageProps> = ({ onOpenEnquiry }) => {
+  const [selectedId, setSelectedId] = useState<string>(ALL_PLANS[0].id);
+  const current = ALL_PLANS.find((plan) => plan.id === selectedId) || ALL_PLANS[0];
 
   return (
-    <div className="max-w-4xl mx-auto pt-20 pb-24 px-4">
-      {/* Header */}
+    <div className="max-w-5xl mx-auto pt-20 pb-24 px-4">
       <div className="text-center mb-8">
         <span className="text-[10px] sm:text-xs font-bold text-[#0E4D92] uppercase tracking-widest block mb-1">
-          Master Planned Layouts
+          Seven Art Deco-Inspired Towers
         </span>
         <h1 className="text-3xl sm:text-4xl font-bold text-[#111827]">
-          DXN Orion Floor Plans – 3 &amp; 4 BHK
+          DXN Orion Floor Plans
         </h1>
-        <p className="text-xs sm:text-sm text-[#4B5563] mt-2 max-w-xl mx-auto">
-          Low-density 4-to-a-core luxury residences in Sector 22D, Yamuna Expressway. Explore protected blueprints and specifications.
+        <p className="text-xs sm:text-sm text-[#4B5563] mt-2 max-w-2xl mx-auto">
+          3, 3.5, 4 and 4.5 BHK residences across approx. 10.5 acres at Plot No. GH-01/TS-06,
+          Greenbay Golf Village, Sector 22D, Yamuna Expressway, Greater Noida. Areas below are
+          saleable areas. Price on request.
+        </p>
+        <p className="text-[11px] text-[#4B5563] mt-2">
+          UP RERA Reg. No. UPRERAPRJ880689/10/2026 dated 08-10-2026 · www.up-rera.in
         </p>
       </div>
 
-      {/* Plan Selector Tabs */}
-      <div className="flex justify-center mb-8">
-        <div className="glass-panel p-1.5 rounded-2xl border border-[#E5E7EB] flex gap-1 sm:gap-2 max-w-md w-full">
-          <button
-            onClick={() => setSelectedPlan('3BHK')}
-            className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              selectedPlan === '3BHK'
-                ? 'gold-gradient-bg text-white shadow-md shadow-black/5'
-                : 'text-[#111827] hover:bg-[#F4F6FA]'
-            }`}
+      <div className="space-y-6">
+        {PLAN_GROUPS.map((group) => (
+          <section
+            key={group.towerGroup}
+            className="glass-panel rounded-3xl border border-[#E5E7EB] shadow-xl p-5 sm:p-7"
           >
-            3 BHK (1,900 sq ft)
-          </button>
-          <button
-            onClick={() => setSelectedPlan('3BHK_SERVANT')}
-            className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all relative cursor-pointer ${
-              selectedPlan === '3BHK_SERVANT'
-                ? 'gold-gradient-bg text-white shadow-md shadow-black/5'
-                : 'text-[#111827] hover:bg-[#F4F6FA]'
-            }`}
-          >
-            3 BHK+S (2,400 sq ft)
-          </button>
-          <button
-            onClick={() => setSelectedPlan('4BHK_SERVANT')}
-            className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              selectedPlan === '4BHK_SERVANT'
-                ? 'gold-gradient-bg text-white shadow-md shadow-black/5'
-                : 'text-[#111827] hover:bg-[#F4F6FA]'
-            }`}
-          >
-            4 BHK+S (3,000 sq ft)
-          </button>
-        </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[#E5E7EB]">
+              <h2 className="text-lg sm:text-xl font-bold text-[#111827]">
+                {group.towerGroup}
+              </h2>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0E4D92]">
+                {group.towers}
+              </span>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+              {group.plans.map((plan) => {
+                const isSelected = plan.id === selectedId;
+                return (
+                  <button
+                    key={plan.id}
+                    type="button"
+                    onClick={() => setSelectedId(plan.id)}
+                    aria-pressed={isSelected}
+                    className={`text-left p-4 rounded-2xl border transition-all cursor-pointer ${
+                      isSelected
+                        ? 'border-[#0E4D92] bg-[#EAF1FB] shadow-md'
+                        : 'border-[#E5E7EB] bg-white/60 hover:border-[#0E4D92]/50'
+                    }`}
+                  >
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#0E4D92] block">
+                      {plan.configuration}
+                    </span>
+                    <span className="text-xl font-bold text-[#111827] block mt-1">
+                      {plan.saleableArea}
+                    </span>
+                    <span className="text-[10px] text-[#4B5563] block">Saleable area</span>
+                    <span className="text-xs font-semibold text-[#0E4D92] block mt-2">
+                      Price on request
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        ))}
       </div>
 
-      {/* Active Floor Plan Card */}
-      <div className="glass-panel rounded-3xl border border-[#0E4D92] overflow-hidden shadow-2xl p-6 sm:p-8">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-6 border-b border-[#E5E7EB] gap-3">
+      <div className="glass-panel rounded-3xl border border-[#0E4D92] shadow-2xl p-6 sm:p-8 mt-8">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#0E4D92]">
-              {current.type}
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#0E4D92] flex items-center gap-1.5">
+              <Layers className="w-3.5 h-3.5" />
+              {current.towerGroup} · {current.towers}
             </span>
-            <h2 className="text-2xl font-bold text-[#111827] mt-0.5">
-              {current.title}
+            <h2 className="text-2xl font-bold text-[#111827] mt-1">
+              {current.configuration} — {current.saleableArea}
             </h2>
             <p className="text-xs text-[#4B5563] mt-1">
-              {current.description}
+              Saleable area · Price on request. Detailed floor plans are shared by the
+              Elite Capital Advisors sales desk on enquiry.
             </p>
-          </div>
-          <div className="text-left sm:text-right">
-            <span className="text-lg font-bold text-[#0E4D92]">
-              {current.superArea}
-            </span>
-            <p className="text-[10px] text-[#4B5563]">Super Built-Up Area</p>
-          </div>
-        </div>
-
-        {/* Protected Schematic Blueprint View */}
-        <div className="relative my-6 h-64 sm:h-80 rounded-2xl bg-white border border-[#E5E7EB] overflow-hidden flex items-center justify-center p-4">
-          {/* Blueprint Grid Watermark */}
-          <div className="w-full h-full opacity-20 filter blur-[2px] border-2 border-dashed border-[#0E4D92]/40 flex flex-col justify-between p-4 bg-[linear-gradient(to_right,#C9A86A_1px,transparent_1px),linear-gradient(to_bottom,#C9A86A_1px,transparent_1px)] bg-[size:24px_24px]">
-            <div className="flex justify-between h-1/2 gap-4">
-              <div className="w-1/2 border border-[#0E4D92]/40 rounded p-2" />
-              <div className="w-1/2 border border-[#0E4D92]/40 rounded p-2" />
-            </div>
-            <div className="h-1/2 border-t border-[#0E4D92]/40 mt-2 rounded" />
-          </div>
-
-          <div className="absolute inset-0 bg-white/75 backdrop-blur-[3px] flex flex-col items-center justify-center text-center p-4">
-            <div className="w-12 h-12 rounded-full bg-[#EAF1FB] border border-[#0E4D92] flex items-center justify-center text-[#0E4D92] mb-2 shadow-lg">
-              <Lock className="w-6 h-6" />
-            </div>
-            <h3 className="text-base font-bold text-[#111827]">
-              Architectural Blueprint Protected
-            </h3>
-            <p className="text-xs text-[#4B5563] max-w-sm mt-1">
-              Detailed room dimensions, structural cad files, and electrical layouts are reserved for verified pre-launch buyers.
-            </p>
-            <button
-              onClick={() => onOpenEnquiry(`Unlock Blueprint: ${current.title}`, selectedPlan)}
-              className="mt-4 py-2.5 px-6 rounded-xl gold-gradient-bg text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-black/5 cursor-pointer active:scale-95"
-            >
-              <FileText className="w-4 h-4 text-white" />
-              <span>Unlock Architectural Layout PDF</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Spatial Key Metrics Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-4 border-y border-[#E5E7EB] text-xs">
-          <div className="p-3 bg-white/60 rounded-xl border border-[#E5E7EB]">
-            <span className="text-[10px] text-[#4B5563] block">Carpet Area</span>
-            <span className="font-bold text-[#111827]">{current.carpetArea}</span>
-          </div>
-          <div className="p-3 bg-white/60 rounded-xl border border-[#E5E7EB]">
-            <span className="text-[10px] text-[#4B5563] block">Balcony Deck</span>
-            <span className="font-bold text-[#111827]">{current.balconyArea}</span>
-          </div>
-          <div className="p-3 bg-white/60 rounded-xl border border-[#E5E7EB]">
-            <span className="text-[10px] text-[#4B5563] block">Orientation</span>
-            <span className="font-bold text-[#0E4D92]">{current.facing}</span>
-          </div>
-          <div className="p-3 bg-white/60 rounded-xl border border-[#E5E7EB]">
-            <span className="text-[10px] text-[#4B5563] block">Core Privacy</span>
-            <span className="font-bold text-[#111827]">{current.unitsPerFloor}</span>
-          </div>
-        </div>
-
-        {/* Detailed Room Specifications */}
-        <div className="mt-6">
-          <h4 className="text-sm font-bold text-[#111827] mb-3">
-            Layout Highlights &amp; Spatial Specifications
-          </h4>
-          <div className="grid sm:grid-cols-2 gap-2.5 text-xs text-[#4B5563]">
-            {current.specs.map((spec, idx) => (
-              <div key={idx} className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#0E4D92] shrink-0 mt-0.5" />
-                <span>{spec}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom CTA Box */}
-        <div className="mt-8 pt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            <span className="text-xs text-[#4B5563]">Indicative Price Structure:</span>
-            <div className="text-lg font-bold text-[#0E4D92]">
-              Exclusive Pre-Launch CLP Plan
-            </div>
           </div>
           <button
-            onClick={() => onOpenEnquiry(`Pre-Launch Pricing for ${current.title}`, selectedPlan)}
-            className="w-full sm:w-auto py-3 px-8 rounded-xl gold-gradient-bg text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-black/5 cursor-pointer active:scale-95"
+            onClick={() =>
+              onOpenEnquiry(
+                `Floor plan enquiry: ${current.towerGroup} (${current.towers}) ${current.configuration}, ${current.saleableArea} saleable area`,
+                current.config
+              )
+            }
+            className="w-full sm:w-auto py-3 px-8 rounded-xl gold-gradient-bg text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-black/5 cursor-pointer active:scale-95 flex items-center justify-center gap-2"
           >
-            Request Instant Price Breakdown
+            <FileText className="w-4 h-4 text-white" />
+            <span>Request Floor Plan &amp; Price</span>
           </button>
         </div>
+
+        <div className="grid sm:grid-cols-3 gap-3 mt-6 text-xs">
+          {[
+            'Approx. 50,000 sq. ft. clubhouse & recreation',
+            'Approx. 80% planned open space',
+            'Golf-estate setting in Greenbay Golf Village'
+          ].map((item) => (
+            <div key={item} className="flex items-start gap-2 p-3 bg-white/60 rounded-xl border border-[#E5E7EB]">
+              <CheckCircle2 className="w-4 h-4 text-[#0E4D92] shrink-0 mt-0.5" />
+              <span className="text-[#4B5563]">{item}</span>
+            </div>
+          ))}
+        </div>
+
+        <p className="flex items-start gap-2 text-[11px] text-[#4B5563] leading-relaxed mt-6 pt-4 border-t border-[#E5E7EB]">
+          <ShieldCheck className="w-4 h-4 text-[#0E4D92] shrink-0 mt-0.5" />
+          <span>
+            Plans and images shown or shared are artist&apos;s impressions and indicative only.
+            Please verify configuration, saleable area, specifications and availability with
+            Elite Capital Advisors and against the project details on www.up-rera.in before
+            making any decision. Promoter: Emerald Promoters Pvt. Ltd.
+          </span>
+        </p>
       </div>
     </div>
   );

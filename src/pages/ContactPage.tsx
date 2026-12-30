@@ -125,13 +125,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       {/* Header */}
       <div className="text-center mb-8">
         <span className="text-[10px] sm:text-xs font-bold text-[#0E4D92] uppercase tracking-widest block mb-1">
-          Official Sales Desk
+          Elite Capital Advisors
         </span>
         <h1 className="text-3xl sm:text-4xl font-bold text-[#111827]">
-          Contact DXN Orion Sales – Sector 22D
+          Contact Us About DXN Orion
         </h1>
         <p className="text-xs sm:text-sm text-[#4B5563] mt-2 max-w-xl mx-auto">
-          Our senior relationship managers are available 7 days a week to schedule private preview appointments, answer compliance queries, and share architectural dossiers.
+            This website is operated by Elite Capital Advisors (UP RERA agent registration: [to be supplied]) and is not the official website of the project. Promoter: Emerald Promoters Pvt. Ltd. UP RERA Reg. No. UPRERAPRJ880689/10/2026 dated 08-10-2026 · www.up-rera.in · Promoter website: dxnorion.com
         </p>
       </div>
 
@@ -152,13 +152,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <PhoneCall className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#4B5563] block">Priority Hotline</span>
+                  <span className="text-[10px] text-[#4B5563] block">Phone</span>
                   <span className="font-bold text-[#111827]">{phone}</span>
                 </div>
               </a>
 
               <a
-                href={`https://wa.me/${cleanWa}?text=Hi%2C%20I%20would%20like%20to%20connect%20with%20DXN%20Orion%20sales%20desk.`}
+                href={`https://wa.me/${cleanWa}?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20DXN%20Orion.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 p-3 rounded-xl bg-[#075E54]/20 border border-[#25D366]/30 hover:border-[#25D366] transition-colors"
@@ -167,7 +167,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <MessageCircle className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#25D366] block font-semibold">Instant WhatsApp Desk</span>
+                  <span className="text-[10px] text-[#25D366] block font-semibold">WhatsApp</span>
                   <span className="font-bold text-[#111827]">{phone}</span>
                 </div>
               </a>
@@ -180,7 +180,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <Mail className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#4B5563] block">Official Email</span>
+                  <span className="text-[10px] text-[#4B5563] block">Email</span>
                   <span className="font-bold text-[#111827]">{email}</span>
                 </div>
               </a>
@@ -191,9 +191,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             <div className="flex items-start gap-3">
               <MapPin className="w-5 h-5 text-[#0E4D92] shrink-0 mt-0.5" />
               <div>
-                <span className="font-bold text-[#111827] block">Site &amp; Preview Gallery</span>
+                <span className="font-bold text-[#111827] block">Project Address</span>
                 <p className="text-[#4B5563] mt-0.5">
-                  Sector 22D, Yamuna Expressway Industrial Development Area (YEIDA), Greater Noida, Gautam Buddha Nagar, Uttar Pradesh — 203201
+                  Plot No. GH-01/TS-06, Greenbay Golf Village, Sector 22D, Yamuna Expressway, Greater Noida
                 </p>
               </div>
             </div>
@@ -203,20 +203,29 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               <div>
                 <span className="font-bold text-[#111827] block">Working Hours</span>
                 <p className="text-[#4B5563] mt-0.5">
-                  Monday to Sunday: 9:30 AM – 7:00 PM (Prior appointment recommended for VIP preview lounge)
+                  Monday to Sunday: 9:30 AM – 7:00 PM
                 </p>
               </div>
             </div>
+          </div>
+
+          <div className="glass-panel p-5 rounded-2xl border border-[#E5E7EB] text-xs space-y-2 text-[#4B5563] leading-relaxed">
+            <p><span className="font-bold text-[#111827]">Website operator:</span> Elite Capital Advisors (UP RERA agent registration: [to be supplied]). This is not the official website of the project.</p>
+            <p><span className="font-bold text-[#111827]">Promoter:</span> Emerald Promoters Pvt. Ltd.</p>
+            <p><span className="font-bold text-[#111827]">UP RERA:</span> Reg. No. UPRERAPRJ880689/10/2026 dated 08-10-2026 · www.up-rera.in</p>
+            <p><span className="font-bold text-[#111827]">Promoter website:</span>{' '}
+              <a href="https://dxnorion.com" target="_blank" rel="noopener noreferrer" className="text-[#0E4D92] underline">dxnorion.com</a>
+          </p>
           </div>
         </div>
 
         {/* Direct Query Form */}
         <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-[#0E4D92] shadow-2xl">
           <h3 className="font-bold text-lg text-[#111827] mb-1">
-            Request Sales Desk Callback
+            Request a Callback
           </h3>
           <p className="text-xs text-[#4B5563] mb-4">
-            Receive dedicated personal briefing within 15 minutes.
+            Share your details and Elite Capital Advisors will contact you about DXN Orion. Price on request.
           </p>
 
           {error && (
@@ -262,7 +271,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 rows={3}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Preferred floor, payment plan questions, or site visit scheduling..."
+                placeholder="Your questions about configurations, floor plans or a site visit..."
                 className="w-full bg-white border border-[#E5E7EB] rounded-xl px-3 py-2 text-xs text-[#111827] placeholder-[#9CA3AF] focus:border-[#0E4D92] focus:outline-none resize-none"
               />
             </div>
@@ -275,19 +284,19 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               {loading ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin text-white" />
-                  <span>Connecting with Sales Desk...</span>
+                  <span>Submitting...</span>
                 </>
               ) : (
                 <>
                   <Send className="w-4 h-4 text-white" />
-                  <span>Submit Pre-Launch Request</span>
+                  <span>Submit Enquiry</span>
                 </>
               )}
             </button>
 
             <div className="flex items-center justify-center gap-1.5 text-[9px] text-[#4B5563] pt-1">
               <ShieldCheck className="w-3.5 h-3.5 text-[#0E4D92]" />
-              <span>Official Channel Sales Partner. Zero spam guarantee.</span>
+              <span>Operated by Elite Capital Advisors · Agent reg. [to be supplied] · Promoter: Emerald Promoters Pvt. Ltd.</span>
             </div>
           </form>
         </div>

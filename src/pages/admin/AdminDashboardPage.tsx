@@ -178,7 +178,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
         </div>
 
         <div className="glass-panel p-4 rounded-2xl border border-[#E5E7EB]">
-          <span className="text-[10px] text-[#4B5563] uppercase font-semibold block">EOI Conversion Rate</span>
+          <span className="text-[10px] text-[#4B5563] uppercase font-semibold block">Lead Conversion Rate</span>
           <div className="flex items-baseline justify-between mt-1">
             <span className="text-2xl sm:text-3xl font-bold text-emerald-400">
               {stats.conversionRate}%
@@ -211,7 +211,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               { key: 'CONTACTED', label: 'Contacted by Desk' },
               { key: 'INTERESTED', label: 'Interested in Layouts' },
               { key: 'SITE_VISIT', label: 'Site Visit Confirmed' },
-              { key: 'CLOSED', label: 'EOI Token Secured' },
+              { key: 'CLOSED', label: 'Booking Discussion' },
               { key: 'NOT_INTERESTED', label: 'Disqualified / Cold' }
             ].map(({ key, label }) => {
               const count = stats.statusCounts[key] || 0;

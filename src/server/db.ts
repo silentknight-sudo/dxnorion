@@ -141,7 +141,7 @@ const DB_FILE = path.join(DATA_DIR, 'db.json');
 
 const INITIAL_CATEGORIES: Category[] = [
   { id: 'cat-1', name: 'Location Guides', slug: 'location-guides', description: 'Detailed insights on Sector 22D, connectivity, and Yamuna Expressway micro-markets.' },
-  { id: 'cat-2', name: 'Investment & ROI', slug: 'investment-roi', description: 'Capital appreciation forecasts, pre-launch price advantages, and rental yields.' },
+  { id: 'cat-2', name: 'Investment & ROI', slug: 'investment-roi', description: 'Capital appreciation forecasts, registered-project updates, and rental yields.' },
   { id: 'cat-3', name: 'Infrastructure', slug: 'infrastructure', description: 'Updates on Jewar Airport, Film City, Pod Taxis, and Eastern Peripheral Expressway.' },
   { id: 'cat-4', name: 'Apartment Guides', slug: 'apartment-guides', description: 'Floor plans, luxury architecture, vastu compliance, and interior planning.' },
   { id: 'cat-5', name: 'RERA & Legal', slug: 'rera-legal', description: 'UP RERA verification, buyer rights, legal checklists, and allotment procedures.' }
@@ -155,7 +155,7 @@ const INITIAL_TAGS: Tag[] = [
   { id: 'tag-5', name: '3 BHK', slug: '3-bhk' },
   { id: 'tag-6', name: '4 BHK', slug: '4-bhk' },
   { id: 'tag-7', name: 'YEIDA', slug: 'yeida' },
-  { id: 'tag-8', name: 'Pre-Launch', slug: 'pre-launch' },
+  { id: 'tag-8', name: 'RERA Registered', slug: 'rera-registered' },
   { id: 'tag-9', name: 'UP RERA', slug: 'up-rera' }
 ];
 
@@ -178,7 +178,7 @@ const INITIAL_POSTS: Post[] = [
     readingTime: 6,
     views: 142,
     metaTitle: 'Sector 22D Yamuna Expressway: Complete Location Guide 2026',
-    metaDescription: 'Discover why Sector 22D on the Yamuna Expressway is emerging as the premier luxury residential corridor in NCR, located just 15 minutes from Jewar Airport.',
+    metaDescription: 'Discover why Sector 22D on the Yamuna Expressway is emerging as the premier luxury residential corridor in NCR, 33 km from Noida International Airport (Jewar).',
     focusKeyword: 'Sector 22D Yamuna Expressway',
     coverImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD5pTukeE2hQkmXut-7c8iJ0yI61f-uCHv8VYP7ZWazC1nbxF-o6pZvc6bFD3qPLWuYYhW71XwY4fTfHHwN1OAV-ys3BryEpwm_4AYB9zjJIhanugWiuBmzXz-WNtiCeUe6JUKF21nViuaD5Uwoz001Z1sooeyVwR4Dj4g2gtzSFZZ49Rn8E8ypv6H5ci2hAfbohZCltgRHA0jBdnC5NS4fCMwyvXMc1bhWpY6IKdHJeF8ZetQ9hb3d',
     coverImageAlt: 'Modern high rise luxury residences overlooking golf greens in Sector 22D Yamuna Expressway',
@@ -193,7 +193,7 @@ const INITIAL_POSTS: Post[] = [
 
       <h2>Proximity to Game-Changing Mega Projects</h2>
       <ul>
-        <li><strong>Noida International Airport (Jewar):</strong> Just 15 minutes away via signal-free expressway access. Commercial cargo and passenger trial flights underscore the immense momentum.</li>
+        <li><strong>Noida International Airport (Jewar):</strong> 33 km via the Yamuna Expressway. Commercial cargo and passenger trial flights underscore the immense momentum.</li>
         <li><strong>International Film City (Sector 21):</strong> Adjacent to Sector 22D (an 8-minute drive), spanning over 1,000 acres, poised to generate thousands of executive-level media and tech jobs.</li>
         <li><strong>Eastern Peripheral Expressway (EPE):</strong> 5 minutes away, providing direct freight and passenger transit to Kundli, Palwal, and Ghaziabad without entering Delhi.</li>
         <li><strong>Buddh International Circuit & Sports City:</strong> 7 minutes distance, surrounded by Olympic-grade sporting arenas.</li>
@@ -201,8 +201,8 @@ const INITIAL_POSTS: Post[] = [
 
       <div class="blog-cta-box glass-panel p-6 rounded-2xl border border-[#E5E7EB] my-8 text-center">
         <h3 class="text-xl font-bold text-[#111827] mb-2">Explore DXN Orion Sector 22D</h3>
-        <p class="text-sm text-[#4B5563] mb-4">Register your pre-launch Expression of Interest for golf-facing 3 & 4 BHK sky estates before public price revision.</p>
-        <a href="/#enquire" class="inline-block gold-gradient-bg text-white font-bold text-xs uppercase px-6 py-3 rounded-xl tracking-wider shadow-lg">Request Pre-Launch Dossier</a>
+        <p class="text-sm text-[#4B5563] mb-4">Request floor plans and the latest price list for the RERA-registered DXN Orion residences.</p>
+        <a href="/#enquire" class="inline-block gold-gradient-bg text-white font-bold text-xs uppercase px-6 py-3 rounded-xl tracking-wider shadow-lg">Request Floor Plans</a>
       </div>
 
       <h2>Master Plan Analysis: Sector 22D Zonal Attributes</h2>
@@ -214,7 +214,7 @@ const INITIAL_POSTS: Post[] = [
     faqJson: [
       {
         question: 'How far is Sector 22D from Noida International Airport?',
-        answer: 'Sector 22D is situated approximately 14-16 kilometers from the Jewar Airport terminal, which translates to a smooth 15-minute signal-free drive on the Yamuna Expressway.'
+        answer: 'Sector 22D is situated 33 km from Noida International Airport (Jewar) via the Yamuna Expressway.'
       },
       {
         question: 'What is the master plan density for Sector 22D residential projects?',
@@ -253,13 +253,13 @@ const INITIAL_POSTS: Post[] = [
     noindex: false,
     contentHtml: `
       <h2>The Global Aerotropolis Phenomenon</h2>
-      <p>Historically, modern international greenfield airports act as multi-billion dollar economic engines. Looking at Schiphol in Amsterdam, Incheon in South Korea, or Kempegowda in Bengaluru, property corridors within a 15-20 minute radius of major aviation hubs experience sustained double-digit capital appreciation during their pre-operational and operational expansion phases.</p>
+      <p>Historically, modern international greenfield airports act as multi-billion dollar economic engines. Looking at Schiphol in Amsterdam, Incheon in South Korea, or Kempegowda in Bengaluru, property corridors near major aviation hubs experience sustained double-digit capital appreciation during their pre-operational and operational expansion phases.</p>
 
       <h2>Noida International Airport: Scale and Phased Growth</h2>
       <p>Spanning over 5,000 hectares upon final master development, Noida International Airport (DXN) will rank among Asia's largest multi-runway airports. Designed by Zurich Airport International AG, its carbon-neutral infrastructure is already attracting multinational airline headquarters, logistics park operators, and luxury hospitality giants.</p>
 
-      <h2>Why Pre-Launch Residential Projects Yield Maximum ROI</h2>
-      <p>Entering the corridor at the pre-launch or early developmental phase — such as registering for priority allocation at <a href="/" class="text-[#0E4D92] underline">DXN Orion Sector 22D</a> — enables investors to capture inaugural pricing before commercial airline passenger traffic triggers retail escalation.</p>
+      <h2>Why Registered Projects Deserve a Closer Look</h2>
+      <p>Evaluating a RERA-registered project in the corridor — such as <a href="/" class="text-[#0E4D92] underline">DXN Orion Sector 22D</a> — lets buyers verify registration details on UP RERA before making a decision.</p>
     `,
     faqJson: [
       {
@@ -316,12 +316,12 @@ const INITIAL_POSTS: Post[] = [
         <tbody class="divide-y divide-white/10">
           <tr>
             <td class="p-2 font-bold">Density</td>
-            <td class="p-2">Low-to-Medium (4 units/floor, open golf greens)</td>
+            <td class="p-2">Low-density planning with open golf greens</td>
             <td class="p-2">High-density (8-16 units/floor)</td>
           </tr>
           <tr>
             <td class="p-2 font-bold">Airport Distance</td>
-            <td class="p-2 text-[#0E4D92]">15 Mins (Direct Expressway)</td>
+            <td class="p-2 text-[#0E4D92]">33 km</td>
             <td class="p-2">55-70 Mins (Via congested urban routes)</td>
           </tr>
           <tr>
@@ -343,7 +343,7 @@ const INITIAL_POSTS: Post[] = [
     id: 'post-4',
     title: '3 BHK vs 4 BHK: Choosing the Right Luxury Apartment Size',
     slug: '3-bhk-vs-4-bhk-choosing-the-right-luxury-apartment-size',
-    excerpt: 'Detailed architectural and lifestyle comparison between 1,900 sq ft 3 BHK, 2,400 sq ft 3 BHK+Servant, and 3,000 sq ft 4 BHK+Servant residences.',
+    excerpt: 'Detailed architectural and lifestyle comparison between 2,160–2,300 sq ft 3 BHK, 2,740–2,865 sq ft 3 BHK+Servant, and 3,415 sq ft 4 BHK+Servant residences.',
     status: 'PUBLISHED',
     publishedAt: new Date().toISOString(),
     scheduledAt: null,
@@ -366,7 +366,7 @@ const INITIAL_POSTS: Post[] = [
     noindex: false,
     contentHtml: `
       <h2>Evaluating Living Space for Modern Extended Families</h2>
-      <p>When selecting a luxury residence at DXN Orion, prospective owners often deliberate between the 3 BHK Luxury (1,900 sq ft), the 3 BHK + Servant (2,400 sq ft), and the 4 BHK + Servant (3,000 sq ft). Here is a functional breakdown of the layouts and spatial flow.</p>
+      <p>When selecting a luxury residence at DXN Orion, prospective owners often deliberate between the 3 BHK Luxury (2,160–2,300 sq ft), the 3 BHK + Servant (2,740–2,865 sq ft), and the 4 BHK + Servant (3,415 sq ft). Here is a functional breakdown of the layouts and spatial flow.</p>
 
       <h2>The Need for Dedicated Servant Quarters</h2>
       <p>In modern high-profile estates, having an independent service entry and en-suite servant quarter maintains household privacy while providing 24/7 domestic support. The 3 BHK+S (Type B) and 4 BHK+S (Type C) residences are specifically planned with dual-entry elevators to ensure staff and logistics movements remain separate from private family foyers.</p>
@@ -377,8 +377,8 @@ const INITIAL_POSTS: Post[] = [
     `,
     faqJson: [
       {
-        question: 'Which configuration is the most preferred at pre-launch?',
-        answer: 'The 3 BHK + Servant (2,400 Sq.Ft.) is the most preferred configuration due to its optimal balance between double-height living balconies, private quarters, and high liquidity.'
+        question: 'Which configuration suits a family best?',
+        answer: 'The 3 BHK + Servant (2,740–2,865 sq ft saleable area) suits families who want a separate service room alongside spacious living areas.'
       }
     ]
   },
@@ -489,7 +489,7 @@ const INITIAL_SETTINGS: SiteSettings = {
   phone: '+917217227777',
   whatsappNumber: '+917217227777',
   email: 'sales@dxn-orion.com',
-  reraNumber: 'UPRERA-PRJ-2025-APP-88492',
+  reraNumber: 'UPRERAPRJ880689/10/2026',
   ga4Id: 'G-DXNORION22D',
   metaPixelId: '7849102938471',
   googleAdsId: 'AW-984029182',

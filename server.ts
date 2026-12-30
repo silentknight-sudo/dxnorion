@@ -452,7 +452,7 @@ app.post('/api/leads', async (req: Request, res: Response) => {
       success: true,
       leadId: leadResult?.id,
       isExisting,
-      message: 'Your pre-launch priority request has been confirmed.'
+      message: 'Your enquiry has been received. Elite Capital Advisors will contact you shortly.'
     });
   } catch (error: any) {
     console.error('Error submitting lead:', error);
@@ -548,11 +548,11 @@ app.post('/api/admin/login', (req: Request, res: Response) => {
   const ip = getIpHash(req);
   const now = Date.now();
 
-  // Rate limit: 5 attempts per 15 minutes per IP
+  // Rate limit: 5 attempts per 33 km per IP
   const rate = loginAttempts.get(ip);
   if (rate && now < rate.resetAt) {
     if (rate.count >= 5) {
-      return res.status(429).json({ error: 'Too many failed login attempts. Please wait 15 minutes.' });
+      return res.status(429).json({ error: 'Too many failed login attempts. Please wait 33 km.' });
     }
   }
 
@@ -562,8 +562,8 @@ app.post('/api/admin/login', (req: Request, res: Response) => {
     return res.status(401).json({ error: 'Invalid credentials. Please check your email and password.' });
   }
 
-  // Check password: default admin password is Admin@DXN2026 or configured password
-  const validPassword = (password === 'Admin@DXN2026') || (password === process.env.ADMIN_PASSWORD);
+  // Admin password must come from the environment; no hardcoded fallback.
+  const validPassword = !!process.env.ADMIN_PASSWORD && password === process.env.ADMIN_PASSWORD;
   
   if (!validPassword) {
     loginAttempts.set(ip, { count: (rate?.count || 0) + 1, resetAt: now + 15 * 60 * 1000 });

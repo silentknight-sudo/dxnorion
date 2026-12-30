@@ -622,7 +622,7 @@ export const AdminLeadsPage: React.FC<AdminLeadsPageProps> = ({
               </a>
 
               <a
-                href={`https://wa.me/91${activeLead.phone}?text=${encodeURIComponent(`Hi ${activeLead.name}, this is the official sales desk for DXN Orion Sector 22D Yamuna Expressway. I am sharing the requested floor plans and pre-launch price matrix.`)}`}
+                href={`https://wa.me/91${activeLead.phone}?text=${encodeURIComponent(`Hi ${activeLead.name}, this is the Elite Capital Advisors sales desk for DXN Orion Sector 22D Yamuna Expressway. I am sharing the requested floor plans and latest price list (price on request).`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="py-2.5 px-3 rounded-xl bg-[#075E54] border border-[#25D366]/40 text-[#111827] flex items-center justify-center gap-2 text-xs font-semibold shadow-lg"

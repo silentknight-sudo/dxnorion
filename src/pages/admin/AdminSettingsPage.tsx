@@ -14,7 +14,7 @@ export const AdminSettingsPage: React.FC<AdminSettingsPageProps> = ({ onSettings
     phone: '+917217227777',
     whatsappNumber: '+917217227777',
     email: 'sales@dxn-orion.com',
-    reraNumber: 'UPRERA-PRJ-2025-APP-88492',
+    reraNumber: 'UPRERAPRJ880689/10/2026',
     ga4Id: 'G-DXNORION22D',
     metaPixelId: '7849102938471',
     googleAdsId: 'AW-984029182',
@@ -189,7 +189,7 @@ export const AdminSettingsPage: React.FC<AdminSettingsPageProps> = ({ onSettings
 
           <div>
             <label className="text-[10px] text-[#4B5563] uppercase block mb-1 font-semibold">
-              Official Sales Phone
+              Sales Phone
             </label>
             <input
               type="text"
