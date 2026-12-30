@@ -32,6 +32,17 @@ import { adminFetch, clearAdminAuth, getAdminToken, getStoredAdminUser, safeJson
 import { firestoreService } from './lib/firestoreService.ts';
 import './lib/firebase.ts';
 
+const CURRENT_RERA_NUMBER = 'UPRERAPRJ880689/10/2026';
+
+// Old stored settings must not override corrected compliance facts.
+function normalizeSettings<T extends Partial<SiteSettings>>(incoming: T): T {
+  const rera = (incoming as any)?.reraNumber;
+  if (!rera || rera !== CURRENT_RERA_NUMBER) {
+    return { ...incoming, reraNumber: CURRENT_RERA_NUMBER };
+  }
+  return incoming;
+}
+
 export default function App() {
   const [currentPath, setCurrentPath] = useState<string>(
     typeof window !== 'undefined' ? window.location.pathname : '/'
@@ -52,7 +63,7 @@ export default function App() {
     phone: '+917217227777',
     whatsappNumber: '+917217227777',
     email: 'sales@dxn-orion.com',
-    reraNumber: 'UPRERA-PRJ-2025-APP-88492',
+    reraNumber: 'UPRERAPRJ880689/10/2026',
     ga4Id: 'G-DXNORION22D',
     metaPixelId: '7849102938471',
     googleAdsId: 'AW-984029182',
@@ -66,17 +77,17 @@ export default function App() {
 
     // 2. Fetch live site settings from Firebase Firestore
     firestoreService.getSettings().then(cloudSettings => {
-      if (cloudSettings) setSettings(cloudSettings);
+      if (cloudSettings) setSettings(prev => ({ ...prev, ...normalizeSettings(cloudSettings) }));
     }).catch(() => {});
 
     const unsubSettings = firestoreService.subscribeToSettings((liveSettings) => {
-      if (liveSettings) setSettings(liveSettings);
+      if (liveSettings) setSettings(prev => ({ ...prev, ...normalizeSettings(liveSettings) }));
     });
 
     fetch('/api/settings')
       .then(safeJson)
       .then(({ ok, data }) => {
-        if (ok && data) setSettings(prev => ({ ...prev, ...data }));
+        if (ok && data) setSettings(prev => ({ ...prev, ...normalizeSettings(data) }));
       })
       .catch(() => {});
 
@@ -158,14 +169,13 @@ export default function App() {
         '@type': 'RealEstateListing',
         '@id': 'https://dxn-orion.com/#listing',
         name: 'DXN Orion Luxury Residences',
-        description: 'Ultra-modern 3 & 4 BHK sky estates overlooking golf courses in Sector 22D, Yamuna Expressway.',
+        description: 'RERA-registered 3, 3.5, 4 and 4.5 BHK residences (2,160-3,415 sq ft saleable area) in 7 Art Deco-inspired towers on approx. 10.5 acres in Sector 22D, Yamuna Expressway. Promoter: Emerald Promoters Pvt. Ltd. UP RERA Reg. No. UPRERAPRJ880689/10/2026 dated 08-10-2026. Price on request.',
         url: 'https://dxn-orion.com',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Sector 22D, Yamuna Expressway',
+          streetAddress: 'Plot No. GH-01/TS-06, Greenbay Golf Village, Sector 22D, Yamuna Expressway',
           addressLocality: 'Greater Noida',
           addressRegion: 'Uttar Pradesh',
-          postalCode: '203201',
           addressCountry: 'IN'
         },
         geo: {
@@ -175,16 +185,16 @@ export default function App() {
         },
         offers: {
           '@type': 'Offer',
-          priceCurrency: 'INR',
-          price: 'Price on Request',
-          availability: 'https://schema.org/PreOrder'
+          availability: 'https://schema.org/InStock'
         }
       },
       {
         '@type': 'Organization',
         '@id': 'https://dxn-orion.com/#organization',
-        name: 'DXN Orion',
+        name: 'Elite Capital Advisors',
+        description: 'Operator of this marketing website for DXN Orion. Not the official project website; the official project website is dxnorion.com.',
         url: 'https://dxn-orion.com',
+        sameAs: ['https://dxnorion.com/', 'https://www.up-rera.in/'],
         logo: 'https://dxn-orion.com/logo.png',
         contactPoint: {
           '@type': 'ContactPoint',
@@ -249,7 +259,7 @@ export default function App() {
           navigate('/admin/login');
         }}
         onNavigatePublic={navigate}
-        onSettingsUpdated={(newSettings) => setSettings(newSettings)}
+        onSettingsUpdated={(newSettings) => setSettings(prev => ({ ...prev, ...normalizeSettings(newSettings) }))}
       />
       </Suspense>
     );

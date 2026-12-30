@@ -34,9 +34,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ page, onNavigate, onOp
     <div className="text-center">
       <button
         onClick={() => onOpenEnquiry(`${page.breadcrumb} Page`)}
-        className="px-6 py-3 rounded-xl bg-[#F26522] text-white font-bold text-sm hover:opacity-90 transition-opacity cursor-pointer"
+        className="px-6 py-3 rounded-xl gold-gradient-bg text-white font-bold text-sm hover:opacity-90 transition-opacity cursor-pointer"
       >
-        Get Price List &amp; Floor Plans
+        Enquire for Price &amp; Floor Plans
       </button>
     </div>
   </div>

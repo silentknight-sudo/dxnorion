@@ -41,8 +41,10 @@ const ORG_REF = { '@id': `${SITE_URL}/#organization` };
 const ORG_FULL = {
   '@type': 'Organization',
   '@id': `${SITE_URL}/#organization`,
-  name: 'DXN Orion',
+  name: 'Elite Capital Advisors',
+  description: 'Operator of this marketing website for DXN Orion. Not the official project website; the official project website is dxnorion.com. Promoter: Emerald Promoters Pvt. Ltd. UP RERA Reg. No. UPRERAPRJ880689/10/2026 dated 08-10-2026, www.up-rera.in.',
   url: `${SITE_URL}/`,
+  sameAs: ['https://dxnorion.com/', 'https://www.up-rera.in/'],
   logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png`, width: 178, height: 63 },
   telephone: '+917217227777'
 };
@@ -92,7 +94,7 @@ async function resolve(pathname: string, deps: SeoDeps): Promise<Rendered> {
           image: [image],
           datePublished: post.publishedAt || post.createdAt,
           dateModified: post.updatedAt,
-          author: { '@type': 'Person', name: post.authorName || 'DXN Orion' },
+          author: { '@type': 'Person', name: post.authorName || 'Elite Capital Advisors' },
           publisher: ORG_FULL,
           mainEntityOfPage: `${SITE_URL}${url}`,
           articleSection: post.categoryName,

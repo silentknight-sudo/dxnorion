@@ -28,9 +28,9 @@ Pre-launch marketing site + lead CRM/blog admin for **DXN Orion**, Sector 22D, Y
 - Theme (Oct 2026, property-portal style, light): white bg, alt sections `#F4F6FA`, ink `#111827`, body text `#4B5563`, borders `#E5E7EB`, brand blue `#0E4D92`, CTA orange `#F26522` (hover `#D9541A`); headings Poppins, body Open Sans. Tokens in `src/index.css` `@theme`. Avoid dark/gold glassmorphism, serif headings and gradient text. Text over photos stays white on a `from-black/..` overlay.
 - Old blog HTML in Firestore still has dark-theme classes; `.post-body` overrides in `index.css` remap them.
 - Sales phone: +91 72172 27777 (also in `App.tsx` / `db.ts` defaults). Keep JSON-LD phone in sync.
-- Address used: Plot GH-01, Sector 22D, Yamuna Expressway, Greater Noida, UP 203201.
-- Unit sizes: 3 BHK ~1,900, 3 BHK + Servant ~2,400, 4 BHK + Servant ~3,000 sq.ft (matches visible pages); ~11 acres, 4 units/floor.
-- Pricing/RERA claims (from ₹2.20 Cr*, UPRERA-PRJ-2025-APP-88492, IGBC Gold) are marketing copy — confirm with the owner before changing.
+- Address used: Plot No. GH-01/TS-06, Greenbay Golf Village, Sector 22D, Yamuna Expressway, Greater Noida, Uttar Pradesh (PIN to be confirmed: builder shows 203301).
+- Unit sizes (saleable area): 3 BHK 2,160–2,300, 3 BHK + Servant 2,740–2,865, 4 BHK 3,415 sq.ft; approx. 10.5 acres, 7 Art Deco-inspired towers.
+- RERA: UPRERAPRJ880689/10/2026 dated 08-10-2026 (promoter Emerald Promoters Pvt. Ltd.). Price on request until builder supplies a dated price list. Operator: Elite Capital Advisors (agent reg. to be supplied); not the official project website.
 
 ## Gotchas
 - Running `bun install`/`npm i` rewrites `bun.lock`; don't commit that unless dependencies actually changed.

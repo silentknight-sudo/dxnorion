@@ -187,6 +187,8 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ slug, onNavigate, on
         <img
           src={post.coverImageUrl}
           alt={post.coverImageAlt}
+          loading="lazy"
+          decoding="async"
           className="w-full h-64 sm:h-96 object-cover"
         />
       </div>
@@ -201,19 +203,19 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ slug, onNavigate, on
         {/* Mid-Article Inline Lead CTA Card */}
         <div className="glass-panel p-6 rounded-2xl border border-[#0E4D92] my-8 text-center space-y-2.5">
           <span className="text-[10px] font-bold uppercase tracking-wider text-[#0E4D92]">
-            Exclusive Opportunity in Sector 22D
+            DXN Orion, Sector 22D
           </span>
           <h3 className="text-lg font-bold text-[#111827]">
-            Register for Pre-Launch Allotments at DXN Orion
+            Enquire About DXN Orion
           </h3>
           <p className="text-xs text-[#4B5563] max-w-md mx-auto">
-            Take advantage of pre-launch 10:90 subvention pay plans and locked inaugural pricing before public commercial escalation.
+            DXN Orion is a RERA-registered project (UP RERA Reg. No. UPRERAPRJ880689/10/2026 dated 08-10-2026, www.up-rera.in). Price on request.
           </p>
           <button
             onClick={() => onOpenEnquiry(`Blog Inline CTA: ${post.title}`)}
             className="py-2.5 px-6 rounded-xl gold-gradient-bg text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-black/5 cursor-pointer active:scale-95"
           >
-            Enquire for Priority Floor Plans
+            Enquire for Floor Plans
           </button>
         </div>
       </div>
@@ -275,6 +277,8 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ slug, onNavigate, on
                   <img
                     src={rel.coverImageUrl}
                     alt={rel.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
@@ -294,16 +298,16 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ slug, onNavigate, on
       <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-[#0E4D92] mt-12 text-center">
         <Sparkles className="w-6 h-6 text-[#0E4D92] mx-auto mb-2" />
         <h3 className="font-bold text-lg text-[#111827]">
-          Reserve Your Pre-Launch Allotment at DXN Orion
+          Enquire About DXN Orion
         </h3>
         <p className="text-xs text-[#4B5563] mt-1 max-w-md mx-auto">
-          Connect directly with our authorized sales desk to receive the complete price matrix and architectural blueprints.
+          Connect with the Elite Capital Advisors sales desk for floor plans and price on request. This website is not the official website of the project; promoter: Emerald Promoters Pvt. Ltd.
         </p>
         <button
           onClick={() => onOpenEnquiry(`Blog Footer CTA: ${post.title}`)}
           className="mt-4 py-2.5 px-8 rounded-xl gold-gradient-bg text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-black/5 cursor-pointer active:scale-95"
         >
-          Request Priority Call Back
+          Request a Callback
         </button>
       </div>
     </article>

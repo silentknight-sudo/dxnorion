@@ -36,7 +36,6 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({
     <div className="max-w-md mx-auto pt-24 pb-24 px-4 text-center">
       <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-[#0E4D92] shadow-2xl space-y-5 relative overflow-hidden">
         {/* Glow Orb */}
-        <div className="absolute -top-16 -right-16 w-32 h-32 bg-[#EAF1FB] rounded-full blur-2xl pointer-events-none" />
 
         <div className="w-16 h-16 rounded-full bg-[#EAF1FB] border border-[#0E4D92] flex items-center justify-center mx-auto text-[#0E4D92] shadow-lg shadow-black/5">
           <CheckCircle2 className="w-8 h-8" />
@@ -44,22 +43,22 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({
 
         <div>
           <span className="text-[10px] uppercase font-bold tracking-widest text-[#0E4D92] block">
-            Priority Expression of Interest Logged
+            Enquiry Received
           </span>
           <h1 className="text-2xl sm:text-3xl font-bold text-[#111827] mt-1">
             Thank You!
           </h1>
           <p className="text-xs text-[#4B5563] mt-2 leading-relaxed">
-            Your pre-launch priority reservation has been securely recorded. Our Senior Relationship Executive is reviewing your profile.
+            Thank you for your enquiry about DXN Orion. Elite Capital Advisors will contact you shortly. No booking or advance has been accepted through this website.
           </p>
         </div>
 
-        {/* Priority Pass Ticket Badge */}
+        {/* Enquiry Reference Badge */}
         <div className="p-4 rounded-2xl bg-white border border-[#E5E7EB] text-left relative">
           <div className="flex justify-between items-center pb-2 border-b border-[#E5E7EB]">
-            <span className="text-[10px] text-[#4B5563] uppercase">VIP Allocation Pass</span>
+            <span className="text-[10px] text-[#4B5563] uppercase">Enquiry Reference</span>
             <span className="text-[10px] font-bold text-[#0E4D92] bg-[#EAF1FB] px-2 py-0.5 rounded border border-[#E5E7EB]">
-              Active Priority
+              Received
             </span>
           </div>
           <div className="mt-2.5 flex items-center justify-between">
@@ -71,7 +70,7 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({
               <span className="text-base font-bold text-[#0E4D92] tracking-wider">
                 {passCode}
               </span>
-              <span className="text-[9px] text-[#4B5563] block">Pass Reference #</span>
+              <span className="text-[9px] text-[#4B5563] block">Reference #</span>
             </div>
           </div>
         </div>
@@ -79,13 +78,13 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({
         {/* Immediate Next Steps */}
         <div className="space-y-2.5 pt-2">
           <a
-            href={`https://wa.me/${cleanWa}?text=${encodeURIComponent(`Hi, I just submitted my pre-launch interest for DXN Orion (Pass #${passCode}). Please share the confidential floor plans & price matrix.`)}`}
+            href={`https://wa.me/${cleanWa}?text=${encodeURIComponent(`Hi, I just submitted an enquiry for DXN Orion (Ref #${passCode}). Please share the floor plans and price details.`)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full py-3 rounded-xl bg-[#075E54] hover:bg-[#075E54]/90 border border-[#25D366]/40 text-[#111827] font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition-all"
           >
             <MessageCircle className="w-4 h-4 text-[#25D366]" />
-            <span>Receive Instant Dossier on WhatsApp</span>
+            <span>Continue on WhatsApp</span>
           </a>
 
           <button
@@ -99,7 +98,7 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({
 
         <div className="pt-2 text-[9px] text-[#4B5563] flex items-center justify-center gap-1">
           <ShieldCheck className="w-3.5 h-3.5 text-[#0E4D92]" />
-          <span>UP RERA statutory compliance desk • Elite Capital Advisors</span>
+          <span>Elite Capital Advisors · UP RERA Reg. No. UPRERAPRJ880689/10/2026 · www.up-rera.in</span>
         </div>
       </div>
     </div>

@@ -98,9 +98,9 @@ export const AdminSeoPage: React.FC = () => {
     },
     {
       id: 'igbc-badge',
-      title: 'IGBC Gold Pre-Certified Eco Luxury Badge',
+      title: 'RERA Registered Project Badge',
       description: 'For sustainability, architecture, and luxury living media syndicates.',
-      html: `<a href="https://dxn-orion.com/amenities" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:#062319;border:1px solid #10B981;border-radius:12px;color:#ECFDF5;text-decoration:none;font-family:sans-serif;font-size:12px;">\n  <span>🌿 <strong>IGBC Gold Pre-Certified</strong> | DXN Orion Eco-Luxury Sky Estates</span>\n</a>`
+      html: `<a href="https://dxn-orion.com/amenities" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:#062319;border:1px solid #10B981;border-radius:12px;color:#ECFDF5;text-decoration:none;font-family:sans-serif;font-size:12px;">\n  <span><strong>RERA Registered</strong> | DXN Orion, Sector 22D — UP RERA Reg. No. UPRERAPRJ880689/10/2026</span>\n</a>`
     }
   ];
 
@@ -108,12 +108,12 @@ export const AdminSeoPage: React.FC = () => {
     {
       id: 'pr-newswire',
       name: 'Press Release Syndication (ANI / PR Newswire / Mid-Day)',
-      content: `FOR IMMEDIATE RELEASE\n\nDXN Orion Unveils Low-Density Golf-Facing Sky Estates in Sector 22D on Yamuna Expressway Near Upcoming Noida International Airport\n\nGREATER NOIDA, INDIA — In a major pre-launch milestone for the Yamuna Expressway high-growth corridor, DXN Orion has introduced its flagship residential enclave in Sector 22D, situated 15 minutes signal-free from Noida International Airport (Jewar) and 8 minutes from the proposed 1,000-acre Film City.\n\nThe development features expansive 3 BHK and 4 BHK residences with wrap-around balconies overlooking championship golf greens. With statutory clearances and UP RERA application in process (UPRERA-PRJ-2025-APP-88492), early expression of interest allocation is now open to domestic and NRI investors.\n\nProject details, master layouts, and location insights can be viewed at: https://dxn-orion.com\n\nMedia Contact:\nShivam Pratap Singh\nElite Capital Advisors\nEmail: shivam@dxn-orion.com | Web: https://dxn-orion.com`
+      content: `FOR IMMEDIATE RELEASE\n\nDXN Orion Unveils Low-Density Golf-Facing Sky Estates in Sector 22D on Yamuna Expressway Near Upcoming Noida International Airport\n\nGREATER NOIDA, INDIA — DXN Orion is a RERA-registered residential project in Sector 22D, Yamuna Expressway, 33 km from Noida International Airport (Jewar). Promoter: Emerald Promoters Pvt. Ltd. Marketing website by Elite Capital Advisors; not the official project website (dxnorion.com).\n\nThe development features expansive 3 BHK and 4 BHK residences with wrap-around balconies overlooking championship golf greens. UP RERA Reg. No. UPRERAPRJ880689/10/2026, dated 08-10-2026, www.up-rera.in. Price on request.\n\nProject details, master layouts, and location insights can be viewed at: https://dxn-orion.com\n\nMedia Contact:\nShivam Pratap Singh\nElite Capital Advisors\nEmail: shivam@dxn-orion.com | Web: https://dxn-orion.com`
     },
     {
       id: 'directory-listing',
       name: 'Real Estate Directory Submission (MagicBricks / 99acres / Housing)',
-      content: `Project Name: DXN Orion\nLocation: Sector 22D, Yamuna Expressway, Greater Noida, Gautam Buddha Nagar, Uttar Pradesh 203201\nConfigurations: 3 BHK (1,900 sq.ft) | 3 BHK + Servant (2,400 sq.ft) | 4 BHK + Servant (3,000 sq.ft)\nKey USP: 15 mins to Jewar Airport, 8 mins to Film City, Low Density Golf Course Facing Towers, IGBC Gold Pre-Certified.\nPrice Range: ₹2.20 Cr - ₹4.50 Cr\nRERA Status: Applied / Acknowledged (UPRERA-PRJ-2025-APP-88492)\nOfficial Portal: https://dxn-orion.com\nFloor Plans & Brochure: https://dxn-orion.com/floor-plans\nDetailed Location Analysis: https://dxn-orion.com/blog/sector-22d-yamuna-expressway-complete-location-guide-2026`
+      content: `Project Name: DXN Orion\nLocation: Plot No. GH-01/TS-06, Greenbay Golf Village, Sector 22D, Yamuna Expressway, Greater Noida, Uttar Pradesh\nPromoter: Emerald Promoters Pvt. Ltd.\nOperator: Elite Capital Advisors (marketing website, not the official project website)\nConfigurations: 3, 3.5, 4 & 4.5 BHK; saleable areas 3 BHK 2,160-2,300 sq.ft | 3 BHK + Servant 2,740-2,865 sq.ft | 4 BHK 3,415 sq.ft\nKey facts: 7 Art Deco-inspired towers, approx. 10.5 acres, approx. 80% planned open space, clubhouse & recreation approx. 50,000 sq.ft, Noida International Airport 33 km, Pari Chowk 13 km.\nPrice: On request (until builder supplies a dated price list)\nRERA Status: Registered - UPRERAPRJ880689/10/2026, dated 08-10-2026, www.up-rera.in\nMarketing Website: https://dxn-orion.com\nOfficial Project Website: https://www.dxnorion.com/\nFloor Plans: https://dxn-orion.com/floor-plans`
     }
   ];
 

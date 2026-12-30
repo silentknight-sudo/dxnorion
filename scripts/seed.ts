@@ -35,7 +35,7 @@ async function main() {
   // 2. Seed Categories
   const categories = [
     { name: 'Location Guides', slug: 'location-guides', description: 'Detailed insights on Sector 22D, connectivity, and Yamuna Expressway micro-markets.' },
-    { name: 'Investment & ROI', slug: 'investment-roi', description: 'Capital appreciation forecasts, pre-launch price advantages, and rental yields.' },
+    { name: 'Investment & ROI', slug: 'investment-roi', description: 'Capital appreciation forecasts, registered-project updates, and rental yields.' },
     { name: 'Infrastructure', slug: 'infrastructure', description: 'Updates on Jewar Airport, Film City, Pod Taxis, and Eastern Peripheral Expressway.' },
     { name: 'Apartment Guides', slug: 'apartment-guides', description: 'Floor plans, luxury architecture, vastu compliance, and interior planning.' },
     { name: 'RERA & Legal', slug: 'rera-legal', description: 'UP RERA verification, buyer rights, legal checklists, and allotment procedures.' }
@@ -60,7 +60,7 @@ async function main() {
       phone: '+919876543210',
       whatsappNumber: '+919876543210',
       email: 'sales@dxn-orion.com',
-      reraNumber: 'UPRERA-PRJ-2025-APP-88492',
+      reraNumber: 'UPRERAPRJ880689/10/2026',
       ga4Id: 'G-DXNORION22D',
       metaPixelId: '7849102938471',
       googleAdsId: 'AW-984029182',

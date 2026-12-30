@@ -12,7 +12,7 @@ export function trackEvent(eventName: string, params: Record<string, any> = {}) 
   if ((window as any).fbq) {
     if (eventName === 'generate_lead') {
       (window as any).fbq('track', 'Lead', {
-        content_name: params.configuration || 'DXN Orion Pre-Launch',
+        content_name: params.configuration || 'DXN Orion',
         value: 1.00,
         currency: 'INR'
       });
