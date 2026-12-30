@@ -97,7 +97,7 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 
 // --- SEO ENDPOINTS ---
 
-const CANONICAL_DOMAIN = 'https://dxn-orion.com';
+const CANONICAL_DOMAIN = 'https://www.dxn-orion.com';
 
 function getCanonicalBaseUrl(): string {
   // If user explicitly configured custom domain in settings or env, use it; otherwise default to official dxn-orion.com
