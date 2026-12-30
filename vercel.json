@@ -36,21 +36,10 @@
       "has": [
         {
           "type": "host",
-          "value": "www.dxn-orion.com"
-        }
-      ],
-      "destination": "https://dxn-orion.com/$1",
-      "permanent": true
-    },
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
           "value": "dxnorion.com"
         }
       ],
-      "destination": "https://dxn-orion.com/$1",
+      "destination": "https://www.dxn-orion.com/$1",
       "permanent": true
     },
     {
@@ -61,7 +50,7 @@
           "value": "www.dxnorion.com"
         }
       ],
-      "destination": "https://dxn-orion.com/$1",
+      "destination": "https://www.dxn-orion.com/$1",
       "permanent": true
     }
   ]

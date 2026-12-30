@@ -182,7 +182,7 @@ const INITIAL_POSTS: Post[] = [
     focusKeyword: 'Sector 22D Yamuna Expressway',
     coverImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD5pTukeE2hQkmXut-7c8iJ0yI61f-uCHv8VYP7ZWazC1nbxF-o6pZvc6bFD3qPLWuYYhW71XwY4fTfHHwN1OAV-ys3BryEpwm_4AYB9zjJIhanugWiuBmzXz-WNtiCeUe6JUKF21nViuaD5Uwoz001Z1sooeyVwR4Dj4g2gtzSFZZ49Rn8E8ypv6H5ci2hAfbohZCltgRHA0jBdnC5NS4fCMwyvXMc1bhWpY6IKdHJeF8ZetQ9hb3d',
     coverImageAlt: 'Modern high rise luxury residences overlooking golf greens in Sector 22D Yamuna Expressway',
-    canonicalUrl: 'https://dxn-orion.com/blog/sector-22d-yamuna-expressway-complete-location-guide-2026',
+    canonicalUrl: 'https://www.dxn-orion.com/blog/sector-22d-yamuna-expressway-complete-location-guide-2026',
     ogImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD5pTukeE2hQkmXut-7c8iJ0yI61f-uCHv8VYP7ZWazC1nbxF-o6pZvc6bFD3qPLWuYYhW71XwY4fTfHHwN1OAV-ys3BryEpwm_4AYB9zjJIhanugWiuBmzXz-WNtiCeUe6JUKF21nViuaD5Uwoz001Z1sooeyVwR4Dj4g2gtzSFZZ49Rn8E8ypv6H5ci2hAfbohZCltgRHA0jBdnC5NS4fCMwyvXMc1bhWpY6IKdHJeF8ZetQ9hb3d',
     noindex: false,
     contentHtml: `
@@ -248,7 +248,7 @@ const INITIAL_POSTS: Post[] = [
     focusKeyword: 'property near Noida International Airport',
     coverImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDZh4yQ8pDNsgkv2XSHTd53fMGCg7XNEzc1L1W5jf6hqrpE7RKe8LCnoNpwwIHgkCRNn_Vbt3jn361tf5p4Nvxb1zejlam__Uy26CcR2QMDUwEg9RtsibbEla0m04Z-lt-eiQSrE-XwOVLgXGmylZl8s04h_oxrF5WIbhwcmUbMH6HHZd5hg2GDrYjbBJ_6KR-Ei3NbNHdJpDGuYbReHgKC2rPWsYxkWtPaABCDUEVOugSo_ukA9ufC',
     coverImageAlt: 'Clubhouse and resort living near Jewar Airport corridor',
-    canonicalUrl: 'https://dxn-orion.com/blog/why-property-near-noida-international-airport-is-gaining-value',
+    canonicalUrl: 'https://www.dxn-orion.com/blog/why-property-near-noida-international-airport-is-gaining-value',
     ogImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDZh4yQ8pDNsgkv2XSHTd53fMGCg7XNEzc1L1W5jf6hqrpE7RKe8LCnoNpwwIHgkCRNn_Vbt3jn361tf5p4Nvxb1zejlam__Uy26CcR2QMDUwEg9RtsibbEla0m04Z-lt-eiQSrE-XwOVLgXGmylZl8s04h_oxrF5WIbhwcmUbMH6HHZd5hg2GDrYjbBJ_6KR-Ei3NbNHdJpDGuYbReHgKC2rPWsYxkWtPaABCDUEVOugSo_ukA9ufC',
     noindex: false,
     contentHtml: `
@@ -294,7 +294,7 @@ const INITIAL_POSTS: Post[] = [
     focusKeyword: 'Yamuna Expressway vs Noida Extension',
     coverImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB6HwftogRFHzOgLRfLPH-nqLJnnNbwAivmQj-e3eS12gQ28ChzDsQJRxjkHoxhV0oeAqyOzGg3okKjjIqLLjNildWfYZ8kBFzbDt2jTB9kwywbZa_ucL5_F0uxZ40NEoaPzE89CZ4FRuWlf6S-PVkpONhUh2IrQBDibcYV3gpp4XREiDFUow_SoCa8lNpnCvrqwAWBqooWwXEk24FlH84O1Nh0L_4rx3Bh2HLJcve68wdjFR0Kcaul',
     coverImageAlt: 'Luxury interior living room with expansive balcony',
-    canonicalUrl: 'https://dxn-orion.com/blog/yamuna-expressway-vs-noida-extension-where-should-you-invest',
+    canonicalUrl: 'https://www.dxn-orion.com/blog/yamuna-expressway-vs-noida-extension-where-should-you-invest',
     ogImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB6HwftogRFHzOgLRfLPH-nqLJnnNbwAivmQj-e3eS12gQ28ChzDsQJRxjkHoxhV0oeAqyOzGg3okKjjIqLLjNildWfYZ8kBFzbDt2jTB9kwywbZa_ucL5_F0uxZ40NEoaPzE89CZ4FRuWlf6S-PVkpONhUh2IrQBDibcYV3gpp4XREiDFUow_SoCa8lNpnCvrqwAWBqooWwXEk24FlH84O1Nh0L_4rx3Bh2HLJcve68wdjFR0Kcaul',
     noindex: false,
     contentHtml: `
@@ -361,7 +361,7 @@ const INITIAL_POSTS: Post[] = [
     focusKeyword: '3 BHK vs 4 BHK luxury apartment',
     coverImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB6HwftogRFHzOgLRfLPH-nqLJnnNbwAivmQj-e3eS12gQ28ChzDsQJRxjkHoxhV0oeAqyOzGg3okKjjIqLLjNildWfYZ8kBFzbDt2jTB9kwywbZa_ucL5_F0uxZ40NEoaPzE89CZ4FRuWlf6S-PVkpONhUh2IrQBDibcYV3gpp4XREiDFUow_SoCa8lNpnCvrqwAWBqooWwXEk24FlH84O1Nh0L_4rx3Bh2HLJcve68wdjFR0Kcaul',
     coverImageAlt: 'Spacious high ceiling penthouse living room',
-    canonicalUrl: 'https://dxn-orion.com/blog/3-bhk-vs-4-bhk-choosing-the-right-luxury-apartment-size',
+    canonicalUrl: 'https://www.dxn-orion.com/blog/3-bhk-vs-4-bhk-choosing-the-right-luxury-apartment-size',
     ogImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB6HwftogRFHzOgLRfLPH-nqLJnnNbwAivmQj-e3eS12gQ28ChzDsQJRxjkHoxhV0oeAqyOzGg3okKjjIqLLjNildWfYZ8kBFzbDt2jTB9kwywbZa_ucL5_F0uxZ40NEoaPzE89CZ4FRuWlf6S-PVkpONhUh2IrQBDibcYV3gpp4XREiDFUow_SoCa8lNpnCvrqwAWBqooWwXEk24FlH84O1Nh0L_4rx3Bh2HLJcve68wdjFR0Kcaul',
     noindex: false,
     contentHtml: `
@@ -404,7 +404,7 @@ const INITIAL_POSTS: Post[] = [
     focusKeyword: 'how to check UP RERA registration',
     coverImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD5pTukeE2hQkmXut-7c8iJ0yI61f-uCHv8VYP7ZWazC1nbxF-o6pZvc6bFD3qPLWuYYhW71XwY4fTfHHwN1OAV-ys3BryEpwm_4AYB9zjJIhanugWiuBmzXz-WNtiCeUe6JUKF21nViuaD5Uwoz001Z1sooeyVwR4Dj4g2gtzSFZZ49Rn8E8ypv6H5ci2hAfbohZCltgRHA0jBdnC5NS4fCMwyvXMc1bhWpY6IKdHJeF8ZetQ9hb3d',
     coverImageAlt: 'Architectural compliance and luxury master plan',
-    canonicalUrl: 'https://dxn-orion.com/blog/how-to-check-up-rera-registration-before-buying-a-flat',
+    canonicalUrl: 'https://www.dxn-orion.com/blog/how-to-check-up-rera-registration-before-buying-a-flat',
     ogImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD5pTukeE2hQkmXut-7c8iJ0yI61f-uCHv8VYP7ZWazC1nbxF-o6pZvc6bFD3qPLWuYYhW71XwY4fTfHHwN1OAV-ys3BryEpwm_4AYB9zjJIhanugWiuBmzXz-WNtiCeUe6JUKF21nViuaD5Uwoz001Z1sooeyVwR4Dj4g2gtzSFZZ49Rn8E8ypv6H5ci2hAfbohZCltgRHA0jBdnC5NS4fCMwyvXMc1bhWpY6IKdHJeF8ZetQ9hb3d',
     noindex: false,
     contentHtml: `
@@ -450,7 +450,7 @@ const INITIAL_POSTS: Post[] = [
     focusKeyword: 'infrastructure around YEIDA',
     coverImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDZh4yQ8pDNsgkv2XSHTd53fMGCg7XNEzc1L1W5jf6hqrpE7RKe8LCnoNpwwIHgkCRNn_Vbt3jn361tf5p4Nvxb1zejlam__Uy26CcR2QMDUwEg9RtsibbEla0m04Z-lt-eiQSrE-XwOVLgXGmylZl8s04h_oxrF5WIbhwcmUbMH6HHZd5hg2GDrYjbBJ_6KR-Ei3NbNHdJpDGuYbReHgKC2rPWsYxkWtPaABCDUEVOugSo_ukA9ufC',
     coverImageAlt: 'Modern clubhouse and mega infrastructure ecosystem',
-    canonicalUrl: 'https://dxn-orion.com/blog/upcoming-infrastructure-around-yeida-film-city-metro-and-expressways',
+    canonicalUrl: 'https://www.dxn-orion.com/blog/upcoming-infrastructure-around-yeida-film-city-metro-and-expressways',
     ogImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDZh4yQ8pDNsgkv2XSHTd53fMGCg7XNEzc1L1W5jf6hqrpE7RKe8LCnoNpwwIHgkCRNn_Vbt3jn361tf5p4Nvxb1zejlam__Uy26CcR2QMDUwEg9RtsibbEla0m04Z-lt-eiQSrE-XwOVLgXGmylZl8s04h_oxrF5WIbhwcmUbMH6HHZd5hg2GDrYjbBJ_6KR-Ei3NbNHdJpDGuYbReHgKC2rPWsYxkWtPaABCDUEVOugSo_ukA9ufC',
     noindex: false,
     contentHtml: `
